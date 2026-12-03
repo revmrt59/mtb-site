@@ -1,8 +1,8 @@
-MTB site build - 2026-11-27 10:09
+MTB site build - 2026-12-03 17:20
 
-Ready: 145 chapters in 18 books (5 complete with all core layers).
+Ready: 160 chapters in 18 books (5 complete with all core layers).
 
-NEEDS ATTENTION (23)
+NEEDS ATTENTION (22)
   - Exodus 1–40: missing hearing, reflections
   - Ruth 1–4: missing hearing, reflections
   - 1 Samuel 1–2: missing hearing
@@ -15,8 +15,7 @@ NEEDS ATTENTION (23)
   - Proverbs 1–31: missing hearing, reflections
   - Ecclesiastes 1–12: missing hearing, reflections
   - Obadiah 1: missing hearing
-  - Matthew 1–12: missing hearing, reflections
-  - Matthew 13: missing study, hearing, reflections
+  - Matthew 1–28: missing hearing, reflections
   - Colossians 1–4: missing hearing, reflections
   - Philemon 1: missing hearing
   - 2 Timothy 1–4: missing hearing, reflections

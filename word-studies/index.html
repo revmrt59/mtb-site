@@ -13,13 +13,16 @@ body.ws-study-open{overflow:hidden}
 </style></head><body>
 <header class="site-header mtb-primary-header"><nav class="main-nav"><a href="/">Home</a><a href="/aboutthebible.html">About the Bible</a><a href="/loc/life-of-jesus.html">The Life of Jesus</a><a href="/about.html">About MTB</a><a href="/resources/index.html">Resources</a><a href="/word-studies/">Word Studies</a></nav></header>
 <main class="ws-master"><header class="ws-hero"><p>Mastering the Bible</p><h1>Word Studies</h1></header>
-<section class="ws-search-panel"><div class="ws-filters"><input id="fStrong" aria-label="Strong's number" autocomplete="off" placeholder="Strong's No. (H, H2377, G26)"><input id="fWord" aria-label="NKJV word or transliteration" autocomplete="off" placeholder="Word / Transliteration (love, nephesh)"><input id="fRef" aria-label="Bible reference" autocomplete="off" placeholder="Chapter / Verse (1Chr 3, 1Chr 3:2)"><button id="wsClear" class="ws-filter-btn" type="button">Clear Filters</button></div><p class="ws-search-help">Browse one row per study. Search any one field, or combine fields to narrow the list. Search words or transliterations with or without accents. Expand Occurrences to see references. Strong's supports partial entry and * wildcards.</p></section>
+<section class="ws-search-panel"><div class="ws-filters"><input id="fStrong" aria-label="Strong's number" autocomplete="off" placeholder="Strong's No. (H, H2377, G26)"><input id="fWord" aria-label="NKJV word or transliteration" autocomplete="off" placeholder="Word / Transliteration (love, nephesh)"><input id="fRef" aria-label="Bible reference" autocomplete="off" placeholder="Chapter / Verse (1Chr 3, 1Chr 3:2)"><button id="wsClear" class="ws-filter-btn" type="button">Clear Filters</button></div><p class="ws-search-help">Browse one row per study. Search any one field, or combine fields to narrow the list. Search words or transliterations with or without accents. Linked NKJV words show where a word opens the study. Source-word occurrences include all uses in the study's Hebrew or Greek text. Strong's supports partial entry and * wildcards.</p></section>
 <div class="ws-results-head"><p class="ws-count" id="wsCount">Loading studies...</p><div class="ws-pager" id="wsPager"><button id="wsPrev" type="button">Previous</button><span class="ws-page-status" id="wsPageStatus"></span><button id="wsNext" type="button">Next</button></div></div>
-<div id="wsEmpty" class="ws-empty">Loading studies...</div><div class="ws-table-wrap" id="wsTableWrap"><table class="ws-table"><thead><tr><th>NKJV Words</th><th>Strong's / Transliteration</th><th>Occurrences</th><th>Study</th></tr></thead><tbody id="wsBody"></tbody></table></div></main><footer class="mtb-legal" style="max-width:1100px;margin:32px auto 0;padding:18px 16px 28px;border-top:1px solid #dfe5ec;color:#5b6b7b;font:13px/1.5 'Source Sans 3','Segoe UI',Arial,sans-serif">© 2026 Mastering the Bible (mtb.bible). All rights reserved. Hebrew and Greek word data from <a href="https://www.stepbible.org" style="color:inherit">STEPBible</a> (Tyndale House, Cambridge), used under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</footer>
+<div id="wsEmpty" class="ws-empty">Loading studies...</div><div class="ws-table-wrap" id="wsTableWrap"><table class="ws-table"><thead><tr><th>Strong's / Study</th><th>Linked NKJV words</th><th>Source-word occurrences</th><th>Study</th></tr></thead><tbody id="wsBody"></tbody></table></div></main><footer class="mtb-legal" style="max-width:1100px;margin:32px auto 0;padding:18px 16px 28px;border-top:1px solid #dfe5ec;color:#5b6b7b;font:13px/1.5 'Source Sans 3','Segoe UI',Arial,sans-serif">© 2026 Mastering the Bible (mtb.bible). All rights reserved. Hebrew and Greek word data from <a href="https://www.stepbible.org" style="color:inherit">STEPBible</a> (Tyndale House, Cambridge), used under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</footer>
 <div class="ws-master-modal" id="wsMasterModal"><div class="ws-master-backdrop" data-close="1"></div><div class="ws-master-panel" role="dialog" aria-modal="true" aria-labelledby="wsMasterTitle"><div class="ws-master-toolbar"><strong id="wsMasterTitle">Word Study</strong><button class="ws-master-close" type="button" data-close="1">Close</button></div><div id="wsMasterBody" tabindex="0" aria-label="Study content"></div></div></div>
 <script>
 (async function(){
-  const data=await fetch('/assets/data/word-studies.json',{cache:'no-store'}).then(r=>r.json());
+  const [data, summaries] = await Promise.all([
+    fetch('/assets/data/word-studies.json', {cache:'no-store'}).then(r => r.json()),
+    fetch('/data/words.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  ]);
   const strong=document.getElementById('fStrong'),word=document.getElementById('fWord'),ref=document.getElementById('fRef'),body=document.getElementById('wsBody'),count=document.getElementById('wsCount'),tableWrap=document.getElementById('wsTableWrap'),empty=document.getElementById('wsEmpty'),pager=document.getElementById('wsPager'),pageStatus=document.getElementById('wsPageStatus'),prev=document.getElementById('wsPrev'),next=document.getElementById('wsNext'),clear=document.getElementById('wsClear');
   const PAGE_SIZE=50;let results=[],page=0;
   const BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
@@ -36,6 +39,20 @@ body.ws-study-open{overflow:hidden}
   function normalizeBookToken(s){return String(s||'').toLowerCase().replace(/[.\s]/g,'')}
   function parseRefQuery(raw){let q=String(raw||'').trim().replace(/\./g,'').replace(/\s+/g,' ');if(!q)return null;const m=q.match(/^(.+?)\s*(\d+)?\s*(?::\s*(\d+)?)?$/);if(!m)return {raw:q.toLowerCase()};let bookPart=String(m[1]||'').trim(),ch=m[2]?Number(m[2]):null,v=m[3]?Number(m[3]):null;let key=normalizeBookToken(bookPart);let bookName=BOOK_ALIASES[key]||BOOKS.find(b=>normalizeBookToken(b)===key)||null;if(!bookName){const candidates=BOOKS.filter(b=>normalizeBookToken(b).startsWith(key));if(candidates.length===1)bookName=candidates[0]}return {raw:q.toLowerCase(),book:bookName,chapter:ch,verse:v}}
   function refMatches(row,q){if(!q)return true;const p=parseRefQuery(q);if(!p)return true;if(p.book){if(String(row.book||'').toLowerCase()!==p.book.toLowerCase())return false;if(p.chapter!=null&&Number(row.chapter)!==p.chapter)return false;if(p.verse!=null&&Number(row.verse)!==p.verse)return false;return true}const full=(String(row.book||'')+' '+row.chapter+':'+row.verse).toLowerCase().replace(/[.\s]/g,'');return full.startsWith(String(q).toLowerCase().replace(/[.\s]/g,''))}
+  function verseReference(row) {
+    if (row.verse === 0 && /^psalms?$/i.test(row.book)) return 'Psalm ' + row.chapter + ' (heading)';
+    return row.book + ' ' + row.chapter + ':' + row.verse;
+  }
+  const studyTotals = new Map();
+  for (const study of data) {
+    const rows = study.occurrence_rows || [];
+    studyTotals.set(canonStrong(study.strong), {
+      occurrences: rows.length,
+      verses: new Set(rows.map(verseReference)).size,
+      language: study.language || '',
+      title: summaries[study.strong.toLowerCase()]?.w || ''
+    });
+  }
   const occurrences=[];
   data.forEach(study=>{(study.occurrence_rows||[]).forEach((o,idx)=>{occurrences.push({book:o.book||'',chapter:Number(o.chapter||0),verse:Number(o.verse||0),word:o.surface_text||'',strong:study.strong||'',transliteration:study.transliteration||'',href:study.href||('/word-studies/'+String(study.strong||'').toLowerCase()+'.html'),span_start:Number(o.span_start??-1),span_end:Number(o.span_end??-1),occurrence_index:idx})})});
   occurrences.sort((a,b)=>{const ai=BOOK_INDEX.has(a.book.toLowerCase())?BOOK_INDEX.get(a.book.toLowerCase()):999,bi=BOOK_INDEX.has(b.book.toLowerCase())?BOOK_INDEX.get(b.book.toLowerCase()):999;if(ai!==bi)return ai-bi;if(a.chapter!==b.chapter)return a.chapter-b.chapter;if(a.verse!==b.verse)return a.verse-b.verse;if(a.span_start!==b.span_start)return a.span_start-b.span_start;return String(a.strong).localeCompare(String(b.strong))});
@@ -43,12 +60,49 @@ body.ws-study-open{overflow:hidden}
   function hideResults(message){results=[];page=0;body.innerHTML='';tableWrap.classList.remove('is-visible');pager.classList.remove('is-visible');empty.style.display='block';empty.textContent=message;count.textContent='0 studies found'}
   function uniqueWords(rows){const words=new Map();for(const row of rows){const value=String(row.word||'').trim();if(value&&!words.has(value.toLowerCase()))words.set(value.toLowerCase(),value)}return [...words.values()].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}))}
   function groupStudies(rows){const groups=new Map();for(const row of rows){const key=canonStrong(row.strong);if(!groups.has(key))groups.set(key,{strong:row.strong,transliteration:row.transliteration,href:row.href,rows:[]});groups.get(key).rows.push(row)}return [...groups.values()].sort((a,b)=>a.strong.localeCompare(b.strong,undefined,{numeric:true,sensitivity:'base'}))}
-  function studyRow(study){
-    const words=uniqueWords(study.rows),shortWords=words.slice(0,4).join(', ');
-    const wordHtml=words.length>4?'<details><summary>'+esc(shortWords)+' <span class="ws-occurrence-word">(+'+(words.length-4)+' more)</span></summary><p class="ws-word-variants">'+esc(words.join(', '))+'</p></details>':esc(shortWords);
-    const verses=new Map();for(const row of study.rows){const key=row.book+'|'+row.chapter+'|'+row.verse;const reference=row.verse===0&&/^psalms?$/i.test(row.book)?'Psalm '+row.chapter+' (heading)':row.book+' '+row.chapter+':'+row.verse;if(!verses.has(key))verses.set(key,{reference,rows:[]});verses.get(key).rows.push(row)}
-    const n=study.rows.length,v=verses.size,entries=[...verses.values()].map(verse=>'<li><strong>'+esc(verse.reference)+'</strong><br><span class="ws-occurrence-word">'+esc(uniqueWords(verse.rows).join(', '))+(verse.rows.length>1?' · '+verse.rows.length+' occurrences':'')+'</span></li>').join('');
-    return '<tr><td class="ws-word ws-words">'+wordHtml+'</td><td class="ws-strong">'+esc(study.strong)+(study.transliteration?' <span class="ws-translit">— '+esc(study.transliteration)+'</span>':'')+'</td><td><details class="ws-occurrences"><summary>'+n+' occurrence'+(n===1?'':'s')+' in '+v+' verse'+(v===1?'':'s')+'</summary><ol class="ws-occurrence-list" tabindex="0" aria-label="References for '+esc(study.strong)+'">'+entries+'</ol></details></td><td><a href="'+esc(study.href)+'" class="ws-study-btn" data-study="'+esc(study.href)+'">Open Study</a></td></tr>'
+  function countLabel(n, singular) {
+    return n.toLocaleString('en-US') + ' ' + singular + (n === 1 ? '' : 's');
+  }
+  function referenceList(rows, label) {
+    const verses = new Map();
+    for (const row of rows) {
+      const ref = verseReference(row);
+      if (!verses.has(ref)) verses.set(ref, []);
+      verses.get(ref).push(row);
+    }
+    const items = [];
+    for (const [ref, verseRows] of verses) {
+      const words = uniqueWords(verseRows).join(', ');
+      const notes = [words, verseRows.length > 1 ? countLabel(verseRows.length, 'occurrence') : ''].filter(Boolean);
+      const detail = notes.length ? '<br><span class="ws-occurrence-word">' + esc(notes.join(', ')) + '</span>' : '';
+      items.push('<li><strong>' + esc(ref) + '</strong>' + detail + '</li>');
+    }
+    return '<ol class="ws-occurrence-list" tabindex="0" aria-label="' + esc(label) + '">' + items.join('') + '</ol>';
+  }
+  function studyRow(study) {
+    const total = studyTotals.get(canonStrong(study.strong));
+    const linked = study.rows.filter(row => row.word.trim());
+    let linkCell = '0 links';
+    if (linked.length === 1) {
+      linkCell = '<strong>' + esc(linked[0].word) + '</strong><br>1 link &middot; ' + esc(verseReference(linked[0]));
+    } else if (linked.length > 1) {
+      const words = uniqueWords(linked);
+      const preview = esc(words.slice(0, 4).join(', ')) + (words.length > 4 ? ' &#8230;' : '');
+      linkCell = '<details><summary>' + countLabel(linked.length, 'link') + '</summary>' +
+        referenceList(linked, 'Linked NKJV words for ' + study.strong) + '</details><span class="ws-occurrence-word">' + preview + '</span>';
+    }
+    const sourceCount = countLabel(total.occurrences, (total.language ? total.language + ' ' : '') + 'occurrence') +
+      ' in ' + countLabel(total.verses, 'verse');
+    const filtered = study.rows.length !== total.occurrences;
+    const refSummary = filtered ? countLabel(study.rows.length, 'matching occurrence') : sourceCount;
+    const sourceCell = (filtered ? '<div>' + esc(sourceCount) + '</div>' : '') +
+      '<details class="ws-occurrences"><summary>' + esc(refSummary) + '</summary>' +
+      referenceList(study.rows, 'Source-word references for ' + study.strong) + '</details>';
+    const transliteration = study.transliteration ? ' <span class="ws-translit">&mdash; ' + esc(study.transliteration) + '</span>' : '';
+    const title = total.title ? '<br><span class="ws-occurrence-word">' + esc(total.title) + '</span>' : '';
+    return '<tr><td class="ws-strong">' + esc(study.strong) + transliteration + title + '</td>' +
+      '<td class="ws-words">' + linkCell + '</td><td>' + sourceCell + '</td>' +
+      '<td><a href="' + esc(study.href) + '" class="ws-study-btn" data-study="' + esc(study.href) + '">Open Study</a></td></tr>';
   }
   function renderPage(){const total=results.length;if(!total){hideResults('No matching studies were found. Try another word, transliteration, Strong\'s number, or reference.');return}const pages=Math.ceil(total/PAGE_SIZE);if(page>=pages)page=pages-1;if(page<0)page=0;const from=page*PAGE_SIZE,to=Math.min(from+PAGE_SIZE,total),matched=results.reduce((n,study)=>n+study.rows.length,0);body.innerHTML=results.slice(from,to).map(studyRow).join('');empty.style.display='none';tableWrap.classList.add('is-visible');count.textContent=total+' stud'+(total===1?'y':'ies')+' · '+matched+' '+(hasCriteria()?'matching ':'')+'occurrence'+(matched===1?'':'s');if(pages>1){pager.classList.add('is-visible');pageStatus.textContent=(from+1)+'–'+to+' of '+total+' studies';prev.disabled=page===0;next.disabled=page>=pages-1}else{pager.classList.remove('is-visible')}}
   function apply(){page=0;const sq=strong.value.trim(),wq=normalizeWordSearch(word.value.trim()),rq=ref.value.trim();results=groupStudies(occurrences.filter(x=>strongMatches(x.strong,sq)&&(!wq||normalizeWordSearch(x.word).includes(wq)||normalizeWordSearch(x.transliteration).includes(wq))&&refMatches(x,rq)));renderPage()}

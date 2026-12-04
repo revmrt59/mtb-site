@@ -1,8 +1,8 @@
 MTB site build - 2026-12-03 17:20
 
-Ready: 160 chapters in 18 books (5 complete with all core layers).
+Ready: 160 chapters in 18 books (6 complete with all core layers).
 
-NEEDS ATTENTION (22)
+NEEDS ATTENTION (21)
   - Exodus 1–40: missing hearing, reflections
   - Ruth 1–4: missing hearing, reflections
   - 1 Samuel 1–2: missing hearing
@@ -24,7 +24,6 @@ NEEDS ATTENTION (22)
   - James 1–5: missing hearing, reflections
   - Jude 1: missing hearing, reflections
   - 2 John 1: missing hearing
-  - 3 John 1: missing hearing, reflections
 
 FYI, NOT SHOWN ON THE SITE (3)
   - Proverbs Wisdom: 900 units from 31 chapters (31 approved chapters, drafts included for the pilot)

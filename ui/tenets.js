@@ -1,9 +1,10 @@
-/* Format the Word-generated Tenets of Faith and preview its Scripture references. */
+/* Format the Word-generated Tenets of Faith and preview Scripture in About articles. */
 (function () {
   "use strict";
   var MTB = window.MTB;
   var aliases = { act: "Acts", gen: "Genesis", mat: "Matthew", psalm: "Psalms",
-    rev: "Revelation", tim: "Timothy", tit: "Titus", cor: "Corinthians" };
+    rev: "Revelation", ti: "Timothy", tim: "Timothy", tit: "Titus", cor: "Corinthians",
+    pe: "Peter", gal: "Galatians", heb: "Hebrews" };
   var texts = new Map();
 
   function references(line) {
@@ -67,6 +68,28 @@
       node.replaceWith(topics);
     });
 
+    var open = createPreview(box);
+    box.querySelectorAll("p").forEach(function (paragraph) {
+      var line = /^Scripture:\s*(.+)$/i.exec(paragraph.textContent.trim());
+      if (!line) return;
+      var refs = references(line[1]);
+      if (refs.some(function (ref) { return !ref; })) return;
+      paragraph.className = "faith-references";
+      var caption = document.createElement("span");
+      caption.textContent = "Scripture";
+      paragraph.replaceChildren(caption);
+      refs.forEach(function (ref) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = ref.label;
+        button.setAttribute("aria-haspopup", "dialog");
+        button.addEventListener("click", function () { open(ref); });
+        paragraph.appendChild(button);
+      });
+    });
+  };
+
+  function createPreview(box) {
     var dialog = document.createElement("dialog");
     dialog.className = "faith-preview";
     dialog.setAttribute("aria-labelledby", "faith-preview-title");
@@ -77,7 +100,7 @@
     box.appendChild(dialog);
     var preview = dialog.querySelector(".faith-preview-text"), title = dialog.querySelector("h2");
     var latest;
-    function open(ref) {
+    return function (ref) {
       latest = ref;
       title.textContent = ref.label + " (NKJV)";
       preview.textContent = "Loading Scripture…";
@@ -103,24 +126,24 @@
       }).catch(function () {
         if (latest === ref && dialog.open) preview.textContent = "This passage could not be loaded. Close the preview and try again.";
       });
-    }
+    };
+  }
 
-    box.querySelectorAll("p").forEach(function (paragraph) {
-      var line = /^Scripture:\s*(.+)$/i.exec(paragraph.textContent.trim());
-      if (!line) return;
-      var refs = references(line[1]);
-      if (refs.some(function (ref) { return !ref; })) return;
-      paragraph.className = "faith-references";
-      var caption = document.createElement("span");
-      caption.textContent = "Scripture";
-      paragraph.replaceChildren(caption);
-      refs.forEach(function (ref) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.textContent = ref.label;
-        button.setAttribute("aria-haspopup", "dialog");
-        button.addEventListener("click", function () { open(ref); });
-        paragraph.appendChild(button);
+  MTB.enableScripturePreviews = function (box) {
+    var passages = Array.from(box.querySelectorAll("[data-scripture-ref], a[href^='chapter.html?book=']")).flatMap(function (link) {
+      // A Word-to-HTML round trip retains the link and its text.
+      var parsed = references(link.dataset.scriptureRef || link.textContent.trim());
+      return parsed.length === 1 && parsed[0] ? [{ link: link, ref: parsed[0] }] : [];
+    });
+    if (!passages.length) return;
+    var open = createPreview(box);
+    passages.forEach(function (passage) {
+      var link = passage.link;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        open(passage.ref);
       });
     });
   };

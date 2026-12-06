@@ -195,7 +195,8 @@ def build_pages():
         d = os.path.join(SITE_ROOT, folder)
         if not os.path.isdir(d):
             continue
-        for name in os.listdir(d):
+        # Prefer canonical names when legacy copies share the same title.
+        for name in sorted(os.listdir(d), key=lambda name: (ABOUT_ORDER.index(name[:-5]) if name[:-5] in ABOUT_ORDER else 99, name)):
             if not name.endswith(".html") or name.startswith("headers"):
                 continue
             with open(os.path.join(d, name), encoding="utf-8-sig", errors="replace") as f:

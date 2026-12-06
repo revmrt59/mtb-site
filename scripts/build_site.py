@@ -182,7 +182,7 @@ def word_summary(path):
     return head, summary
 
 
-ABOUT_ORDER = ["about-mastering-the-bible", "how-to-use-this-resource", "core-convictions-of-mtb", "about-this-resource", "about-the-author",
+ABOUT_ORDER = ["about-mastering-the-bible", "how-to-use-this-resource", "core-convictions-of-mtb", "about-tenets-of-faith", "about-this-resource", "about-the-author",
                "what-is-the-bible", "is-the-bible-the-word-of-god", "how-to-read-the-bible", "the-lens-for-reading-and-understanding-scripture",
                "why-are-there-so-many-translations", "why-so-many-translations"]
 

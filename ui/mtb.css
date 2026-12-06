@@ -197,6 +197,22 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
 
 .home-main { display: flex; flex-direction: column; gap: 44px; padding-top: 32px; padding-bottom: 56px; }
 
+.doc.faith-doc { max-width: 48rem; margin-inline: auto; }
+.doc.faith-doc > h2 { margin: 1.65rem 0 .45rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.doc.faith-doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.faith-doc .faith-topics { border-inline-start: 2px solid var(--line); padding-inline-start: 1rem; }
+.faith-doc .faith-topics h3 { margin: 1rem 0 .35rem; }
+.faith-doc p.faith-references { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .55rem 0 1rem; font: 600 .9rem var(--sans); }
+.faith-references span { color: var(--muted); padding-inline-end: .2rem; }
+.faith-references button { background: var(--tint); color: var(--navy); border: 1px solid var(--line); border-radius: .35rem; padding: .3rem .55rem; font: inherit; cursor: pointer; min-height: 2rem; }
+.faith-references button:hover { text-decoration: underline; }
+.faith-preview { width: min(36rem, calc(100% - 2rem)); max-height: 82vh; padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); background: #fff; }
+.faith-preview::backdrop { background: rgb(18 38 61 / 52%); }
+.faith-preview-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.faith-doc .faith-preview-head h2 { margin: 0; }
+.faith-preview-text { max-height: 52vh; overflow: auto; }
+.faith-preview-credit { font: .8rem var(--sans); color: var(--muted); }
+
 .feature { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 @media (min-width: 760px) { .feature { grid-template-columns: 1.15fr 1fr; } }
 .feature .f-text { padding: 24px; display: flex; flex-direction: column; gap: 10px; }

@@ -25,6 +25,8 @@
   MTB.loadDoc(path).then(function (box) {
     if (!box) { head.innerHTML = '<h1 id="ch-title">Page not found</h1>'; main.innerHTML = '<p class="notice">This page isn’t available.</p>'; return; }
     var title = MTB.docTitle(box) || path.replace(/^.*\//, "").replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\bMtb\b/, "MTB").replace(/\bOf\b/, "of");
+    var isTenets = path === "about/about-tenets-of-faith.html";
+    if (isTenets) title = "Tenets of Faith";
     document.title = title + " · Mastering the Bible";
     var back = /^about|^aboutthebible/.test(path) ? '<a class="wd-back" href="about.html">← About</a>' : '<a class="wd-back" href="javascript:history.back()">← Back</a>';
     head.innerHTML = back + '<h1 id="ch-title">' + esc(title) + "</h1>";
@@ -35,5 +37,6 @@
     if (first && first.tagName !== "H1" && same(first.textContent) === same(title)) first.remove();
     main.innerHTML = "";
     main.appendChild(box);
+    if (isTenets && MTB.formatTenets) MTB.formatTenets(box);
   });
 })();

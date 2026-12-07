@@ -1,65 +1,65 @@
 {
- "book": "exodus",
+ "intro": "Images, objects, and patterns in Exodus: what they were, what they picture, how they point to Christ, and what they mean for us.",
  "groups": [
   {
-   "id": "deliverance-wilderness",
-   "title": "Deliverance & Wilderness",
-   "source": "exodus-01-deliverance-wilderness-mtb-v2.csv",
+   "id": "deliverance-and-the-wilderness",
+   "title": "Deliverance and the Wilderness",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-DEL-001",
-     "title": "Egypt & Pharaoh",
+     "id": "deliverance-and-the-wilderness--egypt-and-pharaoh",
+     "title": "Egypt and Pharaoh",
      "hebrew": "Mitzrayim",
      "strongs": "H4714",
      "refs": "Exod. 1–12",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Literal superpower enslaving Israel under harsh brickmaking and infanticide."
+       "text": "Egypt was the world power that enslaved Israel. Pharaoh forced the people into hard labor making bricks and ordered their baby boys killed."
       },
       {
        "label": "What It Pictures",
-       "text": "House of bondage: The world system and tyrannical power holding humanity in spiritual slavery."
+       "text": "Egypt pictures the world under a cruel master. God calls it \"the house of bondage\" (Exod. 20:2), and people outside of Christ live in that same kind of slavery to sin."
       },
       {
        "label": "In Christ",
-       "text": "Christ entered our 'Egypt' (Matt. 2:15) and defeated the true tyrant—sin, death, and Satan—at the cross."
+       "text": "Jesus Himself was called out of Egypt (Matt. 2:15). At the cross He defeated the real tyrant behind every Pharaoh: sin, death, and the devil (Heb. 2:14–15)."
       },
       {
        "label": "For Us",
-       "text": "Believers have been permanently delivered from the dominion of darkness; we are no longer slaves to sin's taskmasters."
+       "text": "If you belong to Christ, you are no longer a slave. Sin is not your master anymore, and you do not have to obey its demands (Rom. 6:17–18)."
       }
      ],
      "cross": "Matt. 2:15; Rom. 6:17–18; Heb. 2:14–15"
     },
     {
-     "id": "EXO-DEL-002",
-     "title": "Horeb ('Waste / Mountain of God')",
+     "id": "deliverance-and-the-wilderness--horeb-the-mountain-of-god",
+     "title": "Horeb, the Mountain of God",
      "hebrew": "Chorev",
      "strongs": "H2722",
      "refs": "Exod. 3:1; 17:6; 33:6",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Remote desert mountain in the Sinai peninsula—literally meaning 'waste' or 'dryness'—where Moses, Elijah, and Israel met God."
+       "text": "Horeb is the mountain in the desert where God met Moses at the burning bush, gave Israel water from the rock, and later met Elijah. The name is related to a Hebrew word for dryness."
       },
       {
        "label": "What It Pictures",
-       "text": "Paradox of desolation and revelation: Even servants who already know God are led through dry, stripped seasons to receive fresh revelation and final destiny."
+       "text": "God often meets His servants in dry, empty places. Moses already knew God, yet God led him into the desert to show him more of Himself and to give him his life's work."
       },
       {
        "label": "In Christ",
-       "text": "Christ met the Father in wilderness solitude and endured the ultimate desolation of the cross to reveal God fully."
+       "text": "Jesus also went into the wilderness alone, and He went through the deepest desolation of all on the cross. Through it He showed us who God really is."
       },
       {
        "label": "For Us",
-       "text": "A dry, stripped, lonely season does not mean you have sinned or lost God—it may be your appointed journey to Horeb, where God strips self-reliance so you can hear His voice clearly."
+       "text": "A dry and lonely season does not mean you have sinned or that God has left you. It may be your Horeb, where God strips away self-reliance so you can hear His voice clearly."
       }
      ],
-     "cross": "Exod. 3:1; 1 Kgs. 19:8; Rom. 8:38–39"
+     "cross": "1 Kgs. 19:8; Rom. 8:38–39"
     },
     {
-     "id": "EXO-DEL-003",
+     "id": "deliverance-and-the-wilderness--the-burning-bush",
      "title": "The Burning Bush",
      "hebrew": "Seneh",
      "strongs": "H5572",
@@ -67,51 +67,51 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Desert thornbush blazing with fire yet unconsumed; God reveals His covenant name I AM."
+       "text": "In the desert Moses saw a bush on fire, yet the bush was not burned up. From the bush God spoke and revealed His name, I AM WHO I AM."
       },
       {
        "label": "What It Pictures",
-       "text": "Self-existent holiness: God's presence burns with consuming fire yet sustains rather than destroys His humble people."
+       "text": "God is holy fire. His presence can live among humble, ordinary people without consuming them."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the great I AM (John 8:58), uniting divine glory with humble human frailty without consuming it."
+       "text": "Jesus said, \"Before Abraham was, I AM\" (John 8:58). In Him the full glory of God lived in a real human body without destroying it."
       },
       {
        "label": "For Us",
-       "text": "God's indwelling Spirit empowers weak, ordinary believers without burning them up—our sufficiency is from Him, not ourselves."
+       "text": "God's Spirit lives in weak, ordinary believers. We are clay pots holding a great treasure, and the power comes from God, not from us (2 Cor. 4:7)."
       }
      ],
      "cross": "John 8:58; 2 Cor. 4:7; Heb. 12:29"
     },
     {
-     "id": "EXO-DEL-004",
-     "title": "Moses' Rod ('The Rod of God')",
+     "id": "deliverance-and-the-wilderness--the-rod-of-moses",
+     "title": "The Rod of Moses",
      "hebrew": "Matteh",
      "strongs": "H4294",
      "refs": "Exod. 4:2–4, 20; 14:16; 17:5",
      "layers": [
       {
        "label": "What It Was",
-       "text": "An ordinary shepherd's staff laid down on the ground at God's command, transformed into 'the rod of God' used to confront Pharaoh, part the Red Sea, and strike the rock."
+       "text": "Moses' rod was an ordinary shepherd's staff. God told him to throw it down, and from then on it is called \"the rod of God\" (Exod. 4:20). Moses used it before Pharaoh, at the Red Sea, and at the rock."
       },
       {
        "label": "What It Pictures",
-       "text": "Surrendered weakness turned to divine authority: What is dead and ordinary in human hands becomes an instrument of miraculous power once surrendered to God."
+       "text": "What is ordinary in our hands becomes powerful when we give it to God."
       },
       {
        "label": "In Christ",
-       "text": "Christ laid down His life in apparent weakness and was raised with all authority in heaven and on earth."
+       "text": "Jesus laid down His life in apparent weakness. God raised Him, and now all authority in heaven and on earth belongs to Him (Matt. 28:18)."
       },
       {
        "label": "For Us",
-       "text": "God rarely asks for what you don't have; He asks you to lay down what is already in your hand so He can transform it for His kingdom."
+       "text": "God rarely asks for what you do not have. He asks you to lay down what is already in your hand so He can use it for His kingdom."
       }
      ],
-     "cross": "Exod. 4:2, 20; 1 Cor. 1:27; Matt. 28:18"
+     "cross": "1 Cor. 1:27; Matt. 28:18"
     },
     {
-     "id": "EXO-DEL-005",
+     "id": "deliverance-and-the-wilderness--the-ten-plagues",
      "title": "The Ten Plagues",
      "hebrew": "Nega",
      "strongs": "H5061",
@@ -119,51 +119,51 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Escalating judgments targeting the Nile, livestock, sky, darkness, and firstborn."
+       "text": "God sent ten plagues on Egypt, each worse than the one before. They struck the Nile, the livestock, the sky, the light, and finally the firstborn."
       },
       {
        "label": "What It Pictures",
-       "text": "Supremacy over idols: Exod. 12:12 explicitly states the plagues execute judgment on 'all the gods of Egypt.'"
+       "text": "The plagues were God's judgment on Egypt's false gods. God said, \"Against all the gods of Egypt I will execute judgment\" (Exod. 12:12)."
       },
       {
        "label": "In Christ",
-       "text": "On the cross, Christ publicly disarmed and triumphed over all spiritual rulers and authorities."
+       "text": "At the cross Jesus disarmed the spiritual powers and triumphed over them openly (Col. 2:15)."
       },
       {
        "label": "For Us",
-       "text": "God dismantles every false idol we trust for security, proving He alone is worthy of allegiance."
+       "text": "God will take apart every false god we lean on for security, until we see that He alone deserves our trust."
       }
      ],
      "cross": "Exod. 12:12; Col. 2:15"
     },
     {
-     "id": "EXO-DEL-006",
-     "title": "Passover Lamb & Blood",
+     "id": "deliverance-and-the-wilderness--the-passover-lamb-and-its-blood",
+     "title": "The Passover Lamb and Its Blood",
      "hebrew": "Pesach",
      "strongs": "H6453",
      "refs": "Exod. 12:1–28",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Unblemished male lamb slain at twilight; blood applied to lintel and doorposts; roasted whole with no bones broken."
+       "text": "Each household killed a male lamb without blemish at twilight and put its blood on the doorposts and lintel. They roasted it whole and did not break any of its bones."
       },
       {
        "label": "What It Pictures",
-       "text": "Substitutionary shelter: Judgment passes over every household sheltered under the applied blood."
+       "text": "When God's judgment came, it passed over every house marked by the blood. The lamb died in place of the firstborn."
       },
       {
        "label": "In Christ",
-       "text": "'Christ, our Passover lamb, has been sacrificed' (1 Cor. 5:7), with not a single bone broken (John 19:36)."
+       "text": "\"Christ, our Passover, was sacrificed for us\" (1 Cor. 5:7). Like the Passover lamb, not one of His bones was broken (John 19:36)."
       },
       {
        "label": "For Us",
-       "text": "Our security before God rests entirely on the applied blood of Jesus, not on the quality of the person inside the house."
+       "text": "Our safety before God rests completely on the blood of Jesus, not on how good the people inside the house are."
       }
      ],
      "cross": "John 1:29; 19:36; 1 Cor. 5:7"
     },
     {
-     "id": "EXO-DEL-007",
+     "id": "deliverance-and-the-wilderness--unleavened-bread",
      "title": "Unleavened Bread",
      "hebrew": "Matzah",
      "strongs": "H4682",
@@ -171,25 +171,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Bread baked without yeast and eaten in haste on the night of deliverance, followed by seven days of removing all leaven."
+       "text": "Israel ate bread made without yeast on the night they left Egypt. For seven days after, every household removed all yeast from their homes."
       },
       {
        "label": "What It Pictures",
-       "text": "Break with the past: Sweeping out Egypt's corrupting influence to begin a new, pure walk."
+       "text": "Removing the yeast marked a clean break with Egypt and the start of a new life."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the sinless Unleavened Bread—broken for us and preserved from decay in the tomb."
+       "text": "Jesus is the sinless bread. His body was broken for us, and God did not let it decay in the tomb (Acts 2:27)."
       },
       {
        "label": "For Us",
-       "text": "Redemption immediately produces sanctification—leaving behind old habits of sin and walking in sincerity and truth."
+       "text": "When God rescues us, He also begins to make us holy. We put away old sinful habits and live \"with the unleavened bread of sincerity and truth\" (1 Cor. 5:8)."
       }
      ],
      "cross": "1 Cor. 5:7–8"
     },
     {
-     "id": "EXO-DEL-008",
+     "id": "deliverance-and-the-wilderness--bitter-herbs",
      "title": "Bitter Herbs",
      "hebrew": "Maror",
      "strongs": "H4844",
@@ -197,51 +197,51 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Bitter desert greens eaten alongside the roasted Passover lamb and unleavened bread."
+       "text": "Israel ate bitter herbs with the Passover lamb and the unleavened bread."
       },
       {
        "label": "What It Pictures",
-       "text": "Memory of bondage: Keeps alive the sharp taste of slavery in Egypt so Israel never romanticizes bondage."
+       "text": "The bitter taste reminded Israel how bitter their slavery had been, so they would never long to go back (Exod. 1:14)."
       },
       {
        "label": "In Christ",
-       "text": "Christ tasted the bitter cup of suffering and wrath on our behalf so we could taste the sweetness of grace."
+       "text": "Jesus drank the bitter cup of suffering for us (Matt. 26:39), so that we could taste the goodness of God's grace."
       },
       {
        "label": "For Us",
-       "text": "Remembering the bitterness of our former life in sin fuels gratitude and guards us from drifting back."
+       "text": "Remembering how bitter our old life in sin was keeps us thankful and guards us from drifting back."
       }
      ],
      "cross": "Exod. 1:14; Matt. 26:39"
     },
     {
-     "id": "EXO-DEL-009",
-     "title": "Red Sea Crossing",
+     "id": "deliverance-and-the-wilderness--crossing-the-red-sea",
+     "title": "Crossing the Red Sea",
      "hebrew": "Yam",
      "strongs": "H3220",
      "refs": "Exod. 14:13–31",
      "layers": [
       {
        "label": "What It Was",
-       "text": "God parts the sea; Israel walks through on dry ground while Pharaoh's army is drowned."
+       "text": "God divided the sea. Israel walked through on dry ground, and Pharaoh's army drowned when the waters returned."
       },
       {
        "label": "What It Pictures",
-       "text": "Final separation: Total burial of the old master and birth of a redeemed nation."
+       "text": "The sea cut Israel off from Egypt for good. Their old master was buried, and a free nation came out on the other side."
       },
       {
        "label": "In Christ",
-       "text": "Paul explicitly links this to baptism into Christ—dying to the old life and rising to walk in newness of life."
+       "text": "Paul says Israel was \"baptized into Moses in the cloud and in the sea\" (1 Cor. 10:2). In the same way, believers are baptized into Christ's death and raised to walk in a new life (Rom. 6:3–4)."
       },
       {
        "label": "For Us",
-       "text": "The believer's old life is buried in the sea of Christ's death; we move forward by faith rather than looking back to Egypt."
+       "text": "Your old life is buried with Christ. Move forward by faith and do not look back to Egypt."
       }
      ],
      "cross": "1 Cor. 10:1–2; Rom. 6:3–4"
     },
     {
-     "id": "EXO-DEL-010",
+     "id": "deliverance-and-the-wilderness--the-wilderness",
      "title": "The Wilderness",
      "hebrew": "Midbar",
      "strongs": "H4057",
@@ -249,103 +249,103 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Barren desert terrain between Egypt and the Promised Land where Israel learned to follow the cloud and trust God for daily food and water."
+       "text": "The wilderness was the dry land between Egypt and the Promised Land. There Israel learned to follow the cloud and to trust God every day for food and water."
       },
       {
        "label": "What It Pictures",
-       "text": "Classroom of dependence: Not wasted time, but God's appointed training ground to humble, test, and teach Israel to live on His Word (Deut. 8:2–3)."
+       "text": "The wilderness was not wasted time. God used it to humble Israel, test them, and teach them that people live by every word from His mouth (Deut. 8:2–3)."
       },
       {
        "label": "In Christ",
-       "text": "Jesus entered the wilderness for 40 days and overcame every temptation Israel failed, answering Satan solely with the Word of God (Matt. 4:1–11)."
+       "text": "Jesus spent forty days in the wilderness and overcame every temptation where Israel had failed. Each time He answered Satan with God's Word (Matt. 4:1–11)."
       },
       {
        "label": "For Us",
-       "text": "Wilderness seasons strip away worldly crutches so believers learn to live by faith in God's Word rather than fluctuating feelings."
+       "text": "Wilderness seasons take away the things we lean on, so we learn to live by faith in God's Word instead of by our feelings."
       }
      ],
      "cross": "Deut. 8:2–3; Matt. 4:1–4; Heb. 3:7–19"
     },
     {
-     "id": "EXO-DEL-011",
-     "title": "Pillar of Cloud & Fire",
+     "id": "deliverance-and-the-wilderness--the-pillar-of-cloud-and-fire",
+     "title": "The Pillar of Cloud and Fire",
      "hebrew": "Ammud",
      "strongs": "H5982",
      "refs": "Exod. 13:21–22",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Visible cloud shading Israel by day and glowing fire lighting the camp by night."
+       "text": "God went before Israel in a pillar of cloud by day and a pillar of fire by night."
       },
       {
        "label": "What It Pictures",
-       "text": "Abiding guidance & protection: God Himself leads, shields, and dwells among His pilgrims."
+       "text": "God Himself led His people, protected them, and stayed with them the whole way."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Light of the World and the Good Shepherd who goes before His sheep."
+       "text": "Jesus is the Light of the World (John 8:12) and the Good Shepherd who goes before His sheep (John 10:4)."
       },
       {
        "label": "For Us",
-       "text": "The Holy Spirit guides, comforts, and guards the believer through every bright day and dark night of the wilderness."
+       "text": "The Holy Spirit guides, comforts, and protects believers through every bright day and every dark night."
       }
      ],
      "cross": "John 8:12; 10:4; 1 Cor. 10:1"
     },
     {
-     "id": "EXO-DEL-012",
-     "title": "Marah's Bitter Water",
+     "id": "deliverance-and-the-wilderness--the-bitter-water-at-marah",
+     "title": "The Bitter Water at Marah",
      "hebrew": "Marah",
      "strongs": "H4785",
      "refs": "Exod. 15:23–25",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Undrinkable bitter desert spring encountered three days into the wilderness journey."
+       "text": "Three days after crossing the sea, Israel found water they could not drink because it was bitter. The people complained against Moses."
       },
       {
        "label": "What It Pictures",
-       "text": "Testing of faith: Reveals the bitterness of human grumbling when immediate expectations meet hardship."
+       "text": "The bitter water tested Israel. It showed what was in their hearts when their hopes met hardship."
       },
       {
        "label": "In Christ",
-       "text": "Christ entered the bitter waters of human curse and sorrow to reveal Himself as Jehovah-Rapha, the Lord who heals."
+       "text": "At Marah God revealed Himself as \"the LORD who heals you\" (Exod. 15:26). Jesus came into our bitterness and sorrow as that same Healer."
       },
       {
        "label": "For Us",
-       "text": "Early trials after conversion expose what is still in our hearts and invite us to trust God as our Healer."
+       "text": "Trials soon after we come to faith show us what is still in our hearts and invite us to trust God as our Healer."
       }
      ],
      "cross": "Exod. 15:26; 1 Pet. 1:6–7"
     },
     {
-     "id": "EXO-DEL-013",
-     "title": "The Tree Cast into Marah",
+     "id": "deliverance-and-the-wilderness--the-tree-thrown-into-marah",
+     "title": "The Tree Thrown into Marah",
      "hebrew": "Etz",
      "strongs": "H6086",
      "refs": "Exod. 15:25",
      "layers": [
       {
        "label": "What It Was",
-       "text": "A specific tree shown by the Lord to Moses and cast into the bitter spring, turning the water sweet."
+       "text": "The LORD showed Moses a tree. When Moses threw it into the water, the water became sweet."
       },
       {
        "label": "What It Pictures",
-       "text": "Healing through the wood: God transforms life's bitterness through His appointed means."
+       "text": "God turns bitterness into something good through the means He provides."
       },
       {
        "label": "In Christ",
-       "text": "The tree of the cross entered the bitter waters of human sin and curse, turning judgment into living grace."
+       "text": "The cross is the tree God provided. On it Jesus took the curse of our sin and turned judgment into grace (Gal. 3:13; 1 Pet. 2:24)."
       },
       {
        "label": "For Us",
-       "text": "When believers bring their bitter trials to the cross, Christ transforms suffering into sweetness and spiritual maturity."
+       "text": "When you bring your bitter trials to the cross, Christ can turn your suffering into something sweet and make you more mature."
       }
      ],
      "cross": "Gal. 3:13; 1 Pet. 2:24"
     },
     {
-     "id": "EXO-DEL-014",
+     "id": "deliverance-and-the-wilderness--manna",
      "title": "Manna",
      "hebrew": "Man",
      "strongs": "H4478",
@@ -353,97 +353,97 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Small, white, coriander-like bread falling daily with the dew; double portion on Friday, none on Sabbath."
+       "text": "Manna was small, white bread from heaven, like coriander seed. It came with the dew every morning. On the sixth day Israel gathered twice as much, and on the Sabbath none fell."
       },
       {
        "label": "What It Pictures",
-       "text": "Daily dependence: Teaches Israel that 'man does not live by bread alone, but by every word from the Lord' (Deut. 8:3)."
+       "text": "Manna taught Israel to depend on God one day at a time, and that \"man shall not live by bread alone\" (Deut. 8:3)."
       },
       {
        "label": "In Christ",
-       "text": "Jesus explicitly declares, 'I am the true bread from heaven' (John 6:32–35)—humble, pure, and sufficient for life."
+       "text": "Jesus said, \"I am the bread of life\" (John 6:35). He is the true bread that came down from heaven."
       },
       {
        "label": "For Us",
-       "text": "Believers cannot live on yesterday's grace; we gather fresh nourishment from Christ and His Word every morning."
+       "text": "You cannot live on yesterday's grace. Come to Christ and His Word fresh every day."
       }
      ],
      "cross": "Deut. 8:3; John 6:31–35, 48–51"
     },
     {
-     "id": "EXO-DEL-015",
-     "title": "Struck Rock at Horeb",
+     "id": "deliverance-and-the-wilderness--the-rock-struck-at-horeb",
+     "title": "The Rock Struck at Horeb",
      "hebrew": "Tsur",
      "strongs": "H6697",
      "refs": "Exod. 17:1–7",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Moses strikes the rock with the rod of judgment; abundant water gushes out for the thirsty nation."
+       "text": "God told Moses to strike the rock with his rod, and water poured out for the thirsty people."
       },
       {
        "label": "What It Pictures",
-       "text": "Life from judgment: God stands on the rock (17:6) and takes the blow so His people may drink and live."
+       "text": "God said He would stand before Moses on the rock (Exod. 17:6). The blow fell on the rock where God stood, and the people drank and lived."
       },
       {
        "label": "In Christ",
-       "text": "Paul explicitly states, 'the Rock was Christ' (1 Cor. 10:4)—smitten once on the cross to pour out the living water of the Spirit."
+       "text": "Paul writes, \"that Rock was Christ\" (1 Cor. 10:4). Jesus was struck once on the cross, and the living water of the Spirit flows from Him (John 7:37–39)."
       },
       {
        "label": "For Us",
-       "text": "Because Christ was struck once for our sin, the believer drinks freely of the Spirit's refreshment without earning it."
+       "text": "Because Christ was struck for our sin, we drink freely of the Spirit. We do not earn it."
       }
      ],
      "cross": "1 Cor. 10:4; John 7:37–39"
     },
     {
-     "id": "EXO-DEL-016",
-     "title": "Moses' Raised Hands Against Amalek",
+     "id": "deliverance-and-the-wilderness--the-raised-hands-of-moses",
+     "title": "The Raised Hands of Moses",
      "hebrew": "Yad",
      "strongs": "H3027",
      "refs": "Exod. 17:8–16",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Israel fights Amalek in the valley while Aaron and Hur hold up Moses' hands on the hill until victory."
+       "text": "While Israel fought Amalek in the valley, Moses held up his hands on the hill. When he grew tired, Aaron and Hur held up his hands until Israel won."
       },
       {
        "label": "What It Pictures",
-       "text": "Victory through intercession: The battle is won on the mountain of prayer, not merely by swords in the valley."
+       "text": "The battle in the valley was won by what happened on the hill. Victory came through intercession, not only through swords."
       },
       {
        "label": "In Christ",
-       "text": "Christ, our tireless Intercessor on high, never grows weary—holding up His pierced hands to secure our victory."
+       "text": "Jesus always lives to intercede for us (Heb. 7:25), and unlike Moses, He never grows tired."
       },
       {
        "label": "For Us",
-       "text": "Believers battle the flesh (Amalek) not in self-effort, but through persistent prayer, community support, and reliance on Christ's intercession."
+       "text": "Amalek is often seen as a picture of the flesh, our sinful nature. We fight it with persistent prayer, with the help of other believers, and by leaning on Christ's intercession, not by willpower alone."
       }
      ],
      "cross": "Heb. 7:25; Gal. 5:17; Eph. 6:18"
     },
     {
-     "id": "EXO-DEL-017",
-     "title": "Cleft of the Rock (Moses Sheltered)",
+     "id": "deliverance-and-the-wilderness--the-cleft-of-the-rock",
+     "title": "The Cleft of the Rock",
      "hebrew": "Neqarah",
      "strongs": "H5366",
      "refs": "Exod. 33:21–23",
      "layers": [
       {
        "label": "What It Was",
-       "text": "When Moses asks to see God's glory, the Lord places him in a cleft of the rock, covers him with His hand as His glory passes by, and lets him see only His trailing afterglow (back parts, achor H268)."
+       "text": "Moses asked to see God's glory. God put him in a cleft of the rock and covered him with His hand while His glory passed by. Then Moses saw God's back, but not His face."
       },
       {
        "label": "What It Pictures",
-       "text": "Sheltered encounter with holiness: No mortal can survive God's unveiled face directly; God Himself provides the refuge and veils His glory in mercy."
+       "text": "No one can see God's face and live. God Himself provided a hiding place so Moses could be near His glory and live."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Rock of Ages cleft for us—hiding believers safely in His wounded side so we can behold the glory of God in the face of Jesus Christ (2 Cor. 4:6)."
+       "text": "Christ is our hiding place. In Him we see \"the glory of God in the face of Jesus Christ\" (2 Cor. 4:6)."
       },
       {
        "label": "For Us",
-       "text": "Safely hidden in Christ, the believer often sees God's glory most clearly in retrospect—looking back after He has passed by and recognizing His faithful hand."
+       "text": "Hidden in Christ, you will often see God's glory most clearly afterward, when you look back and see where His hand was."
       }
      ],
      "cross": "1 Cor. 10:4; 2 Cor. 4:6; Col. 3:3"
@@ -451,110 +451,110 @@
    ]
   },
   {
-   "id": "sinai-covenant",
-   "title": "Sinai Covenant",
-   "source": "exodus-02-sinai-covenant-mtb.csv",
+   "id": "the-covenant-at-sinai",
+   "title": "The Covenant at Sinai",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-SIN-001",
-     "title": "Mount Sinai (Fire, Smoke & Trumpet)",
+     "id": "the-covenant-at-sinai--mount-sinai-fire-smoke-and-trumpet",
+     "title": "Mount Sinai: Fire, Smoke, and Trumpet",
      "hebrew": "Sinai",
      "strongs": "H5514",
      "refs": "Exod. 19:16–20",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Quaking mountain shrouded in thick cloud, lightning, and blaring trumpet; boundaries set so none touch it and die."
+       "text": "The mountain shook and was covered in thick cloud, lightning, and the sound of a loud trumpet. God set limits around it, and anyone who touched it would die."
       },
       {
        "label": "What It Pictures",
-       "text": "Unapproachable holiness: Reveals the terrifying majesty of God's Law apart from a mediator."
+       "text": "Sinai shows how terrifying God's holiness is when people stand before His Law with no one to stand between them and Him."
       },
       {
        "label": "In Christ",
-       "text": "Hebrews 12:18–24 contrasts Sinai with Mount Zion—through Jesus, believers approach a joyful heavenly assembly instead of a blazing mountain."
+       "text": "Hebrews 12:18–24 contrasts Sinai with Mount Zion. Through Jesus we come, not to a burning mountain, but to a joyful gathering in the presence of God."
       },
       {
        "label": "For Us",
-       "text": "The Law exposes our need for grace; in Christ, we approach God with reverence yet without terror."
+       "text": "The Law shows us how much we need grace. In Christ we come to God with reverence, but without terror."
       }
      ],
      "cross": "Heb. 12:18–24"
     },
     {
-     "id": "EXO-SIN-002",
-     "title": "Blood of the Covenant",
+     "id": "the-covenant-at-sinai--the-blood-of-the-covenant",
+     "title": "The Blood of the Covenant",
      "hebrew": "Dam",
      "strongs": "H1818",
      "refs": "Exod. 24:6–8",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Half the sacrificial blood splashed on the altar (God's side), half sprinkled on the people (Israel's side)."
+       "text": "Moses threw half of the sacrifice's blood on the altar and sprinkled the other half on the people. He said, \"This is the blood of the covenant\" (Exod. 24:8)."
       },
       {
        "label": "What It Pictures",
-       "text": "Binding union: A covenant ratified in life-blood uniting God and His people."
+       "text": "The covenant joined God and His people, and it was sealed with blood."
       },
       {
        "label": "In Christ",
-       "text": "Jesus uses these exact words at the Last Supper: 'This is my blood of the covenant' (Matt. 26:28)."
+       "text": "At the Last Supper Jesus echoed Moses' words: \"This is My blood of the new covenant\" (Matt. 26:28)."
       },
       {
        "label": "For Us",
-       "text": "Our relationship with God is not a fragile handshake; it is sealed permanently by Christ's blood."
+       "text": "Your relationship with God is not a fragile handshake. Christ's blood has sealed it."
       }
      ],
      "cross": "Matt. 26:28; Heb. 9:18–20"
     },
     {
-     "id": "EXO-SIN-003",
-     "title": "Two Stone Tablets",
+     "id": "the-covenant-at-sinai--the-two-stone-tablets",
+     "title": "The Two Stone Tablets",
      "hebrew": "Luach",
      "strongs": "H3871",
      "refs": "Exod. 31:18; 34:1",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Ten Commandments inscribed by the finger of God on stone—broken after the golden calf, then rewritten and placed inside the Ark."
+       "text": "God wrote the Ten Commandments on stone with His own finger. Moses broke the first tablets after the golden calf. God wrote them again, and they were kept inside the ark."
       },
       {
        "label": "What It Pictures",
-       "text": "Permanent moral standard: Stone reflects the enduring, unchangeable character of God's Law."
+       "text": "Stone shows that God's Law is lasting and does not change, because God's character does not change."
       },
       {
        "label": "In Christ",
-       "text": "Christ kept the Law perfectly in His heart (Ps. 40:8) and writes it by the Spirit onto the fleshy hearts of His people."
+       "text": "Jesus kept the Law from His heart: \"Your law is within my heart\" (Ps. 40:8). Now He writes it by the Spirit on the hearts of His people (Jer. 31:33; 2 Cor. 3:3)."
       },
       {
        "label": "For Us",
-       "text": "True obedience is no longer external stone-tablet legalism, but inward Spirit-empowered love."
+       "text": "Obedience is no longer only rules written on stone. It is love for God, worked in us by the Spirit."
       }
      ],
      "cross": "Ps. 40:8; Jer. 31:33; 2 Cor. 3:3"
     },
     {
-     "id": "EXO-SIN-004",
-     "title": "Moses' Shining Face & Veil",
+     "id": "the-covenant-at-sinai--the-shining-face-of-moses-and-the-veil",
+     "title": "The Shining Face of Moses and the Veil",
      "hebrew": "Masveh",
      "strongs": "H4533",
      "refs": "Exod. 34:29–35",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Moses' face radiated glory after speaking with God; he wore a veil before Israel so they wouldn't see the glory fading."
+       "text": "Moses' face shone after he spoke with God. He put a veil over his face when he spoke with the people."
       },
       {
        "label": "What It Pictures",
-       "text": "Fading Old Covenant glory: Reflected glory that was real, yet temporary and external."
+       "text": "Paul explains that the veil kept Israel from seeing the glory fade (2 Cor. 3:13). The glory of the old covenant was real, but it did not last."
       },
       {
        "label": "In Christ",
-       "text": "Paul (2 Cor. 3:13–18) explains that the veil is removed in Christ, whose glory never fades."
+       "text": "In Christ the veil is taken away, and His glory never fades (2 Cor. 3:14–16)."
       },
       {
        "label": "For Us",
-       "text": "With unveiled faces, believers behold the glory of Christ in Scripture and are steadily transformed into His image."
+       "text": "With unveiled faces we look at the glory of the Lord in His Word, and we are being changed into His likeness (2 Cor. 3:18)."
       }
      ],
      "cross": "2 Cor. 3:13–18"
@@ -562,38 +562,38 @@
    ]
   },
   {
-   "id": "tabernacle-architecture",
-   "title": "Tabernacle Architecture",
-   "source": "exodus-03-tabernacle-architecture-mtb.csv",
+   "id": "the-tabernacle-and-its-rooms",
+   "title": "The Tabernacle and Its Rooms",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-ARC-001",
-     "title": "The Tabernacle (Overall Dwelling)",
+     "id": "the-tabernacle-and-its-rooms--the-tabernacle",
+     "title": "The Tabernacle",
      "hebrew": "Mishkan",
      "strongs": "H4908",
      "refs": "Exod. 25:8–9; 40:34–38",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Portable sanctuary ('dwelling place') erected at the center of Israel's camp so God could dwell among His redeemed people."
+       "text": "The tabernacle was a portable tent sanctuary set up in the middle of Israel's camp. God said, \"Let them make Me a sanctuary, that I may dwell among them\" (Exod. 25:8). When it was finished, His glory filled it."
       },
       {
        "label": "What It Pictures",
-       "text": "Three-dimensional blueprint of redemption: Read inside-out (God's grace reaching out) and outside-in (man's approach to God)."
+       "text": "The tabernacle is a picture of redemption you can walk through. From the inside out, it shows God coming out to His people. From the outside in, it shows how a sinner can come near to God."
       },
       {
        "label": "In Christ",
-       "text": "John 1:14 literally says the Word became flesh and 'tabernacled' (eskenosen) among us—Jesus is the living Tabernacle."
+       "text": "John writes that the Word became flesh and \"dwelt among us\" (John 1:14). The Greek word means He pitched His tent among us. Jesus is God living among His people."
       },
       {
        "label": "For Us",
-       "text": "The Church and each individual believer are now God's dwelling place by the Holy Spirit."
+       "text": "Today the church, and each believer, is God's dwelling place by the Holy Spirit (1 Cor. 3:16; 6:19)."
       }
      ],
      "cross": "John 1:14; 1 Cor. 3:16; 6:19; Rev. 21:3"
     },
     {
-     "id": "EXO-ARC-002",
+     "id": "the-tabernacle-and-its-rooms--the-heavenly-pattern",
      "title": "The Heavenly Pattern",
      "hebrew": "Tavnit",
      "strongs": "H8403",
@@ -601,25 +601,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Exact architectural blueprint shown to Moses on Mount Sinai—nothing left to human invention."
+       "text": "God showed Moses an exact pattern on the mountain and told him to build everything according to it. Nothing was left to human invention."
       },
       {
        "label": "What It Pictures",
-       "text": "Copy of heaven: Earthly worship is patterned after eternal, heavenly realities."
+       "text": "Worship on earth was modeled on realities in heaven."
       },
       {
        "label": "In Christ",
-       "text": "Hebrews 8:5 explains the earthly sanctuary was a copy and shadow of the heavenly sanctuary where Christ now ministers."
+       "text": "Hebrews says the earthly sanctuary was \"the copy and shadow of the heavenly things\" (Heb. 8:5). Christ now serves in the true sanctuary in heaven."
       },
       {
        "label": "For Us",
-       "text": "Believers worship according to God's revealed Word, anchoring our hope in the eternal heavenly reality."
+       "text": "We worship the way God has revealed in His Word, and our hope rests on what is real and lasting in heaven."
       }
      ],
      "cross": "Heb. 8:5; 9:23–24"
     },
     {
-     "id": "EXO-ARC-003",
+     "id": "the-tabernacle-and-its-rooms--the-outer-court",
      "title": "The Outer Court",
      "hebrew": "Chatzer",
      "strongs": "H2691",
@@ -627,25 +627,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Open-air 100x50 cubit courtyard enclosed by white linen curtains, housing the Bronze Altar and Bronze Laver."
+       "text": "The courtyard was an open-air area 100 cubits long and 50 cubits wide, enclosed by white linen curtains. It held the bronze altar and the bronze laver."
       },
       {
        "label": "What It Pictures",
-       "text": "Zone of Justification & Cleansing: Accessible to all clean Israelites; where sin is judged and daily grime is washed."
+       "text": "Every clean Israelite could come into the court. Here sin was dealt with at the altar, and the priests washed at the laver."
       },
       {
        "label": "In Christ",
-       "text": "Christ's earthly ministry and cross took place in the open 'outer court' of this world for all to see."
+       "text": "Jesus' ministry and His cross happened out in the open, in the \"outer court\" of this world, for everyone to see."
       },
       {
        "label": "For Us",
-       "text": "Every believer's journey begins at the cross (Altar) and continues in daily cleansing through the Word (Laver)."
+       "text": "Every believer's walk with God begins at the cross (the altar) and continues with daily cleansing through the Word (the laver)."
       }
      ],
      "cross": "Heb. 13:10–12; Eph. 5:26"
     },
     {
-     "id": "EXO-ARC-004",
+     "id": "the-tabernacle-and-its-rooms--the-holy-place",
      "title": "The Holy Place",
      "hebrew": "Qodesh",
      "strongs": "H6944",
@@ -653,25 +653,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "First covered room (20x10 cubits) of the tent, accessible only to priests; houses the Lampstand, Showbread Table, and Incense Altar."
+       "text": "The Holy Place was the first room of the tent, open only to the priests. It held the lampstand, the table of showbread, and the altar of incense. Its only light came from the lampstand."
       },
       {
        "label": "What It Pictures",
-       "text": "Zone of Sanctification & Worship: Illuminated solely by the Menorah; where priests feed, shine, and intercede."
+       "text": "In the Holy Place the priests were fed, kept the light burning, and offered incense. It is a picture of a life of worship."
       },
       {
        "label": "In Christ",
-       "text": "Christ is our Light, our Bread, and our Intercessor—the full sustenance of our spiritual life."
+       "text": "Christ is our light, our bread, and our intercessor. Everything in the Holy Place points to Him."
       },
       {
        "label": "For Us",
-       "text": "As a royal priesthood, believers live daily in the Holy Place—feeding on Christ, shining His light, and praying in the Spirit."
+       "text": "Believers are a royal priesthood (1 Pet. 2:9). We live in the Holy Place every day, feeding on Christ, shining His light, and praying."
       }
      ],
      "cross": "1 Pet. 2:5, 9; Heb. 9:2"
     },
     {
-     "id": "EXO-ARC-005",
+     "id": "the-tabernacle-and-its-rooms--the-most-holy-place",
      "title": "The Most Holy Place",
      "hebrew": "Qodesh HaQodashim",
      "strongs": "H6944",
@@ -679,19 +679,19 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Innermost 10x10x10 cubit cube behind the veil, housing only the Ark of the Covenant and Shekinah glory; entered once a year by the High Priest."
+       "text": "The Most Holy Place was the inner room behind the veil. It held only the ark of the covenant, and God's presence rested there. It is usually understood to have been a perfect cube. Only the high priest entered, once a year."
       },
       {
        "label": "What It Pictures",
-       "text": "Zone of Immediate Presence: God's earthly throne room—perfect cube mirroring the New Jerusalem (Rev. 21:16)."
+       "text": "This was God's throne room on earth. The new Jerusalem is also described as a cube (Rev. 21:16), a city filled with God's presence."
       },
       {
        "label": "In Christ",
-       "text": "Christ entered the true Most Holy Place in heaven with His own blood, tearing the veil so we may enter with Him."
+       "text": "Christ entered the true Most Holy Place in heaven with His own blood (Heb. 9:12). He opened the way for us to come in with Him."
       },
       {
        "label": "For Us",
-       "text": "Believers draw near directly to the Father's immediate presence with bold confidence through Jesus."
+       "text": "You can come straight into the Father's presence with confidence, through Jesus (Heb. 10:19)."
       }
      ],
      "cross": "Heb. 9:3, 12; 10:19; Rev. 21:16"
@@ -701,10 +701,10 @@
   {
    "id": "tabernacle-materials",
    "title": "Tabernacle Materials",
-   "source": "exodus-04a-tabernacle-materials-mtb.csv",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-MAT-001",
+     "id": "tabernacle-materials--gold",
      "title": "Gold",
      "hebrew": "Zahav",
      "strongs": "H2091",
@@ -712,25 +712,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Pure, incorruptible precious metal used throughout the Holy Place and Most Holy Place furnishings and wall boards."
+       "text": "Pure gold covered the furniture of the Holy Place and the Most Holy Place, and the boards of the walls."
       },
       {
        "label": "What It Pictures",
-       "text": "Divinity & Glory: Reflects the incorruptible majesty, purity, and royalty of God."
+       "text": "Gold does not rust or tarnish. It pictures God's glory, purity, and majesty."
       },
       {
        "label": "In Christ",
-       "text": "Christ's divine nature, eternal kingship, and heavenly glory."
+       "text": "Gold points to Christ as God, the eternal King in His heavenly glory."
       },
       {
        "label": "For Us",
-       "text": "Believers are refined like gold through trials to reflect Christ's glory."
+       "text": "God refines believers like gold through trials, so that our faith shows Christ's glory (1 Pet. 1:7)."
       }
      ],
      "cross": "1 Pet. 1:7; Rev. 3:18"
     },
     {
-     "id": "EXO-MAT-002",
+     "id": "tabernacle-materials--silver",
      "title": "Silver",
      "hebrew": "Keseph",
      "strongs": "H3701",
@@ -738,51 +738,51 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Collected as the half-shekel 'ransom money' (kopher) from every numbered Israelite and melted into 100 heavy foundation sockets holding up the Tabernacle."
+       "text": "Every Israelite who was counted paid a half shekel of silver as \"a ransom for himself\" (Exod. 30:12). The silver was melted into 100 sockets that held up the tabernacle's walls."
       },
       {
        "label": "What It Pictures",
-       "text": "Redemption & Atonement: Explicitly tied to ransom; the entire sanctuary stood on a foundation of redemption."
+       "text": "Silver is tied to ransom. The whole sanctuary literally stood on a foundation of redemption."
       },
       {
        "label": "In Christ",
-       "text": "Christ is our Ransom—His redemptive work is the sole foundation supporting God's dwelling."
+       "text": "Christ is our ransom. We were not redeemed with silver or gold, but with His precious blood (1 Pet. 1:18–19)."
       },
       {
        "label": "For Us",
-       "text": "Our standing before God rests on the solid silver sockets of redemption, never on shifting sand."
+       "text": "Your standing before God rests on the solid foundation of redemption, never on shifting sand."
       }
      ],
      "cross": "1 Cor. 3:11; 1 Pet. 1:18–19"
     },
     {
-     "id": "EXO-MAT-003",
-     "title": "Bronze / Brass",
+     "id": "tabernacle-materials--bronze",
+     "title": "Bronze",
      "hebrew": "Nechoshet",
      "strongs": "H5178",
      "refs": "Exod. 27:1–6; 30:18",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Hard, fire-resistant metal used in the Outer Court (Bronze Altar, Bronze Laver, and courtyard sockets)."
+       "text": "Bronze is a hard metal that holds up under fire. It was used in the outer court for the altar, the laver, and the sockets of the courtyard."
       },
       {
        "label": "What It Pictures",
-       "text": "Judgment & Endurance: Withstands intense altar fire where sin is judged and washed."
+       "text": "The bronze altar stood in the fire where sacrifices for sin were burned. Bronze pictures judgment, and endurance under it."
       },
       {
        "label": "In Christ",
-       "text": "Christ endured the full heat of divine judgment on the cross without breaking."
+       "text": "Christ bore the full heat of God's judgment on the cross and did not give way."
       },
       {
        "label": "For Us",
-       "text": "Because judgment fell on Christ at the bronze altar, believers walk free from condemnation."
+       "text": "Because judgment fell on Christ, there is no condemnation for those who are in Him (Rom. 8:1)."
       }
      ],
      "cross": "Rom. 8:1; Rev. 1:15"
     },
     {
-     "id": "EXO-MAT-004",
+     "id": "tabernacle-materials--acacia-wood",
      "title": "Acacia Wood",
      "hebrew": "Shittah",
      "strongs": "H7848",
@@ -790,123 +790,123 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Dense, rot-resistant desert hardwood used for the Ark, Table, Incense Altar, Bronze Altar, and wall frames—overlaid with gold or bronze."
+       "text": "Acacia is a hard desert wood that resists rot. It was used for the ark, the table, both altars, and the wall boards, and then covered with gold or bronze."
       },
       {
        "label": "What It Pictures",
-       "text": "Incorruptible Humanity: Grows in dry desert soil yet resists decay."
+       "text": "The wood grows in dry desert ground yet does not decay."
       },
       {
        "label": "In Christ",
-       "text": "Christ's true, sinless, incorruptible humanity—a 'root out of dry ground' (Isa. 53:2) united with deity (gold)."
+       "text": "Acacia wood is often seen as a picture of Christ's sinless humanity. He grew up \"as a root out of dry ground\" (Isa. 53:2), and in Him true humanity is joined to deity (the gold)."
       },
       {
        "label": "For Us",
-       "text": "In Christ, our fragile humanity is clothed in His righteousness and made durable for eternal service."
+       "text": "In Christ our weak humanity is clothed with His righteousness and made fit for His service."
       }
      ],
      "cross": "Isa. 53:2; Phil. 2:6–8"
     },
     {
-     "id": "EXO-MAT-005",
-     "title": "Fine Twined Linen",
+     "id": "tabernacle-materials--fine-woven-linen",
+     "title": "Fine Woven Linen",
      "hebrew": "Shesh",
      "strongs": "H8336",
      "refs": "Exod. 26:1; 27:9",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Bright white, tightly woven linen forming the 100x50 cubit courtyard fence, inner curtains, and priestly tunics."
+       "text": "Fine white linen formed the courtyard fence, the inner curtains, and the priests' garments."
       },
       {
        "label": "What It Pictures",
-       "text": "Purity & Righteousness: Creates a spotless white boundary separating the holy sanctuary from the camp."
+       "text": "The white fence marked a clean boundary between the camp and God's holy dwelling. It pictures purity and righteousness."
       },
       {
        "label": "In Christ",
-       "text": "Christ's spotless, sinless righteousness."
+       "text": "Christ's perfect, sinless righteousness."
       },
       {
        "label": "For Us",
-       "text": "The fine linen of the saints' righteous deeds, lived out in union with Christ."
+       "text": "Revelation describes fine linen as \"the righteous acts of the saints\" (Rev. 19:8), lived out in union with Christ."
       }
      ],
      "cross": "Rev. 19:8"
     },
     {
-     "id": "EXO-MAT-006",
-     "title": "Goat's Hair Curtain",
+     "id": "tabernacle-materials--the-goats-hair-curtains",
+     "title": "The Goats' Hair Curtains",
      "hebrew": "Ez",
      "strongs": "H5795",
      "refs": "Exod. 26:7–13",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Second roof layer woven from goat's hair—the signature animal of the sin offering—draped over the inner linen curtains."
+       "text": "Curtains woven from goats' hair formed the tent over the inner linen curtains."
       },
       {
        "label": "What It Pictures",
-       "text": "Sin-Bearing Covering: Covers and protects the inner beauty of the sanctuary."
+       "text": "Goats were often used as sin offerings (Lev. 4:23). The goats' hair covering pictures sin being covered."
       },
       {
        "label": "In Christ",
-       "text": "Christ became our sin offering, bearing our guilt to shelter us."
+       "text": "Christ became a sin offering for us. God made Him who knew no sin to be sin for us (2 Cor. 5:21)."
       },
       {
        "label": "For Us",
-       "text": "Believers are covered by Christ's sin-bearing sacrifice."
+       "text": "Believers are covered by Christ, who bore their sin."
       }
      ],
      "cross": "Lev. 4:23; 2 Cor. 5:21"
     },
     {
-     "id": "EXO-MAT-007",
-     "title": "Ram Skins Dyed Red",
+     "id": "tabernacle-materials--rams-skins-dyed-red",
+     "title": "Rams' Skins Dyed Red",
      "hebrew": "Ayil",
      "strongs": "H352",
      "refs": "Exod. 26:14",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Third roof layer made from skins of rams (the consecration/guilt-offering animal) dyed crimson red."
+       "text": "A covering of rams' skins dyed red went over the goats' hair tent."
       },
       {
        "label": "What It Pictures",
-       "text": "Consecration Unto Blood: Pictures wholehearted devotion sealed in blood."
+       "text": "The ram was the animal of the priests' ordination (Lev. 8:22). The red skins picture a life given to God and sealed in blood."
       },
       {
        "label": "In Christ",
-       "text": "Christ's total consecration to the Father's will, obedient even to the shedding of His blood."
+       "text": "Christ gave Himself completely to the Father's will and was obedient to the point of death (Phil. 2:8)."
       },
       {
        "label": "For Us",
-       "text": "Believers are called to consecrated, wholehearted loyalty to Christ."
+       "text": "Believers are called to wholehearted devotion to Christ."
       }
      ],
      "cross": "Lev. 8:22; Phil. 2:8"
     },
     {
-     "id": "EXO-MAT-008",
-     "title": "Fine Leather / Weatherproof Skins",
+     "id": "tabernacle-materials--the-outer-covering-of-skins",
+     "title": "The Outer Covering of Skins",
      "hebrew": "Tachash",
      "strongs": "H8476",
      "refs": "Exod. 26:14",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Outermost weatherproof covering protecting the Tabernacle from desert sun, wind, and sandstorms."
+       "text": "The outermost covering protected the tabernacle from sun, wind, and sand. The NKJV calls it badger skins; the exact animal is uncertain."
       },
       {
        "label": "What It Pictures",
-       "text": "Humble Exterior, Guarded Glory: Plain and rugged on the outside while shielding priceless gold inside."
+       "text": "From the outside the tabernacle looked plain and rough, but inside it was covered with gold."
       },
       {
        "label": "In Christ",
-       "text": "Christ's humble earthly appearance ('no beauty that we should desire Him,' Isa. 53:2) concealing infinite divine glory."
+       "text": "Christ looked ordinary on the outside. He had \"no beauty that we should desire Him\" (Isa. 53:2), yet the fullness of God lived in Him."
       },
       {
        "label": "For Us",
-       "text": "True spiritual beauty is inward; believers are sheltered from the storms of the world in Christ."
+       "text": "True beauty is on the inside. God puts His treasure in plain clay pots (2 Cor. 4:7), and in Christ we are sheltered from the storms of the world."
       }
      ],
      "cross": "Isa. 53:2; 2 Cor. 4:7"
@@ -916,36 +916,36 @@
   {
    "id": "tabernacle-colors",
    "title": "Tabernacle Colors",
-   "source": "exodus-04b-tabernacle-colors-mtb.csv",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-COL-001",
+     "id": "tabernacle-colors--blue",
      "title": "Blue",
-     "hebrew": "Tekeleth",
+     "hebrew": "Tekhelet",
      "strongs": "H8504",
      "refs": "Exod. 25:4; 26:1, 31",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Deep sky-blue dye woven into the inner curtains, veil, gate, and High Priest's robe."
+       "text": "Blue yarn was woven into the inner curtains, the veil, the gate, and the high priest's robe."
       },
       {
        "label": "What It Pictures",
-       "text": "Heavenly Origin: Color of the sky and God's sapphire throne pavement (Exod. 24:10)."
+       "text": "Blue is the color of the sky, and of the pavement like sapphire under God's feet (Exod. 24:10). It speaks of heaven."
       },
       {
        "label": "In Christ",
-       "text": "Christ, the Lord from heaven (1 Cor. 15:47)."
+       "text": "Christ is \"the Lord from heaven\" (1 Cor. 15:47)."
       },
       {
        "label": "For Us",
-       "text": "Believers set their minds on things above, living as citizens of heaven."
+       "text": "Believers set their minds on things above and live as citizens of heaven (Col. 3:1–2)."
       }
      ],
      "cross": "Exod. 24:10; 1 Cor. 15:47; Col. 3:1–2"
     },
     {
-     "id": "EXO-COL-002",
+     "id": "tabernacle-colors--purple",
      "title": "Purple",
      "hebrew": "Argaman",
      "strongs": "H713",
@@ -953,25 +953,25 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Rare, costly royal purple dye blended with blue and scarlet in the curtains, veil, and priestly ephod."
+       "text": "Purple yarn, a rare and costly dye, was woven with blue and scarlet into the curtains, the veil, and the ephod."
       },
       {
        "label": "What It Pictures",
-       "text": "Royalty & Majesty: Color of kingship and sovereign authority."
+       "text": "Purple was the color of kings. It speaks of royalty and authority."
       },
       {
        "label": "In Christ",
-       "text": "Christ, the King of Kings—mocked in a purple robe yet reigning from the cross."
+       "text": "Christ is the King of kings. Soldiers mocked Him in a purple robe (John 19:2), yet He reigned from the cross."
       },
       {
        "label": "For Us",
-       "text": "Believers are a royal priesthood, reigning in life through Christ."
+       "text": "Believers are a royal priesthood (1 Pet. 2:9) and reign in life through Christ (Rom. 5:17)."
       }
      ],
      "cross": "John 19:2; Rom. 5:17; 1 Pet. 2:9"
     },
     {
-     "id": "EXO-COL-003",
+     "id": "tabernacle-colors--scarlet",
      "title": "Scarlet",
      "hebrew": "Shani",
      "strongs": "H8144",
@@ -979,37 +979,37 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Deep crimson dye produced from the crushed crimson worm (tola'at) woven into the sanctuary fabrics."
+       "text": "Scarlet yarn was woven into the sanctuary fabrics. The Hebrew phrase behind \"scarlet\" includes the word for worm, because the red dye came from a crushed insect."
       },
       {
        "label": "What It Pictures",
-       "text": "Sacrifice & Blood: Visual reminder of poured-out life and atonement."
+       "text": "Scarlet speaks of sacrifice and blood, life poured out to make atonement."
       },
       {
        "label": "In Christ",
-       "text": "Christ's shed blood—crushed for our iniquities (Ps. 22:6 uses tola'at for the suffering Messiah)."
+       "text": "In Psalm 22, the psalm of the suffering Messiah, He says, \"I am a worm\" (Ps. 22:6). The same Hebrew word is used. Christ was crushed so His blood could cleanse us."
       },
       {
        "label": "For Us",
-       "text": "Our scarlet sins are washed white through Christ's sacrificial blood."
+       "text": "\"Though your sins are like scarlet, they shall be as white as snow\" (Isa. 1:18)."
       }
      ],
      "cross": "Ps. 22:6; Isa. 1:18; Heb. 9:19"
     },
     {
-     "id": "EXO-COL-004",
-     "title": "White (Fine Linen)",
+     "id": "tabernacle-colors--white",
+     "title": "White",
      "hebrew": "Shesh",
      "strongs": "H8336",
      "refs": "Exod. 26:1; 27:9",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Unbleached, spotless white linen serving as the background for the embroidered curtains and courtyard fence."
+       "text": "White linen was the background for the embroidered curtains and formed the courtyard fence."
       },
       {
        "label": "What It Pictures",
-       "text": "Holiness & Purity: Moral spotlessness and light."
+       "text": "White speaks of holiness, purity, and light."
       },
       {
        "label": "In Christ",
@@ -1017,7 +1017,7 @@
       },
       {
        "label": "For Us",
-       "text": "Walking in purity and integrity before a watching world."
+       "text": "Believers are called to live pure and honest lives before a watching world."
       }
      ],
      "cross": "Rev. 19:8; 1 John 1:5"
@@ -1027,238 +1027,238 @@
   {
    "id": "tabernacle-numbers",
    "title": "Tabernacle Numbers",
-   "source": "exodus-04c-tabernacle-numbers-mtb.csv",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-NUM-001",
-     "title": "The Number 1",
+     "id": "tabernacle-numbers--one",
+     "title": "One",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "1 Gate, 1 Altar, 1 Ark, 1 Tabernacle"
+       "text": "One gate, one altar, one ark, one tabernacle."
       },
       {
        "label": "What It Pictures",
-       "text": "Unity & Exclusivity: One God, one way of approach."
+       "text": "There is one God and one way to come to Him."
       },
       {
        "label": "In Christ",
-       "text": "One Mediator between God and humanity—Jesus Christ."
+       "text": "There is one Mediator between God and people, the Man Christ Jesus (1 Tim. 2:5). Jesus said, \"I am the way\" (John 14:6)."
       },
       {
        "label": "For Us",
-       "text": "Believers rest in the exclusive sufficiency of Christ and pursue unity in His Body."
+       "text": "Rest in Christ as all you need, and work for unity in His body."
       }
      ],
      "cross": "Deut. 6:4; John 14:6; 1 Tim. 2:5"
     },
     {
-     "id": "EXO-NUM-002",
-     "title": "The Number 3",
+     "id": "tabernacle-numbers--three",
+     "title": "Three",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "3 Zones (Court, Holy, Most Holy); 3 entrances"
+       "text": "Three areas: the court, the Holy Place, and the Most Holy Place. Three entrances."
       },
       {
        "label": "What It Pictures",
-       "text": "Divine Fullness: Completeness of God's dwelling and triune pattern."
+       "text": "Three speaks of fullness, and many see in it the triune pattern of God."
       },
       {
        "label": "In Christ",
-       "text": "Access to the Father, through the Son, by the Spirit."
+       "text": "We come to the Father, through the Son, by the Spirit (Eph. 2:18)."
       },
       {
        "label": "For Us",
-       "text": "Our worship and fellowship are thoroughly Trinitarian."
+       "text": "Our worship and our fellowship involve Father, Son, and Holy Spirit."
       }
      ],
      "cross": "Eph. 2:18; 2 Cor. 13:14"
     },
     {
-     "id": "EXO-NUM-003",
-     "title": "The Number 4",
+     "id": "tabernacle-numbers--four",
+     "title": "Four",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "4 Altar horns, 4 rings on Ark/Table, 4 pillars at Inner Veil, 4 colors"
+       "text": "Four horns on the altar, four rings on the ark and the table, four pillars for the veil, four colors."
       },
       {
        "label": "What It Pictures",
-       "text": "Earth & Universality: The four corners of the earth."
+       "text": "Four speaks of the whole earth, its four corners."
       },
       {
        "label": "In Christ",
-       "text": "Christ's atonement and gospel are offered to every nation, tribe, and tongue."
+       "text": "Christ's sacrifice and gospel are for every tribe, tongue, people, and nation (Rev. 5:9)."
       },
       {
        "label": "For Us",
-       "text": "Believers carry the gospel globally without partiality."
+       "text": "Believers take the gospel to everyone, without favoritism."
       }
      ],
      "cross": "Matt. 28:19; Rev. 5:9"
     },
     {
-     "id": "EXO-NUM-004",
-     "title": "The Number 5",
+     "id": "tabernacle-numbers--five",
+     "title": "Five",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "5 pillars at Holy Place entrance, 5 bars, 5 cubits courtyard height"
+       "text": "Five pillars at the entrance to the Holy Place, five bars on each side wall, a courtyard fence five cubits high."
       },
       {
        "label": "What It Pictures",
-       "text": "Grace & Human Responsibility: Half of ten; the measure of gracious entry."
+       "text": "Five is often taken as the number of grace."
       },
       {
        "label": "In Christ",
-       "text": "Christ is full of grace and truth, opening the entrance to God's house."
+       "text": "Christ came \"full of grace and truth\" (John 1:14) and opened the way into God's house."
       },
       {
        "label": "For Us",
-       "text": "We enter God's house by grace through faith, walking in responsible stewardship."
+       "text": "We come into God's house by grace through faith, and then we live as faithful stewards (Eph. 2:8–10)."
       }
      ],
      "cross": "John 1:14; Eph. 2:8–10"
     },
     {
-     "id": "EXO-NUM-005",
-     "title": "The Number 7",
+     "id": "tabernacle-numbers--seven",
+     "title": "Seven",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "7 lamps on Menorah; 7 days of consecration; 7-fold sprinkling"
+       "text": "Seven lamps on the lampstand, seven days to ordain the priests, blood sprinkled seven times."
       },
       {
        "label": "What It Pictures",
-       "text": "Completeness & Perfection: Echoes the seven days of creation."
+       "text": "Seven speaks of completeness and recalls the seven days of creation."
       },
       {
        "label": "In Christ",
-       "text": "The sevenfold perfection of the Holy Spirit and Christ's finished work."
+       "text": "Christ's work is complete. Revelation pictures the fullness of the Spirit as seven lamps before God's throne (Rev. 4:5)."
       },
       {
        "label": "For Us",
-       "text": "Believers rest in the complete, perfected salvation Christ accomplished."
+       "text": "Rest in the full and finished salvation Christ has given you."
       }
      ],
      "cross": "Gen. 2:2–3; Rev. 4:5"
     },
     {
-     "id": "EXO-NUM-006",
-     "title": "The Number 10",
+     "id": "tabernacle-numbers--ten",
+     "title": "Ten",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "10 Commandments, 10 inner curtains, 10x10x10 cubit Most Holy Place"
+       "text": "Ten Commandments, ten inner curtains, and a Most Holy Place usually understood to measure ten cubits each way."
       },
       {
        "label": "What It Pictures",
-       "text": "Testing & Lawful Completeness: Full measure of divine order."
+       "text": "Ten speaks of the full measure of God's order and His Law."
       },
       {
        "label": "In Christ",
-       "text": "Christ fulfilled the full ten-commandment standard of God's Law on our behalf."
+       "text": "Christ fulfilled the whole Law for us (Matt. 5:17)."
       },
       {
        "label": "For Us",
-       "text": "Believers honor God's moral order out of love rather than legalistic fear."
+       "text": "Believers honor God's moral order out of love, not out of fear."
       }
      ],
      "cross": "Exod. 20:1–17; Matt. 5:17"
     },
     {
-     "id": "EXO-NUM-007",
-     "title": "The Number 12",
+     "id": "tabernacle-numbers--twelve",
+     "title": "Twelve",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "12 Showbread loaves, 12 Breastpiece stones, 12 pillars at Sinai"
+       "text": "Twelve loaves of showbread, twelve stones on the breastpiece, twelve pillars at Sinai."
       },
       {
        "label": "What It Pictures",
-       "text": "God's Covenant People: Representational completeness of Israel."
+       "text": "Twelve stands for the whole people of God, all twelve tribes."
       },
       {
        "label": "In Christ",
-       "text": "Christ builds His people on the twelve apostles—every believer represented before God."
+       "text": "Christ built His church on the foundation of the twelve apostles. The new Jerusalem has twelve gates and twelve foundations (Rev. 21:12–14)."
       },
       {
        "label": "For Us",
-       "text": "No believer is forgotten; every member has a secure place in God's covenant family."
+       "text": "No believer is forgotten. Each one has a secure place in God's family."
       }
      ],
      "cross": "Exod. 24:4; Rev. 21:12–14"
     },
     {
-     "id": "EXO-NUM-008",
-     "title": "The Number 40",
+     "id": "tabernacle-numbers--forty",
+     "title": "Forty",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "40 silver sockets under north/south walls; Moses' 40 days on Sinai"
+       "text": "Forty silver sockets under each long wall. Moses was on the mountain forty days."
       },
       {
        "label": "What It Pictures",
-       "text": "Testing & Preparation: A full season of trial leading to covenant maturity."
+       "text": "Forty speaks of a full season of testing and preparation."
       },
       {
        "label": "In Christ",
-       "text": "Christ's 40 days in the wilderness overcoming temptation where Israel failed."
+       "text": "Jesus was tested forty days in the wilderness and overcame where Israel had failed (Matt. 4:1–11)."
       },
       {
        "label": "For Us",
-       "text": "Seasons of testing are God's workshop for strengthening faith and endurance."
+       "text": "Seasons of testing are where God strengthens our faith and endurance."
       }
      ],
      "cross": "Exod. 24:18; Matt. 4:1–11"
     },
     {
-     "id": "EXO-NUM-009",
-     "title": "The Number 50",
+     "id": "tabernacle-numbers--fifty",
+     "title": "Fifty",
      "hebrew": "",
      "strongs": "",
      "refs": "",
      "layers": [
       {
        "label": "Where It Appears",
-       "text": "50 gold clasps, 50 bronze clasps, 50-cubit courtyard width"
+       "text": "Fifty gold clasps, fifty bronze clasps, a courtyard fifty cubits wide."
       },
       {
        "label": "What It Pictures",
-       "text": "Jubilee & Liberty: Seven sevens plus one (Pentecost/Jubilee)."
+       "text": "Fifty recalls the Year of Jubilee, when liberty was proclaimed (Lev. 25:10), and the Feast of Weeks fifty days after Passover."
       },
       {
        "label": "In Christ",
-       "text": "Christ proclaims true Jubilee liberty and pours out the Spirit at Pentecost."
+       "text": "Christ proclaims true liberty, and fifty days after His resurrection He poured out the Spirit at Pentecost (Acts 2:1–4)."
       },
       {
        "label": "For Us",
-       "text": "Believers walk in spiritual freedom and Spirit-empowered joy."
+       "text": "Believers live in freedom and in the joy of the Spirit."
       }
      ],
      "cross": "Lev. 25:10; Acts 2:1–4"
@@ -1266,240 +1266,240 @@
    ]
   },
   {
-   "id": "tabernacle-furnishings",
-   "title": "Tabernacle Furnishings",
-   "source": "exodus-05-tabernacle-furnishings-mtb-v2.csv",
+   "id": "tabernacle-furniture",
+   "title": "Tabernacle Furniture",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-FUR-001",
-     "title": "Gate of the Courtyard",
+     "id": "tabernacle-furniture--the-gate-of-the-court",
+     "title": "The Gate of the Court",
      "hebrew": "Sha'ar",
      "strongs": "H8179",
-     "refs": "Exod. 27:16",
+     "refs": "Exod. 27:13–16",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Single 20-cubit-wide eastern entrance woven of blue, purple, scarlet, and white linen."
+       "text": "The courtyard had one entrance on the east side. It was twenty cubits wide, a screen woven of blue, purple, scarlet, and fine linen."
       },
       {
        "label": "What It Pictures",
-       "text": "One wide, welcoming way: Only one entry, yet broad enough for all who come."
+       "text": "There was only one way in, yet the way was wide enough for all who came."
       },
       {
        "label": "In Christ",
-       "text": "'I am the door. If anyone enters by me, he will be saved' (John 10:9)."
+       "text": "Jesus said, \"I am the door. If anyone enters by Me, he will be saved\" (John 10:9)."
       },
       {
        "label": "For Us",
-       "text": "Salvation is exclusive in Christ alone, yet wide open to anyone who comes in faith."
+       "text": "Salvation is found only in Christ, yet the door is wide open to anyone who comes in faith."
       }
      ],
      "cross": "John 10:9; 14:6"
     },
     {
-     "id": "EXO-FUR-002",
-     "title": "Bronze Altar",
+     "id": "tabernacle-furniture--the-bronze-altar",
+     "title": "The Bronze Altar",
      "hebrew": "Mizbeach",
      "strongs": "H4196",
      "refs": "Exod. 27:1–8",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Acacia wood overlaid with bronze; 4 horns; perpetual fire for daily sacrifices in the Outer Court."
+       "text": "The altar of burnt offering was made of acacia wood covered with bronze, with a horn on each corner. Its fire was never to go out (Lev. 6:13)."
       },
       {
        "label": "What It Pictures",
-       "text": "Substitution & judgment: Sin must be judged before anyone can advance toward God."
+       "text": "The altar was the first thing a worshiper met. Sin had to be dealt with by sacrifice before anyone could come closer to God."
       },
       {
        "label": "In Christ",
-       "text": "The cross of Christ—where sin was judged once for all (Heb. 13:10)."
+       "text": "The altar points to the cross, where Christ bore our sins in His own body once for all (1 Pet. 2:24; Heb. 13:10)."
       },
       {
        "label": "For Us",
-       "text": "The Christian life begins at the cross; we never move past our need for Christ's sacrifice."
+       "text": "The Christian life starts at the cross, and we never move past our need for Christ's sacrifice."
       }
      ],
      "cross": "Heb. 13:10; 1 Pet. 2:24"
     },
     {
-     "id": "EXO-FUR-003",
-     "title": "Bronze Laver",
+     "id": "tabernacle-furniture--the-bronze-laver",
+     "title": "The Bronze Laver",
      "hebrew": "Kiyor",
      "strongs": "H3595",
      "refs": "Exod. 30:17–21; 38:8",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Basin cast from bronze mirrors of serving women; priests washed hands and feet before ministering."
+       "text": "The laver was a bronze basin made from the mirrors of the women who served at the door of the tabernacle. The priests washed their hands and feet in it before they served."
       },
       {
        "label": "What It Pictures",
-       "text": "Daily cleansing: Mirrors expose grime; water washes away daily dust before service."
+       "text": "The mirrors show the dirt; the water washes it away. The priests needed daily cleansing to serve."
       },
       {
        "label": "In Christ",
-       "text": "Christ washes His Church 'by the washing of water with the word' (Eph. 5:26; John 13:10)."
+       "text": "Christ cleanses His church \"with the washing of water by the word\" (Eph. 5:26). He told Peter that one who is bathed needs only to wash his feet (John 13:10)."
       },
       {
        "label": "For Us",
-       "text": "While we are bathed once at salvation (Altar), we need daily cleansing of hands and feet through Scripture and confession."
+       "text": "We are washed once when we are saved (the altar), but we need daily cleansing through Scripture and confession (the laver)."
       }
      ],
      "cross": "John 13:10; Eph. 5:26; Jas. 1:23–25"
     },
     {
-     "id": "EXO-FUR-004",
-     "title": "Table of Showbread (Bread of Presence)",
+     "id": "tabernacle-furniture--the-table-of-showbread",
+     "title": "The Table of Showbread",
      "hebrew": "Shulchan",
      "strongs": "H7979",
-     "refs": "Exod. 25:23–30; Lev. 24:5–9; Num. 4:7",
+     "refs": "Exod. 25:23–30; Lev. 24:5–9",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Gold-overlaid acacia table on the north side of the Holy Place holding 12 fresh unleavened loaves (two stacks of six) topped with pure frankincense, replaced every Sabbath and eaten by priests in the Holy Place."
+       "text": "A gold-covered table on the north side of the Holy Place held twelve loaves in two rows, with pure frankincense on them. The bread was replaced every Sabbath, and the priests ate the old loaves in a holy place."
       },
       {
        "label": "What It Pictures",
-       "text": "Two-way covenant sustenance ('Before Me'): Continually acceptable to God and continually available ('continual bread') to nourish His priests."
+       "text": "The bread was always before the LORD. It was set before God and also fed His priests."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the living Bread of God's Presence—always acceptable before the Father and freely given to satisfy hungry souls (John 6:33–35, 48)."
+       "text": "Jesus is the bread of God who gives life to the world (John 6:33–35)."
       },
       {
        "label": "For Us",
-       "text": "Spiritually hungry believers who don't feed regularly on fresh bread will fill up on spiritual junk. Nourishment requires three things: (1) spiritual hunger (Matt. 5:6), (2) coming through the Altar and Laver into a holy heart, and (3) frankincense—prayer and praise."
+       "text": "Hungry believers who do not feed on Christ will fill up on spiritual junk food. To be fed, we need a real hunger for God (Matt. 5:6), a heart made clean at the cross and by the Word, and prayer and praise, pictured by the frankincense."
       }
      ],
      "cross": "Matt. 5:6; John 6:33–35, 48; 1 Cor. 10:16–17"
     },
     {
-     "id": "EXO-FUR-005",
-     "title": "Golden Lampstand (Menorah)",
+     "id": "tabernacle-furniture--the-golden-lampstand",
+     "title": "The Golden Lampstand",
      "hebrew": "Menorah",
      "strongs": "H4501",
      "refs": "Exod. 25:31–40",
      "layers": [
       {
        "label": "What It Was",
-       "text": "One talent of pure hammered gold on the south side of the Holy Place; central shaft with 6 branches (7 lamps) shaped like almond blossoms, fueled by pure olive oil."
+       "text": "The lampstand was hammered from one talent of pure gold and stood on the south side of the Holy Place. It had a center shaft and six branches, seven lamps in all, decorated with almond blossoms. It burned pure olive oil."
       },
       {
        "label": "What It Pictures",
-       "text": "Perpetual light & resurrection life: Only light source in the Holy Place; almond buds signal early spring awakening."
+       "text": "The lampstand was the only light in the Holy Place. The almond is the first tree to blossom in spring, a picture of new life."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Light of the World (John 8:12), walking among the seven golden lampstands of His churches."
+       "text": "Jesus is the Light of the World (John 8:12). In Revelation He walks among seven golden lampstands, His churches (Rev. 1:12–20)."
       },
       {
        "label": "For Us",
-       "text": "Fueled by the Spirit (oil), believers shine Christ's light in a dark world—never on our own wattage."
+       "text": "Filled with the Spirit (the oil), believers shine Christ's light in a dark world, never by their own power (Matt. 5:14–16)."
       }
      ],
      "cross": "John 8:12; Matt. 5:14–16; Rev. 1:12–20"
     },
     {
-     "id": "EXO-FUR-006",
-     "title": "Golden Altar of Incense",
+     "id": "tabernacle-furniture--the-altar-of-incense",
+     "title": "The Altar of Incense",
      "hebrew": "Qetoret",
      "strongs": "H7004",
      "refs": "Exod. 30:1–10",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Gold-overlaid acacia altar right before the veil; sweet incense burned morning and evening using coals from the Bronze Altar."
+       "text": "A small gold-covered altar stood just in front of the veil. Sweet incense was burned on it every morning and evening."
       },
       {
        "label": "What It Pictures",
-       "text": "Fragrant intercession: Continuous prayer rising from the foundation of sacrifice."
+       "text": "The incense rising before God pictures prayer (Ps. 141:2)."
       },
       {
        "label": "In Christ",
-       "text": "Christ our Great High Priest ever lives to make intercession for us."
+       "text": "Christ, our High Priest, always lives to make intercession for us (Heb. 7:25)."
       },
       {
        "label": "For Us",
-       "text": "Believers' prayers are grounded in the cross (Bronze Altar coals) and rise daily as a pleasing aroma to God."
+       "text": "Our prayers rest on Christ's sacrifice and rise to God as a pleasing aroma every day (Rev. 8:3–4)."
       }
      ],
      "cross": "Ps. 141:2; Heb. 7:25; Rev. 8:3–4"
     },
     {
-     "id": "EXO-FUR-007",
-     "title": "The Inner Veil",
+     "id": "tabernacle-furniture--the-veil",
+     "title": "The Veil",
      "hebrew": "Paroket",
      "strongs": "H6532",
      "refs": "Exod. 26:31–33",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Thick woven curtain of blue, purple, scarlet, and white embroidered with cherubim separating Holy and Most Holy Places."
+       "text": "A heavy curtain of blue, purple, scarlet, and fine linen, embroidered with cherubim, separated the Holy Place from the Most Holy Place."
       },
       {
        "label": "What It Pictures",
-       "text": "Separation: Declares that sinful humanity cannot freely enter God's immediate presence."
+       "text": "The veil declared that sinful people could not walk freely into God's presence."
       },
       {
        "label": "In Christ",
-       "text": "Hebrews 10:20 explicitly calls the veil 'His flesh'—torn from top to bottom at the moment Christ died."
+       "text": "Hebrews speaks of the way into God's presence \"through the veil, that is, His flesh\" (Heb. 10:20). When Jesus died, the veil of the temple was torn in two from top to bottom (Matt. 27:51)."
       },
       {
        "label": "For Us",
-       "text": "The barrier is gone; believers enter God's presence boldly without fear or human intermediaries."
+       "text": "The barrier is gone. Believers come boldly into God's presence through Jesus."
       }
      ],
      "cross": "Matt. 27:51; Heb. 10:19–20"
     },
     {
-     "id": "EXO-FUR-008",
-     "title": "Ark of the Covenant",
+     "id": "tabernacle-furniture--the-ark-of-the-covenant",
+     "title": "The Ark of the Covenant",
      "hebrew": "Aron",
      "strongs": "H727",
      "refs": "Exod. 25:10–16",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Gold-overlaid acacia chest in the Most Holy Place holding the two stone tablets of the Law (and later manna and Aaron's budding rod)."
+       "text": "The ark was a chest of acacia wood covered with gold. It stood in the Most Holy Place and held the two tablets of the Law. Later it also held the jar of manna and Aaron's rod (Heb. 9:4)."
       },
       {
        "label": "What It Pictures",
-       "text": "God's Holy Throne & Covenant Witness: Houses the righteous standard of God's Law."
+       "text": "The ark was the place of God's throne among His people, and it held His covenant Law."
       },
       {
        "label": "In Christ",
-       "text": "Christ kept God's Law perfectly inside His heart ('Your law is within my heart,' Ps. 40:8)."
+       "text": "Christ kept God's Law perfectly from the heart: \"Your law is within my heart\" (Ps. 40:8)."
       },
       {
        "label": "For Us",
-       "text": "The believer's heart is now the dwelling place of Christ and His Word."
+       "text": "Now Christ and His Word live in the believer's heart."
       }
      ],
      "cross": "Ps. 40:8; Heb. 9:4"
     },
     {
-     "id": "EXO-FUR-009",
-     "title": "Mercy Seat / Atonement Cover",
+     "id": "tabernacle-furniture--the-mercy-seat",
+     "title": "The Mercy Seat",
      "hebrew": "Kapporet",
      "strongs": "H3727",
      "refs": "Exod. 25:17–22",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Solid gold lid of the Ark flanked by two hammered-gold cherubim looking down at the blood-sprinkled cover."
+       "text": "The mercy seat was the solid gold lid of the ark, with two gold cherubim facing each other and looking down. On the Day of Atonement the high priest sprinkled blood on it."
       },
       {
        "label": "What It Pictures",
-       "text": "Throne of grace: Where God's righteous Law inside meets atoning blood on top."
+       "text": "Here God's Law inside the ark met the atoning blood on top. God said, \"There I will meet with you\" (Exod. 25:22)."
       },
       {
        "label": "In Christ",
-       "text": "Paul explicitly names Christ as our hilasterion (Mercy Seat, Rom. 3:25)—fulfilling the Law and covering us in mercy."
+       "text": "Paul says God set forth Christ as \"a propitiation by His blood\" (Rom. 3:25). The Greek word he uses is the same word used for the mercy seat (Heb. 9:5)."
       },
       {
        "label": "For Us",
-       "text": "God's throne is no longer a seat of condemnation for the believer, but a throne of grace where we find mercy in every time of need."
+       "text": "For the believer, God's throne is a throne of grace, where we find mercy and help in time of need (Heb. 4:16)."
       }
      ],
      "cross": "Rom. 3:25; Heb. 4:16; 9:5"
@@ -1507,38 +1507,38 @@
    ]
   },
   {
-   "id": "high-priest-christ",
-   "title": "High Priest (Christ)",
-   "source": "exodus-06-high-priest-christ-mtb.csv",
+   "id": "the-high-priest-and-his-garments",
+   "title": "The High Priest and His Garments",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-HPR-001",
-     "title": "The High Priestly Office & Death",
+     "id": "the-high-priest-and-his-garments--the-high-priest",
+     "title": "The High Priest",
      "hebrew": "Kohen HaGadol",
      "strongs": "H3548",
-     "refs": "Exod. 28:1–4; Num. 35:25; Lev. 16",
+     "refs": "Exod. 28:1–4; Lev. 16; Num. 35:25",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Spiritual head of Israel who pronounced clean/unclean, discerned God's will, entered the Most Holy Place on Yom Kippur, and whose death legally freed those confined in the cities of refuge."
+       "text": "The high priest led Israel's worship and entered the Most Holy Place once a year on the Day of Atonement. When a high priest died, those who had fled to a city of refuge were free to go home."
       },
       {
        "label": "What It Pictures",
-       "text": "Mediatorial representation and substitutionary release: One authorized representative stands before God for the whole nation."
+       "text": "One chosen man stood before God for the whole nation, and his death brought release."
       },
       {
        "label": "In Christ",
-       "text": "Christ is our Great High Priest—superior to Aaron, eternal, holy, sympathetic, who entered the heavenly sanctuary once for all and whose death permanently frees captives."
+       "text": "Jesus is our great High Priest. He is holy, He sympathizes with our weakness, and He lives forever (Heb. 4:14–16; 7:24–27). His death set us free once for all."
       },
       {
        "label": "For Us",
-       "text": "Believers rest in a permanent, sympathetic High Priest who never dies, never fails, and has already secured our eternal release."
+       "text": "Your High Priest never dies and never fails, and He has already secured your freedom."
       }
      ],
-     "cross": "Heb. 2:17; 4:14–16; 7:24–27; 8:1–2; Num. 35:25"
+     "cross": "Heb. 2:17; 4:14–16; 7:24–27; 8:1–2"
     },
     {
-     "id": "EXO-HPR-002",
+     "id": "the-high-priest-and-his-garments--the-ephod",
      "title": "The Ephod",
      "hebrew": "Ephod",
      "strongs": "H646",
@@ -1546,714 +1546,715 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Ornate apron-like outer vestment woven of gold thread, blue, purple, scarlet, and fine white linen, fastened with two shoulder straps."
+       "text": "The ephod was the high priest's outer garment, woven of gold thread with blue, purple, scarlet, and fine linen, and held up by two shoulder pieces."
       },
       {
        "label": "What It Pictures",
-       "text": "Mediatorial strength and office: Unites divinity (gold), heaven (blue), royalty (purple), sacrifice (scarlet), and righteousness (white) in one office."
+       "text": "All the colors of the tabernacle come together in the ephod: gold, blue, purple, scarlet, and white."
       },
       {
        "label": "In Christ",
-       "text": "Christ carries us into the Father's presence clothed in His own spotless righteousness and divine-human sufficiency."
+       "text": "Christ brings us before the Father, clothed in His own perfect righteousness."
       },
       {
        "label": "For Us",
-       "text": "We never approach God on our own merit; we are carried into the Holy of Holies on the righteousness of our Great High Priest."
+       "text": "We never come to God on our own merit. We come in the righteousness of our High Priest (2 Cor. 5:21)."
       }
      ],
-     "cross": "Exod. 28:6–8; Heb. 4:14; 2 Cor. 5:21"
+     "cross": "Heb. 4:14; 2 Cor. 5:21"
     },
     {
-     "id": "EXO-HPR-003",
-     "title": "Two Onyx Shoulder Stones",
+     "id": "the-high-priest-and-his-garments--the-two-onyx-stones-on-the-shoulders",
+     "title": "The Two Onyx Stones on the Shoulders",
      "hebrew": "Shoham",
      "strongs": "H7718",
      "refs": "Exod. 28:9–12",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Two dark onyx stones set in gold filigree on the ephod's shoulders, engraved with the 12 tribes' names (6 on each) in birth order."
+       "text": "Two onyx stones set in gold were placed on the shoulders of the ephod. Each was engraved with the names of six tribes, in order of birth."
       },
       {
        "label": "What It Pictures",
-       "text": "Government and burden-bearing strength: The High Priest literally bears the weight of all twelve tribes upon his shoulders before the Lord."
+       "text": "The high priest carried the names of all Israel on his shoulders before the LORD as a memorial."
       },
       {
        "label": "In Christ",
-       "text": "Isaiah 9:6 declares 'the government will rest on His shoulders.' Christ upholds His people and carries the full weight of our sin, guilt, and trials before the Father."
+       "text": "\"The government will be upon His shoulder\" (Isa. 9:6). Christ carries His people, with all their sin, guilt, and trials, before the Father."
       },
       {
        "label": "For Us",
-       "text": "Shoulder Ministry: Because Jesus carries us, believers are called to bear one another's burdens in prayer and grace—lifting loads rather than piling legalistic burdens like the Pharisees (Luke 11:46)."
+       "text": "Because Jesus carries us, we carry one another's burdens (Gal. 6:2). We lift loads off people instead of piling heavy burdens on them (Luke 11:46)."
       }
      ],
      "cross": "Isa. 9:6; Matt. 11:28–30; Luke 11:46; 15:5; Gal. 6:2; 1 Pet. 5:7"
     },
     {
-     "id": "EXO-HPR-004",
-     "title": "Breastpiece of Judgment",
+     "id": "the-high-priest-and-his-garments--the-breastpiece-of-judgment",
+     "title": "The Breastpiece of Judgment",
      "hebrew": "Choshen",
      "strongs": "H2833",
      "refs": "Exod. 28:15–30",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Double-folded 9-inch square pouch of gold, blue, purple, scarlet, and linen worn directly over the High Priest's heart as a continual memorial before the Lord."
+       "text": "The breastpiece was a square pouch, a span (about nine inches) on each side, woven like the ephod. It was worn over the high priest's heart."
       },
       {
        "label": "What It Pictures",
-       "text": "Affection, nearness, and delight: As A.W. Pink observed, 'the memorial is not to inform His heart, but to delight His heart.'"
+       "text": "Aaron carried the names of Israel over his heart \"as a memorial before the LORD continually\" (Exod. 28:29). The memorial was not to remind God, but to show His people are always on His heart."
       },
       {
        "label": "In Christ",
-       "text": "Christ carries every believer permanently over His heart in continuous, affectionate intercession before the Father."
+       "text": "Christ carries every believer on His heart as He intercedes for us (Rom. 8:34)."
       },
       {
        "label": "For Us",
-       "text": "Heart Ministry: God's people are always on His heart; believers must likewise carry others on their hearts in love rather than operating in a critical, fault-finding spirit."
+       "text": "God's people are always on His heart. We should carry others on our hearts in love, not in a critical, fault-finding spirit."
       }
      ],
-     "cross": "Exod. 28:29; Ps. 139:17–18; Heb. 7:25; Rom. 8:34"
+     "cross": "Ps. 139:17–18; Heb. 7:25; Rom. 8:34"
     },
     {
-     "id": "EXO-HPR-005",
-     "title": "Gold Chains & Blue Cord Fastenings",
-     "hebrew": "Sharsheret",
+     "id": "the-high-priest-and-his-garments--the-gold-chains-and-blue-cords",
+     "title": "The Gold Chains and Blue Cords",
+     "hebrew": "Sharsherah",
      "strongs": "H8333",
      "refs": "Exod. 28:14, 22–28",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Pure gold braided chains and a blue cord binding the four rings of the breastpiece securely to the shoulder stones and band of the ephod so it could never come loose."
+       "text": "Gold chains and a blue cord fastened the breastpiece to the shoulder pieces and the band of the ephod \"so that the breastplate does not come loose\" (Exod. 28:28)."
       },
       {
        "label": "What It Pictures",
-       "text": "Inseparable security and united government/love: The shoulders (authority/judgment) and the heart (affection) are permanently chained together."
+       "text": "The shoulders (strength and authority) and the heart (love) were bound together."
       },
       {
        "label": "In Christ",
-       "text": "Christ's government and judgment are never divorced from His love; nothing can separate believers from His heart or break our union with Him."
+       "text": "Christ's authority is never separated from His love. Nothing can separate us from the love of God in Christ (Rom. 8:38–39)."
       },
       {
        "label": "For Us",
-       "text": "Before we ever judge, correct, or speak critically into someone's life, we must first have them bound to our heart in genuine compassion and prayer."
+       "text": "Before we correct anyone, we should first carry them on our hearts in compassion and prayer."
       }
      ],
-     "cross": "Exod. 28:28; John 17:24; Rom. 8:38–39"
+     "cross": "John 17:24; Rom. 8:38–39"
     },
     {
-     "id": "EXO-HPR-006",
-     "title": "Twelve Precious Jewels",
+     "id": "the-high-priest-and-his-garments--the-twelve-stones",
+     "title": "The Twelve Stones",
      "hebrew": "Even",
      "strongs": "H68",
      "refs": "Exod. 28:17–21",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Four rows of three distinct gemstones engraved with the names of Israel's tribes (in birth order on the shoulders, individually named here), set in gold filigree."
+       "text": "Twelve different precious stones, in four rows of three, were set in gold on the breastpiece. Each was engraved with the name of one tribe."
       },
       {
        "label": "What It Pictures",
-       "text": "Individual value, diversity, and transformation: Mined from dark earth, distinct in color, requiring cutting and light to shine; echoed in the 12 foundation stones of the New Jerusalem."
+       "text": "Each tribe was named and valued. Precious stones are dug out of the dark earth and must be cut before they shine. The new Jerusalem also has twelve foundations of precious stones (Rev. 21:19–20)."
       },
       {
        "label": "In Christ",
-       "text": "Christ knows every believer by name and treasures us as His jewels—mining us out of mire, cutting us with His Word and Spirit, and shining His glory through us."
+       "text": "Christ knows each believer by name (John 10:3) and treasures us as His jewels (Mal. 3:17). He shapes us by His Word and Spirit and shines His glory through us."
       },
       {
        "label": "For Us",
-       "text": "Every believer is precious to God, though becoming 'beautiful' requires yielding to the Master Cutter's Word and standing in Christ's light. We are called to extract the precious from the worthless in others (Jer. 15:19)."
+       "text": "Every believer is precious to God. Becoming beautiful takes yielding to the Master's cutting and standing in His light. Learn to see what is precious in others (Jer. 15:19)."
       }
      ],
-     "cross": "Jer. 15:19; Mal. 3:17; John 10:3; 1 Cor. 3:12; Rev. 21:19–20"
+     "cross": "Jer. 15:19; Mal. 3:17; John 10:3; Rev. 21:19–20"
     },
     {
-     "id": "EXO-HPR-007",
-     "title": "Urim ('Lights')",
+     "id": "the-high-priest-and-his-garments--the-urim",
+     "title": "The Urim",
      "hebrew": "Urim",
      "strongs": "H224",
      "refs": "Exod. 28:30",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Undescribed sacred object placed inside the folded breastpiece pouch over the High Priest's heart to discern God's will."
+       "text": "The Urim was placed in the breastpiece over the high priest's heart and was used to learn God's will (Num. 27:21). The Bible does not describe what it looked like. The name likely means \"lights.\""
       },
       {
        "label": "What It Pictures",
-       "text": "Divine illumination: Supernatural light revealing God's guidance directly from over the mediator's heart."
+       "text": "God gave His people light for their decisions through their high priest."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Perfect Light (John 1:9; 8:12) in whom are hidden all the treasures of wisdom and knowledge."
+       "text": "Christ is the true Light (John 1:9). In Him are hidden all the treasures of wisdom and knowledge (Col. 2:3)."
       },
       {
        "label": "For Us",
-       "text": "To know the will of God, look to Jesus—walking in the clear illumination of His Word and Spirit rather than darkness."
+       "text": "To know God's will, look to Jesus and walk in the light of His Word and Spirit."
       }
      ],
      "cross": "Num. 27:21; John 1:9; 8:12; Col. 2:3; Heb. 1:1–2"
     },
     {
-     "id": "EXO-HPR-008",
-     "title": "Thummim ('Perfections')",
+     "id": "the-high-priest-and-his-garments--the-thummim",
+     "title": "The Thummim",
      "hebrew": "Thummim",
      "strongs": "H8550",
      "refs": "Exod. 28:30",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Paired with the Urim inside the breastpiece pouch to render decisive, righteous covenant judgments."
+       "text": "The Thummim was kept with the Urim in the breastpiece. The name likely means \"perfections.\""
       },
       {
        "label": "What It Pictures",
-       "text": "Moral wholeness and flawless verdict: Represents God's unerring truth and perfect decision."
+       "text": "It speaks of God's truth and perfect judgment."
       },
       {
        "label": "In Christ",
-       "text": "Christ is full of grace and truth (John 1:14) and renders every judgment in flawless righteousness."
+       "text": "Christ is full of grace and truth (John 1:14), and He judges in perfect righteousness (Rev. 19:11)."
       },
       {
        "label": "For Us",
-       "text": "Believers trust Christ's unerring leadership over their lives—knowing God's ultimate will for us is conformity to Jesus."
+       "text": "Trust Christ to lead your life. God's purpose for you is to make you like Jesus (Rom. 8:29)."
       }
      ],
      "cross": "Deut. 33:8; John 1:14; Rom. 8:29; Rev. 19:11"
     },
     {
-     "id": "EXO-HPR-009",
-     "title": "Robe of the Ephod (All Blue)",
+     "id": "the-high-priest-and-his-garments--the-blue-robe",
+     "title": "The Blue Robe",
      "hebrew": "Me'il",
      "strongs": "H4598",
      "refs": "Exod. 28:31–32",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Seamless, wholly blue woven robe worn beneath the ephod, with a reinforced woven collar opening so it would never tear."
+       "text": "Under the ephod the high priest wore a robe made entirely of blue. Its neck opening had a woven binding \"so that it does not tear\" (Exod. 28:32)."
       },
       {
        "label": "What It Pictures",
-       "text": "Heavenly origin and unbroken office: Wholly blue signifies heaven; the untorn collar signifies an intact, continuous priesthood."
+       "text": "All blue speaks of heaven. The robe that must not tear speaks of a priesthood that is not broken."
       },
       {
        "label": "In Christ",
-       "text": "Christ is 'the Lord from heaven' (1 Cor. 15:47) whose seamless tunic (John 19:23) and eternal priesthood can never be torn or ended."
+       "text": "Christ is \"the Lord from heaven\" (1 Cor. 15:47), and His priesthood never ends (Heb. 7:24). Even His tunic at the cross was not torn (John 19:23–24)."
       },
       {
        "label": "For Us",
-       "text": "Because our High Priest's ministry is heavenly and unbroken, the believer's standing before God is permanently secure."
+       "text": "Because your High Priest's ministry is heavenly and unbroken, your standing with God is secure."
       }
      ],
      "cross": "1 Cor. 15:47; John 19:23; Heb. 7:24"
     },
     {
-     "id": "EXO-HPR-010",
-     "title": "Golden Bells on the Hem",
+     "id": "the-high-priest-and-his-garments--the-golden-bells",
+     "title": "The Golden Bells",
      "hebrew": "Pa'amon",
      "strongs": "H6472",
      "refs": "Exod. 28:33–35",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Pure gold bells attached around the hem of the blue robe so their sound was heard when Aaron entered and left the Holy Place."
+       "text": "Gold bells hung around the hem of the blue robe. Their sound was heard when the high priest went in and came out of the Holy Place, \"that he may not die\" (Exod. 28:35)."
       },
       {
        "label": "What It Pictures",
-       "text": "Audible witness and living movement: The ringing proved the High Priest was alive and actively ministering before God."
+       "text": "The sound told the people their high priest was alive and serving before God."
       },
       {
        "label": "In Christ",
-       "text": "Christ's living voice and gospel proclamation testify that our High Priest is alive forevermore in heaven."
+       "text": "Our High Priest lives forever (Rev. 1:18). The gospel announces that He is alive and ministering for us in heaven."
       },
       {
        "label": "For Us",
-       "text": "Believers are called to clear, joyful verbal testimony—never hiding our confession of Christ."
+       "text": "Believers speak up about Christ gladly and clearly. We do not hide our confession (Rom. 10:9–10)."
       }
      ],
      "cross": "Rom. 10:9–10; Heb. 7:25; Rev. 1:18"
     },
     {
-     "id": "EXO-HPR-011",
-     "title": "Pomegranates on the Hem",
+     "id": "the-high-priest-and-his-garments--the-pomegranates",
+     "title": "The Pomegranates",
      "hebrew": "Rimmon",
      "strongs": "H7416",
      "refs": "Exod. 28:33–34",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Blue, purple, and scarlet yarn pomegranates alternating one-for-one between every golden bell along the robe's hem."
+       "text": "Pomegranates made of blue, purple, and scarlet yarn hung on the hem of the robe, alternating with the gold bells."
       },
       {
        "label": "What It Pictures",
-       "text": "Seed-filled spiritual fruitfulness: Balances every audible sound (bell) with tangible fruit (pomegranate)."
+       "text": "A pomegranate is full of seeds, a picture of fruitfulness. Every bell had a pomegranate beside it."
       },
       {
        "label": "In Christ",
-       "text": "Christ's words (bells) and His fruitful, life-giving works (pomegranates) moved in perfect harmony."
+       "text": "In Christ, words and works went together perfectly."
       },
       {
        "label": "For Us",
-       "text": "Healthy Christian maturity balances sound (testimony/gifts) with fruit (the fruit of the Spirit)—neither noisy bells without fruit nor silent fruit without witness."
+       "text": "A healthy Christian has both sound and fruit: a clear testimony and the fruit of the Spirit (Gal. 5:22–23). Neither noisy bells without fruit nor fruit without a witness."
       }
      ],
      "cross": "Gal. 5:22–23; John 15:8"
     },
     {
-     "id": "EXO-HPR-012",
-     "title": "High Priest's White Linen Turban",
-     "hebrew": "Mitznefet",
+     "id": "the-high-priest-and-his-garments--the-turban",
+     "title": "The Turban",
+     "hebrew": "Mitsnephet",
      "strongs": "H4701",
      "refs": "Exod. 28:4, 37, 39",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Finely wrapped white linen crown-turban worn exclusively by the High Priest (distinct from the common priests' cap)."
+       "text": "The high priest wore a turban of fine linen. It was different from the caps of the other priests."
       },
       {
        "label": "What It Pictures",
-       "text": "Crowned purity and headship: Signifies sovereign, spotless authority over God's house."
+       "text": "The turban speaks of pure, holy leadership over God's house."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the crowned Head of the Church, pure in every thought and purpose."
+       "text": "Christ is the Head of the church (Col. 1:18), pure in every thought and purpose."
       },
       {
        "label": "For Us",
-       "text": "Believers submit their minds joyfully to Christ's headship and wisdom."
+       "text": "Believers gladly put their minds under Christ's leadership and wisdom."
       }
      ],
      "cross": "Eph. 1:22; Col. 1:18"
     },
     {
-     "id": "EXO-HPR-013",
-     "title": "Gold Crown Plate ('Holiness to the Lord')",
-     "hebrew": "Tzitz",
+     "id": "the-high-priest-and-his-garments--the-gold-plate-holiness-to-the-lord",
+     "title": "The Gold Plate: Holiness to the LORD",
+     "hebrew": "Tsits",
      "strongs": "H6731",
      "refs": "Exod. 28:36–38",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Pure gold plate engraved 'HOLINESS TO THE LORD' tied to the front of the turban with a blue cord so Aaron would bear any guilt connected with Israel's holy gifts."
+       "text": "A plate of pure gold engraved HOLINESS TO THE LORD was tied with a blue cord to the front of the turban. With it Aaron bore the guilt of the holy things Israel offered, so that their gifts would be accepted (Exod. 28:38)."
       },
       {
        "label": "What It Pictures",
-       "text": "Accepted worship: Explicitly covers the imperfections attached to Israel's sacred offerings so they are always accepted before God."
+       "text": "Even Israel's offerings to God had flaws. The holiness of the high priest covered them so they could be accepted."
       },
       {
        "label": "In Christ",
-       "text": "Christ's spotless holiness covers even the flaws mixed into our best prayers and worship, making our spiritual sacrifices acceptable to the Father."
+       "text": "Christ's holiness covers the flaws in our best prayers and worship, and makes our spiritual sacrifices acceptable to God (1 Pet. 2:5)."
       },
       {
        "label": "For Us",
-       "text": "Believers serve with joyful freedom rather than paralyzing perfectionism—knowing Christ purifies our service while renewing our minds to bear 'Holiness to the Lord.'"
+       "text": "Serve God with joy and freedom, not with fearful perfectionism. Christ makes your service acceptable as He makes you holy."
       }
      ],
-     "cross": "Exod. 28:38; Zech. 14:20; 1 Pet. 2:5"
+     "cross": "Zech. 14:20; 1 Pet. 2:5"
     }
    ]
   },
   {
-   "id": "levitical-priests-us",
-   "title": "Levitical Priests (Us)",
-   "source": "exodus-07-levitical-priests-us-mtb.csv",
+   "id": "the-priests-and-their-garments",
+   "title": "The Priests and Their Garments",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-PRI-001",
-     "title": "White Linen Tunic",
+     "id": "the-priests-and-their-garments--the-white-linen-tunic",
+     "title": "The White Linen Tunic",
      "hebrew": "Ketonet",
      "strongs": "H3801",
      "refs": "Exod. 28:40",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Full-length, finely woven white linen coat worn next to the skin by every son of Aaron."
+       "text": "Every son of Aaron wore a long tunic of fine white linen."
       },
       {
        "label": "What It Pictures",
-       "text": "Clothed in righteousness: Covers the entire priest from neck to ankle in spotless white."
+       "text": "The priest was covered from neck to ankle in white. He was clothed in righteousness."
       },
       {
        "label": "In Christ",
-       "text": "Christ Himself has become our righteousness (1 Cor. 1:30)—we possess no white garment apart from Him."
+       "text": "Christ has become our righteousness (1 Cor. 1:30). We have no white garment apart from Him."
       },
       {
        "label": "For Us",
-       "text": "Every believer is clothed in Christ's imputed righteousness at salvation and called to walk in practical purity."
+       "text": "Every believer is clothed with Christ's righteousness when they are saved (Gal. 3:27), and is called to live a pure life."
       }
      ],
      "cross": "1 Cor. 1:30; Gal. 3:27; Rev. 19:8"
     },
     {
-     "id": "EXO-PRI-002",
-     "title": "Woven Linen Sash / Belt",
+     "id": "the-priests-and-their-garments--the-sash",
+     "title": "The Sash",
      "hebrew": "Avnet",
      "strongs": "H73",
      "refs": "Exod. 28:40",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Long embroidered belt tied securely around the waist to gather the loose linen tunic for active sanctuary service."
+       "text": "A woven sash was tied around the waist to gather the tunic for work in the sanctuary."
       },
       {
        "label": "What It Pictures",
-       "text": "Readiness for service: Girding the loins prepares a servant to move, lift, and minister without tripping."
+       "text": "A servant tied up his robe so he could move and work without tripping. The sash speaks of being ready to serve."
       },
       {
        "label": "In Christ",
-       "text": "Jesus girded Himself with a towel to wash the disciples' feet, modeling humble priestly service."
+       "text": "Jesus tied a towel around Himself and washed the disciples' feet (John 13:4–5)."
       },
       {
        "label": "For Us",
-       "text": "Believers gird up the loins of their minds (1 Pet. 1:13) and put on the belt of truth (Eph. 6:14) for active, disciplined ministry."
+       "text": "Believers \"gird up the loins\" of their minds (1 Pet. 1:13) and put on the belt of truth (Eph. 6:14) to serve with discipline."
       }
      ],
      "cross": "John 13:4–5; Eph. 6:14; 1 Pet. 1:13"
     },
     {
-     "id": "EXO-PRI-003",
-     "title": "Linen Headband / Cap",
+     "id": "the-priests-and-their-garments--the-caps",
+     "title": "The Caps",
      "hebrew": "Migba'ah",
      "strongs": "H4021",
      "refs": "Exod. 28:40",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Simple, cup-shaped white linen cap worn by Aaron's sons 'for glory and for beauty' (distinct from Aaron's royal turban)."
+       "text": "Aaron's sons wore simple linen caps, made \"for glory and beauty\" (Exod. 28:40). They were different from the high priest's turban."
       },
       {
        "label": "What It Pictures",
-       "text": "Covered mind and submission: Marks the priest as serving under the covering and authority of the High Priest."
+       "text": "The caps marked the priests as serving under the authority of the high priest."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Head of the Church (Col. 1:18); we minister under His authority, never independently."
+       "text": "Christ is the Head of the church (Col. 1:18). We serve under His authority, never on our own."
       },
       {
        "label": "For Us",
-       "text": "Believers wear the helmet of salvation (Eph. 6:17)—guarding our thought life in humble submission to Christ's headship."
+       "text": "Put on the helmet of salvation (Eph. 6:17) and bring every thought captive to obey Christ (2 Cor. 10:5)."
       }
      ],
      "cross": "Col. 1:18; Eph. 6:17; 2 Cor. 10:5"
     },
     {
-     "id": "EXO-PRI-004",
-     "title": "Linen Undergarments",
+     "id": "the-priests-and-their-garments--the-linen-undergarments",
+     "title": "The Linen Undergarments",
      "hebrew": "Miknasayim",
      "strongs": "H4370",
      "refs": "Exod. 28:42–43",
      "layers": [
       {
        "label": "What It Was",
-       "text": "White linen trousers reaching from waist to thighs, required 'to cover their nakedness' so priests would not incur guilt and die."
+       "text": "The priests wore linen trousers from the waist to the thighs to cover their nakedness, so they would not bring guilt on themselves and die."
       },
       {
        "label": "What It Pictures",
-       "text": "Modesty and hidden purity: Ensures human flesh is never exposed when approaching God's altar."
+       "text": "God required modesty from those who came near His altar (Exod. 20:26)."
       },
       {
        "label": "In Christ",
-       "text": "Christ's covering completely removes the shame and exposure of fallen humanity."
+       "text": "Christ covers the shame of our fallen humanity, as God once clothed Adam and Eve (Gen. 3:21)."
       },
       {
        "label": "For Us",
-       "text": "True priestly ministry never parades human flesh, ego, or self-promotion—God requires hidden, private integrity before public service."
+       "text": "Real ministry does not put self on display. God wants private integrity before public service, so that no flesh glories in His presence (1 Cor. 1:29)."
       }
      ],
      "cross": "Gen. 3:21; Exod. 20:26; 1 Cor. 1:29"
     },
     {
-     "id": "EXO-PRI-005",
-     "title": "Barefoot Sanctuary Ministry (No Shoes)",
+     "id": "the-priests-and-their-garments--serving-with-bare-feet",
+     "title": "Serving with Bare Feet",
      "hebrew": "Regel",
      "strongs": "H7272",
      "refs": "Exod. 3:5; 28:40–43; 30:19",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Noticeably absent from Exodus 28's garment list: priests wore no sandals in the Tabernacle, washing their bare feet at the Bronze Laver."
+       "text": "No footwear is listed among the priests' garments, and the priests washed their feet at the laver before they served (Exod. 30:19)."
       },
       {
        "label": "What It Pictures",
-       "text": "Standing on holy ground: Echoes Moses at the burning bush—removing earthly dust and walking directly in God's holiness."
+       "text": "At the burning bush God told Moses to take off his sandals, because he stood on holy ground (Exod. 3:5). The priests served on holy ground."
       },
       {
        "label": "In Christ",
-       "text": "Christ's feet were pierced on the cross to bring us onto holy ground with full access to the Father."
+       "text": "Christ's feet were pierced on the cross to bring us onto holy ground, with full access to the Father."
       },
       {
        "label": "For Us",
-       "text": "Believers walk in daily sensitivity to God's holiness—letting the Word wash the dust of the world off our daily walk."
+       "text": "Walk every day aware of God's holiness, and let His Word wash the dust of the world from your feet (John 13:10)."
       }
      ],
      "cross": "Exod. 3:5; John 13:10; Eph. 5:26"
     },
     {
-     "id": "EXO-PRI-006",
-     "title": "The Royal Priesthood Calling (Shoulder & Heart Ministry)",
+     "id": "the-priests-and-their-garments--a-kingdom-of-priests",
+     "title": "A Kingdom of Priests",
      "hebrew": "Mamlakah",
      "strongs": "H4467",
      "refs": "Exod. 19:6; 28:41",
      "layers": [
       {
        "label": "What It Was",
-       "text": "God originally intended all Israel to be 'a kingdom of priests' (Exod. 19:6), though at Sinai the active priesthood was restricted to Aaron's family."
+       "text": "God said He wanted all Israel to be \"a kingdom of priests and a holy nation\" (Exod. 19:6). At Sinai, though, the priesthood was given to Aaron's family."
       },
       {
        "label": "What It Pictures",
-       "text": "Mediated ministry: Priests stood in the gap—carrying the people's needs to God and God's blessing to the people."
+       "text": "Priests stood between God and the people. They carried the people's needs to God and God's blessing to the people."
       },
       {
        "label": "In Christ",
-       "text": "In Christ, God's original Exodus 19:6 intent is fulfilled: every believer is now part of a 'royal priesthood' offering spiritual sacrifices (1 Pet. 2:5, 9)."
+       "text": "In Christ, God's purpose from Exodus 19:6 is fulfilled. Every believer is part of \"a royal priesthood\" (1 Pet. 2:9) and offers spiritual sacrifices (1 Pet. 2:5)."
       },
       {
        "label": "For Us",
-       "text": "True New Covenant ministry is Shoulder and Heart Ministry—carrying others in prayer, bearing the weak without condemnation, and seeing people as precious diamonds in the rough."
+       "text": "Priestly ministry today means carrying others on your shoulders and on your heart: praying for them, helping the weak without condemning them, and seeing people as precious stones God is still shaping."
       }
      ],
-     "cross": "Exod. 19:6; 1 Pet. 2:5, 9; Gal. 6:2; Rev. 1:6"
+     "cross": "1 Pet. 2:5, 9; Gal. 6:2; Rev. 1:6"
     }
    ]
   },
   {
-   "id": "holy-anointing-oil",
-   "title": "Holy Anointing Oil",
-   "source": "exodus-08-holy-anointing-oil-mtb.csv",
+   "id": "the-holy-anointing-oil",
+   "title": "The Holy Anointing Oil",
+   "intro": "",
    "items": [
     {
-     "id": "EXO-OIL-001",
-     "title": "Flowing Myrrh (500 Shekels)",
+     "id": "the-holy-anointing-oil--liquid-myrrh",
+     "title": "Liquid Myrrh",
      "hebrew": "Mor",
      "strongs": "H4753",
      "refs": "Exod. 30:23",
      "layers": [
       {
        "label": "What It Was",
-       "text": "500 sanctuary shekels of pure, liquid myrrh resin—bitter in taste yet sweetly fragrant; gathered either flowing spontaneously or by cutting the bark."
+       "text": "The oil began with 500 shekels of liquid myrrh. Myrrh is a resin, bitter to taste but sweet to smell. It flows from the tree or is drawn out by cutting the bark."
       },
       {
        "label": "What It Pictures",
-       "text": "Love poured out in bitter, painful death: Used in Scripture for love perfume (Song 1:13), burial spice (John 19:39), and pain-numbing (Mark 15:23)."
+       "text": "In Scripture myrrh is a perfume of love (Song 1:13), a burial spice (John 19:39), and a drink to dull pain (Mark 15:23). It speaks of love that is poured out in suffering and death."
       },
       {
        "label": "In Christ",
-       "text": "Jesus—gifted myrrh at birth, refusing pain-numbing myrrh on the cross, and buried in myrrh—poured out His life both voluntarily and through being pierced."
+       "text": "Jesus received myrrh at His birth, refused wine mixed with myrrh on the cross, and was buried with myrrh. He poured out His life willingly, and He was pierced."
       },
       {
        "label": "For Us",
-       "text": "Price of the anointing #1: Greater anointing requires deeper death to self (ego, control, pride)—either yielded voluntarily in love or released through God's surgical incisions in desert trials."
+       "text": "The first ingredient of the anointing is death to self: our pride, our need for control, our ego. Sometimes we yield these to God willingly in love. Sometimes God cuts them away in seasons of trial (Gal. 2:20)."
       }
      ],
      "cross": "Song 1:13; Mark 15:23; John 19:39; Gal. 2:20; Col. 3:3"
     },
     {
-     "id": "EXO-OIL-002",
-     "title": "Fragrant Cinnamon (250 Shekels)",
+     "id": "the-holy-anointing-oil--sweet-cinnamon",
+     "title": "Sweet Cinnamon",
      "hebrew": "Qinnamon",
      "strongs": "H7076",
      "refs": "Exod. 30:23",
      "layers": [
       {
        "label": "What It Was",
-       "text": "250 sanctuary shekels of rare, costly imported sweet cinnamon spice."
+       "text": "The oil included 250 shekels of sweet cinnamon, a rare and costly imported spice."
       },
       {
        "label": "What It Pictures",
-       "text": "Intimate love relationship: Associated in Scripture with the perfume of close marital intimacy (Prov. 7:17; Song 4:14)."
+       "text": "In the Song of Solomon cinnamon is among the spices of the bride's garden (Song 4:14). It speaks of close, loving relationship."
       },
       {
        "label": "In Christ",
-       "text": "Christ lived in unbroken, intimate communion with the Father ('I and the Father are one')."
+       "text": "Jesus lived in unbroken fellowship with the Father: \"I and My Father are one\" (John 10:30)."
       },
       {
        "label": "For Us",
-       "text": "Price of the anointing #2: Unbroken, costly abiding fellowship with Christ (John 15:4)—a rare devotion that cannot be replaced by cheap religious activity."
+       "text": "The second ingredient is abiding in Christ (John 15:4). This costly closeness cannot be replaced by busy religious activity."
       }
      ],
-     "cross": "Prov. 7:17; Song 4:14; John 15:4–5"
+     "cross": "Song 4:14; John 10:30; 15:4–5"
     },
     {
-     "id": "EXO-OIL-003",
-     "title": "Fragrant Cane / Sweet Calamus (250 Shekels)",
+     "id": "the-holy-anointing-oil--sweet-calamus",
+     "title": "Sweet Calamus",
      "hebrew": "Qaneh",
      "strongs": "H7070",
      "refs": "Exod. 30:23",
      "layers": [
       {
        "label": "What It Was",
-       "text": "250 sanctuary shekels of aromatic, rod-shaped reed whose fragrance is released only when its stalks and blossoms are crushed and bruised."
+       "text": "The oil included 250 shekels of sweet-smelling calamus, a fragrant reed. Like the other spices, it gave its fragrance when it was crushed and blended."
       },
       {
        "label": "What It Pictures",
-       "text": "Discipline (the rod) and bruising: Fragrance emerges specifically through crushing."
+       "text": "Fragrance comes through crushing."
       },
       {
        "label": "In Christ",
-       "text": "Isaiah 53:10 says 'it pleased the Lord to bruise Him'—and when crushed on the cross, Jesus released the sweet fragrance of forgiveness ('Father, forgive them')."
+       "text": "\"It pleased the LORD to bruise Him\" (Isa. 53:10). When Jesus was crushed on the cross, the fragrance of forgiveness came out: \"Father, forgive them, for they do not know what they do\" (Luke 23:34)."
       },
       {
        "label": "For Us",
-       "text": "Price of the anointing #3: Embracing both the Lord's loving discipline (Heb. 12:6) and personal discipline—responding to life's bruises with Christlike forgiveness rather than bitterness."
+       "text": "The third ingredient is a right response to bruising. Accept the Lord's loving discipline (Heb. 12:6), and answer life's hurts with forgiveness instead of bitterness."
       }
      ],
      "cross": "Isa. 53:10; Luke 23:34; 2 Cor. 2:15–16; Heb. 12:6"
     },
     {
-     "id": "EXO-OIL-004",
-     "title": "Cassia (500 Shekels)",
+     "id": "the-holy-anointing-oil--cassia",
+     "title": "Cassia",
      "hebrew": "Qiddah",
      "strongs": "H6916",
      "refs": "Exod. 30:24",
      "layers": [
       {
        "label": "What It Was",
-       "text": "500 sanctuary shekels of precious aromatic bark; its Hebrew root (qadad, H6915) means 'to stoop' or 'bow down.'"
+       "text": "The oil included 500 shekels of cassia, a fragrant bark. Strong's connects its name with a Hebrew verb meaning to bow down."
       },
       {
        "label": "What It Pictures",
-       "text": "Humility and teachable submission: Lowliness of heart that bows before God's authority."
+       "text": "Cassia speaks of humility, a heart that bows before God."
       },
       {
        "label": "In Christ",
-       "text": "Christ humbled Himself, taking the form of a servant and bowing in obedience unto death (Phil. 2:7–8)."
+       "text": "Christ humbled Himself, took the form of a servant, and was obedient to the point of death (Phil. 2:7–8)."
       },
       {
        "label": "For Us",
-       "text": "Price of the anointing #4: Guarding a humble, teachable spirit—because pride and unteachability leak away the anointing ('God resists the proud, but gives grace to the humble')."
+       "text": "The fourth ingredient is humility. Keep a humble, teachable spirit, because \"God resists the proud, but gives grace to the humble\" (Jas. 4:6)."
       }
      ],
      "cross": "Ezek. 27:19; Phil. 2:7–8; Jas. 4:6"
     },
     {
-     "id": "EXO-OIL-005",
-     "title": "Olive Oil (1 Hin)",
+     "id": "the-holy-anointing-oil--olive-oil",
+     "title": "Olive Oil",
      "hebrew": "Shemen",
      "strongs": "H8081",
      "refs": "Exod. 30:24",
      "layers": [
       {
        "label": "What It Was",
-       "text": "One hin (about a gallon) of pure olive oil serving as the liquid base binding all four costly spices together."
+       "text": "The spices were blended into one hin of olive oil, about a gallon."
       },
       {
        "label": "What It Pictures",
-       "text": "The Holy Spirit's empowering presence: Rubbed and smeared ('anointed') into vessels and priests to set them apart."
+       "text": "Oil is a picture of the Holy Spirit. Priests and holy objects were anointed with it and set apart for God."
       },
       {
        "label": "In Christ",
-       "text": "Christ is the Messiah ('Anointed One'), anointed with the Spirit without measure (John 3:34)."
+       "text": "\"Messiah\" means Anointed One. God gave Him the Spirit without measure (John 3:34)."
       },
       {
        "label": "For Us",
-       "text": "Every believer receives the Spirit at new birth (2 Cor. 1:21), yet we can grow in a greater measure of anointing as we deepen our consecration."
+       "text": "Every believer is anointed with the Spirit (2 Cor. 1:21; 1 John 2:20). As we give ourselves more fully to God, we can know His anointing in greater measure."
       }
      ],
      "cross": "Ps. 133:2; John 3:34; 2 Cor. 1:21; 1 John 2:20"
     },
     {
-     "id": "EXO-OIL-006",
-     "title": "Bitter & Sweet Spices Combined",
+     "id": "the-holy-anointing-oil--bitter-and-sweet-together",
+     "title": "Bitter and Sweet Together",
      "hebrew": "Besem",
      "strongs": "H1314",
      "refs": "Exod. 30:23–25",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Formula deliberately blends bitter myrrh and crushed calamus with sweet cinnamon and cassia."
+       "text": "The recipe blends bitter myrrh with sweet cinnamon, calamus, and cassia."
       },
       {
        "label": "What It Pictures",
-       "text": "Balanced spiritual formation: Both painful and sweet seasons are essential to a rich fragrance."
+       "text": "God uses both painful and sweet seasons to make a rich fragrance."
       },
       {
        "label": "In Christ",
-       "text": "Christ's earthly path united deep sorrow ('man of sorrows') with the oil of gladness (Heb. 1:9)."
+       "text": "Christ was \"a Man of sorrows\" (Isa. 53:3), and God also anointed Him \"with the oil of gladness\" (Heb. 1:9)."
       },
       {
        "label": "For Us",
-       "text": "Believers should neither chase bitterness nor flee every hard season—God uses both bitter and sweet experiences to form Christ in us (Esth. 2:12)."
+       "text": "Do not chase hard seasons, and do not run from every one. God uses both bitter and sweet to form Christ in you. Esther was prepared with both myrrh and sweet perfumes (Esth. 2:12)."
       }
      ],
      "cross": "Esth. 2:12; Heb. 1:9; Rom. 8:28"
     },
     {
-     "id": "EXO-OIL-007",
-     "title": "Double Weight on Myrrh & Cassia (500 vs. 250)",
-     "hebrew": "Me'ah",
-     "strongs": "H3967",
+     "id": "the-holy-anointing-oil--twice-as-much-myrrh-and-cassia",
+     "title": "Twice as Much Myrrh and Cassia",
+     "hebrew": "",
+     "strongs": "",
      "refs": "Exod. 30:23–24",
      "layers": [
       {
        "label": "What It Was",
-       "text": "500 shekels each of myrrh and cassia versus 250 shekels each of cinnamon and calamus."
+       "text": "The recipe called for 500 shekels each of myrrh and cassia, but only 250 shekels each of cinnamon and calamus."
       },
       {
        "label": "What It Pictures",
-       "text": "Proportional priority: Death to self (myrrh) and humility (cassia) carry double the weight in the compound."
+       "text": "The two spices that speak of dying to self and of humility were given twice the weight of the others."
       },
       {
        "label": "In Christ",
-       "text": "Christ's cross-centered humility and self-emptying stand at the very center of His messianic anointing."
+       "text": "Humility and self-giving were at the center of Christ's anointed ministry (Phil. 2:5–8)."
       },
       {
        "label": "For Us",
-       "text": "Sustaining spiritual power requires twice as much humility and death to self as anything else—especially when facing the test of success."
+       "text": "To keep walking in God's power, we need more humility and more dying to self than anything else, especially when success comes (1 Pet. 5:5–6)."
       }
      ],
      "cross": "Phil. 2:5–8; 1 Pet. 5:5–6"
     },
     {
-     "id": "EXO-OIL-008",
-     "title": "Measured by the Sanctuary Shekel",
+     "id": "the-holy-anointing-oil--the-shekel-of-the-sanctuary",
+     "title": "The Shekel of the Sanctuary",
      "hebrew": "Sheqel",
      "strongs": "H8255",
      "refs": "Exod. 30:24",
      "layers": [
       {
        "label": "What It Was",
-       "text": "All spices weighed strictly 'according to the shekel of the sanctuary'—God's full, just, incorruptible standard."
+       "text": "Every spice was weighed \"according to the shekel of the sanctuary,\" God's own standard of weight."
       },
       {
        "label": "What It Pictures",
-       "text": "Objective divine measure: Spiritual weight is measured on God's scales, not human comparison."
+       "text": "Spiritual weight is measured on God's scales, not by comparing ourselves with others. \"By Him actions are weighed\" (1 Sam. 2:3)."
       },
       {
        "label": "In Christ",
-       "text": "Christ alone embodies the full, just weight of every spiritual virtue on God's scales."
+       "text": "Christ alone is the full measure of every virtue on God's scales (Eph. 4:13)."
       },
       {
        "label": "For Us",
-       "text": "Believers measure growth in death to self, love, discipline, and humility against Christ—not against other people's standards."
+       "text": "Measure your growth in humility, love, and dying to self by Christ, not by other people."
       }
      ],
      "cross": "1 Sam. 2:3; Dan. 5:27; Eph. 4:13"
     },
     {
-     "id": "EXO-OIL-009",
-     "title": "Work of a Skilled Perfumer & Forbidden on Flesh",
+     "id": "the-holy-anointing-oil--made-by-the-perfumer-not-for-the-flesh",
+     "title": "Made by the Perfumer, Not for the Flesh",
      "hebrew": "Roqeach",
      "strongs": "H7543",
      "refs": "Exod. 30:25, 32–33",
      "layers": [
       {
        "label": "What It Was",
-       "text": "Compounded expertly by a perfumer; strictly prohibited from being poured on ordinary human flesh or duplicated for common use."
+       "text": "The oil was blended \"according to the art of the perfumer.\" It was not to be poured on ordinary people, and no one was to make a copy of it for himself."
       },
       {
        "label": "What It Pictures",
-       "text": "Sovereign craftsmanship and exclusive glory: God Himself mixes the spices, and His anointing never rests on self-glorifying flesh."
+       "text": "God's anointing is His own work, and it is not for the glory of the flesh."
       },
       {
        "label": "In Christ",
-       "text": "Christ sought only the Father's glory, never His own (John 8:50)."
+       "text": "Christ did not seek His own glory, but the Father's (John 8:50)."
       },
       {
        "label": "For Us",
-       "text": "God is the Master Perfumer mixing our life's circumstances for His aroma—and the anointing flows only when we refuse to steal God's glory ('no flesh shall glory in His presence')."
+       "text": "God blends the circumstances of your life to make His fragrance. His anointing flows when we refuse to take His glory, \"that no flesh should glory in His presence\" (1 Cor. 1:29)."
       }
      ],
-     "cross": "Exod. 30:32; John 8:50; 1 Cor. 1:29"
+     "cross": "John 8:50; 1 Cor. 1:29"
     }
    ]
   }
- ]
+ ],
+ "book": "exodus"
 }

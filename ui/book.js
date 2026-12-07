@@ -1,4 +1,4 @@
-/* Book page: Book Overview, Bible Context, Chapters, Key Questions, Symbols, Resources, and any special tab. */
+/* Book page: Book Overview, Bible Context, Chapters, Key Questions, Symbolism, Resources, and any special tab. */
 (function () {
   "use strict";
   var MTB = window.MTB, esc = MTB.esc;
@@ -71,7 +71,7 @@
     }).catch(function () { ov.querySelector(".kq-pop-body").innerHTML = "<p>This passage could not be loaded.</p>"; });
   }
 
-  /* Symbols tab: groups first; open a group to see its symbols; open a symbol to read it. */
+  /* Symbolism tab: groups first; open a group to see its symbols; open a symbol to read it. */
   var ABBR = { "gen": "genesis", "exod": "exodus", "ex": "exodus", "lev": "leviticus", "num": "numbers", "deut": "deuteronomy",
     "josh": "joshua", "judg": "judges", "1 sam": "1-samuel", "2 sam": "2-samuel", "1 kgs": "1-kings", "2 kgs": "2-kings",
     "1 chr": "1-chronicles", "2 chr": "2-chronicles", "neh": "nehemiah", "esth": "esther", "ps": "psalms", "psa": "psalms",
@@ -129,12 +129,6 @@
       return words[k] ? '<a href="word.html?s=' + encodeURIComponent(k) + '">' + esc(n) + "</a>" : esc(n);
     }).join(", ");
   }
-  function layerText(text, by) {
-    // "Label: rest" → bold label (only when the label is short).
-    var m = /^([^:.;]{2,60}):\s+(.+)$/.exec(text);
-    if (m && !/\d$/.test(m[1])) return "<strong>" + esc(m[1]) + ":</strong> " + linkProse(m[2], by);
-    return linkProse(text, by);
-  }
   function renderSymbols(path, lib) {
     panel.innerHTML = '<p class="lede">Loading…</p>';
     Promise.all([
@@ -142,10 +136,10 @@
       fetch(MTB.root + "data/words.json").then(function (r) { return r.json(); }).catch(function () { return {}; })
     ]).then(function (res) {
       var data = res[0], words = res[1], by = symBooks(lib);
-      var html = '<div class="sym"><p class="sym-intro">Images, objects, and patterns in this book, what they meant then, and how they point to Christ and speak to us. Open a group, then a symbol.</p>';
+      var html = '<div class="sym"><p class="sym-intro">' + esc(data.intro || "Images, objects, and patterns in this book: what they were, what they picture, how they point to Christ, and what they mean for us.") + "</p>";
       data.groups.forEach(function (g) {
         html += '<details class="sym-group" id="sym-' + esc(g.id) + '"><summary><span class="sym-g-title">' + esc(g.title) +
-          '</span><span class="sym-count">' + g.items.length + "</span></summary><div class=\"sym-items\">";
+          '</span><span class="sym-count">' + g.items.length + "</span></summary><div class=\"sym-items\">" + (g.intro ? '<p class="sym-g-intro">' + linkProse(g.intro, by) + "</p>" : "");
         g.items.forEach(function (it) {
           html += '<details class="sym-item" id="' + esc(it.id.toLowerCase()) + '"><summary><span class="sym-i-title">' + esc(it.title) + "</span>" +
             (it.hebrew ? '<span class="sym-heb">' + esc(it.hebrew) + "</span>" : "") + '</summary><div class="sym-body">';
@@ -154,7 +148,7 @@
           if (it.strongs) meta.push('<span class="sym-k">Strong’s</span> ' + strongLink(it.strongs, words));
           if (meta.length) html += '<p class="sym-meta">' + meta.join('<span class="sym-dot" aria-hidden="true">·</span>') + "</p>";
           it.layers.forEach(function (l) {
-            html += '<div class="sym-layer"><h4>' + esc(l.label) + "</h4><p>" + layerText(l.text, by) + "</p></div>";
+            html += '<div class="sym-layer"><h4>' + esc(l.label) + "</h4><p>" + linkProse(l.text, by) + "</p></div>";
           });
           if (it.cross) html += '<p class="sym-cross"><span class="sym-k">See also</span> ' + linkList(it.cross, by) + "</p>";
           html += "</div></details>";
@@ -199,7 +193,7 @@
     });
     tabs.push({ id: "chapters", label: "Chapters" });
     if (b.keyq) tabs.push({ id: "key-questions", label: "Key Questions", path: base + b.keyq });
-    if (b.symbols) tabs.push({ id: "symbols", label: "Symbols", json: base + b.symbols });
+    if (b.symbols) tabs.push({ id: "symbolism", label: "Symbolism", json: base + b.symbols });
     if (b.resources) tabs.push({ id: "resources", label: "Resources", path: base + b.slug + "-0-book-resources.html" });
 
     tabsEl.innerHTML = tabs.map(function (t) {

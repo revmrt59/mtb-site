@@ -653,3 +653,37 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
 .kq-pop-body sup { color: #8a611f; font-weight: 700; margin-right: 2px; }
 .kq-pop-close { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; font-size: 26px; color: var(--navy); cursor: pointer; }
 .kq-pop-copy { font-size: 11px; color: #6b7782; margin: 10px 0 0; }
+
+/* Symbols tab (book page): groups → symbols → layers */
+.sym { max-width: 820px; margin: 0 auto; padding: 8px 0 40px; }
+.sym-intro { color: var(--muted); margin: 6px 0 18px; line-height: 1.55; }
+.sym-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 12px; overflow: hidden; }
+.sym-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 18px; font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--navy); }
+.sym-group > summary::-webkit-details-marker, .sym-item > summary::-webkit-details-marker { display: none; }
+.sym-group > summary::after, .sym-item > summary::after { content: "›"; margin-left: auto; font: 400 26px/1 var(--sans); color: var(--gold); transition: transform .15s; }
+.sym-group[open] > summary::after, .sym-item[open] > summary::after { transform: rotate(90deg); }
+.sym-g-title { flex: 0 1 auto; }
+.sym-count { font: 700 12px var(--sans); color: var(--gold-ink); background: var(--gold-soft); border-radius: 999px; padding: 2px 9px; }
+.sym-group[open] > summary { border-bottom: 1px solid var(--line-2); background: var(--tint); }
+.sym-items { padding: 4px 0; }
+.sym-item { border-top: 1px solid var(--line-2); }
+.sym-item:first-child { border-top: 0; }
+.sym-item > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; min-height: 50px; padding: 13px 18px 13px 26px; font-weight: 700; font-size: 17px; color: var(--ink); }
+.sym-item > summary::after { font-size: 22px; align-self: center; }
+.sym-heb { font-weight: 400; font-style: italic; font-size: 15px; color: var(--muted); }
+.sym-item[open] > summary { color: var(--navy); }
+.sym-body { padding: 0 22px 18px 26px; }
+.sym-meta, .sym-cross { font-size: 14.5px; color: var(--ink-2); margin: 0 0 12px; line-height: 1.6; }
+.sym-cross { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sym-k { font: 700 11px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--gold-ink); margin-right: 4px; }
+.sym-dot { color: var(--off-ink); margin: 0 9px; }
+.sym-layer { border-left: 3px solid var(--gold-soft); padding: 2px 0 2px 14px; margin: 12px 0; }
+.sym-layer h4 { font: 700 12px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--navy-soft); margin: 0 0 3px; }
+.sym-layer p { margin: 0; line-height: 1.6; font-family: var(--serif); font-size: 17px; }
+.sym-layer strong { color: var(--navy); }
+.sym a { color: var(--navy-soft); }
+@media (max-width: 600px) {
+  .sym-group > summary { font-size: 19px; padding: 10px 14px; }
+  .sym-item > summary { padding: 12px 14px 12px 18px; font-size: 16px; }
+  .sym-body { padding: 0 14px 16px 18px; }
+}

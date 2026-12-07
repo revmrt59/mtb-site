@@ -424,6 +424,9 @@ def main():
                                 b["resources"] = "<a " in rf.read()
                         b["outline"] = ("book-outline-%s.html" % slug) in files
                         b["special"] = book_supplements(bk, slug, files)
+                        # Symbols tab: book-symbols-<book>.json, made by Scripts/build_book_symbols.py.
+                        if ("book-symbols-%s.json" % slug) in files:
+                            b["symbols"] = "book-symbols-%s.json" % slug
                         # Key Questions: generated as key-decision.html (older names also accepted).
                         b["keyq"] = next((k for k in ("key-decision.html", "key-decisions-%s.html" % slug, "key-questions-%s.html" % slug) if k in files), "")
                         if b["keyq"]:

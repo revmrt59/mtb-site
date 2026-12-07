@@ -1,4 +1,4 @@
-/* Book page: Book Overview, Bible Context, Chapters, Key Questions, Resources, and any special tab. */
+/* Book page: Book Overview, Bible Context, Chapters, Key Questions, Symbols, Resources, and any special tab. */
 (function () {
   "use strict";
   var MTB = window.MTB, esc = MTB.esc;
@@ -71,6 +71,111 @@
     }).catch(function () { ov.querySelector(".kq-pop-body").innerHTML = "<p>This passage could not be loaded.</p>"; });
   }
 
+  /* Symbols tab: groups first; open a group to see its symbols; open a symbol to read it. */
+  var ABBR = { "gen": "genesis", "exod": "exodus", "ex": "exodus", "lev": "leviticus", "num": "numbers", "deut": "deuteronomy",
+    "josh": "joshua", "judg": "judges", "1 sam": "1-samuel", "2 sam": "2-samuel", "1 kgs": "1-kings", "2 kgs": "2-kings",
+    "1 chr": "1-chronicles", "2 chr": "2-chronicles", "neh": "nehemiah", "esth": "esther", "ps": "psalms", "psa": "psalms",
+    "prov": "proverbs", "eccl": "ecclesiastes", "song": "song-of-solomon", "isa": "isaiah", "jer": "jeremiah",
+    "lam": "lamentations", "ezek": "ezekiel", "dan": "daniel", "hos": "hosea", "obad": "obadiah", "mic": "micah",
+    "nah": "nahum", "hab": "habakkuk", "zeph": "zephaniah", "hag": "haggai", "zech": "zechariah", "mal": "malachi",
+    "matt": "matthew", "rom": "romans", "1 cor": "1-corinthians", "2 cor": "2-corinthians", "gal": "galatians",
+    "eph": "ephesians", "phil": "philippians", "col": "colossians", "1 thess": "1-thessalonians", "2 thess": "2-thessalonians",
+    "1 tim": "1-timothy", "2 tim": "2-timothy", "phlm": "philemon", "heb": "hebrews", "jas": "james",
+    "1 pet": "1-peter", "2 pet": "2-peter", "rev": "revelation" };
+  function symBooks(lib) {
+    var by = {};
+    MTB.books(lib).forEach(function (x) { by[x.name.toLowerCase()] = x; by[x.slug.replace(/-/g, " ")] = x; by[x.slug] = x; });
+    Object.keys(ABBR).forEach(function (k) { if (by[ABBR[k]]) by[k] = by[ABBR[k]]; });
+    by["psalm"] = by["psalms"]; by["song of songs"] = by["song-of-solomon"];
+    return by;
+  }
+  var REF_RX = /((?:[123] )?[A-Z][a-z]+)\.? (\d+)(?::(\d+))?((?:[–—-]\d+(?::\d+)?)?)/g;
+  function refLink(bk, label, c, v, tail) {
+    var r = parseRef(bk.name + " " + c + (v ? ":" + v : "") + (tail || "").replace(/[—-]/g, "–"));
+    if (!r) return esc(label);
+    return '<a href="#" class="sym-ref" data-slug="' + bk.slug + '" data-ref="' + esc(JSON.stringify(r)) + '">' + esc(label) + "</a>";
+  }
+  // Prose: link only references that name their book ("Heb. 9:4").
+  function linkProse(text, by) {
+    var out = "", last = 0, m;
+    REF_RX.lastIndex = 0;
+    while ((m = REF_RX.exec(text))) {
+      var bk = by[m[1].toLowerCase()];
+      if (!bk || !m[3]) continue;
+      out += esc(text.slice(last, m.index)) + refLink(bk, m[0], m[2], m[3], m[4]);
+      last = m.index + m[0].length;
+    }
+    return out + esc(text.slice(last));
+  }
+  // Reference lists: "Exod. 25:9; 40:34–38; Heb. 8:5" — a bare number carries the last book forward.
+  function linkList(text, by) {
+    var cur = null;
+    return text.split(/\s*;\s*/).map(function (part) {
+      var m = /^((?:[123] )?[A-Za-z]+)\.?\s+(.+)$/.exec(part), body = part;
+      if (m && by[m[1].toLowerCase()]) { cur = by[m[1].toLowerCase()]; body = m[2]; }
+      else if (!/^\d/.test(part)) { cur = null; return esc(part); }
+      if (!cur) return esc(part);
+      var bk = cur;
+      // "25:3, 11–39" → link the first chapter:verse; keep the rest as text linked to the same chapter.
+      var mm = /^(\d+)(?::(\d+))?((?:[–—-]\d+(?::\d+)?)?)(.*)$/.exec(body);
+      if (!mm) return esc(part);
+      var head = part.slice(0, part.length - body.length);
+      return refLink(bk, head + mm[1] + (mm[2] ? ":" + mm[2] : "") + mm[3], mm[1], mm[2], mm[3]) + esc(mm[4]);
+    }).join("; ");
+  }
+  function strongLink(s, words) {
+    return s.split(/\s*[;,]\s*/).filter(Boolean).map(function (n) {
+      var k = n.toLowerCase().replace(/^([hg])0*/, "$1");
+      return words[k] ? '<a href="word.html?s=' + encodeURIComponent(k) + '">' + esc(n) + "</a>" : esc(n);
+    }).join(", ");
+  }
+  function layerText(text, by) {
+    // "Label: rest" → bold label (only when the label is short).
+    var m = /^([^:.;]{2,60}):\s+(.+)$/.exec(text);
+    if (m && !/\d$/.test(m[1])) return "<strong>" + esc(m[1]) + ":</strong> " + linkProse(m[2], by);
+    return linkProse(text, by);
+  }
+  function renderSymbols(path, lib) {
+    panel.innerHTML = '<p class="lede">Loading…</p>';
+    Promise.all([
+      fetch(MTB.root + path).then(function (r) { if (!r.ok) throw new Error("404"); return r.json(); }),
+      fetch(MTB.root + "data/words.json").then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ]).then(function (res) {
+      var data = res[0], words = res[1], by = symBooks(lib);
+      var html = '<div class="sym"><p class="sym-intro">Images, objects, and patterns in this book, what they meant then, and how they point to Christ and speak to us. Open a group, then a symbol.</p>';
+      data.groups.forEach(function (g) {
+        html += '<details class="sym-group" id="sym-' + esc(g.id) + '"><summary><span class="sym-g-title">' + esc(g.title) +
+          '</span><span class="sym-count">' + g.items.length + "</span></summary><div class=\"sym-items\">";
+        g.items.forEach(function (it) {
+          html += '<details class="sym-item" id="' + esc(it.id.toLowerCase()) + '"><summary><span class="sym-i-title">' + esc(it.title) + "</span>" +
+            (it.hebrew ? '<span class="sym-heb">' + esc(it.hebrew) + "</span>" : "") + '</summary><div class="sym-body">';
+          var meta = [];
+          if (it.refs) meta.push('<span class="sym-k">Scripture</span> ' + linkList(it.refs, by));
+          if (it.strongs) meta.push('<span class="sym-k">Strong’s</span> ' + strongLink(it.strongs, words));
+          if (meta.length) html += '<p class="sym-meta">' + meta.join('<span class="sym-dot" aria-hidden="true">·</span>') + "</p>";
+          it.layers.forEach(function (l) {
+            html += '<div class="sym-layer"><h4>' + esc(l.label) + "</h4><p>" + layerText(l.text, by) + "</p></div>";
+          });
+          if (it.cross) html += '<p class="sym-cross"><span class="sym-k">See also</span> ' + linkList(it.cross, by) + "</p>";
+          html += "</div></details>";
+        });
+        html += "</div></details>";
+      });
+      panel.innerHTML = html + "</div>";
+    }).catch(function () { panel.innerHTML = '<p class="bk-missing">The symbols for this book could not be loaded.</p>'; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.sym-ref");
+    if (!a) return;
+    e.preventDefault();
+    var r = JSON.parse(a.dataset.ref), slug = a.dataset.slug;
+    MTB.library().then(function (lib) {
+      var bk = MTB.books(lib).filter(function (x) { return x.slug === slug; })[0];
+      if (bk && bk.ready.some(function (x) { return x.n === r.c; })) { location.href = MTB.chapterUrl(slug, r.c) + (r.v ? "#v" + r.v : ""); return; }
+      showPassage(a.textContent, slug, r);
+    });
+  });
+
   MTB.library().then(function (lib) {
     var b = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
     if (!b) { head.innerHTML = '<h1 id="ch-title">Book not found</h1>'; return; }
@@ -94,6 +199,7 @@
     });
     tabs.push({ id: "chapters", label: "Chapters" });
     if (b.keyq) tabs.push({ id: "key-questions", label: "Key Questions", path: base + b.keyq });
+    if (b.symbols) tabs.push({ id: "symbols", label: "Symbols", json: base + b.symbols });
     if (b.resources) tabs.push({ id: "resources", label: "Resources", path: base + b.slug + "-0-book-resources.html" });
 
     tabsEl.innerHTML = tabs.map(function (t) {
@@ -130,6 +236,7 @@
       panel.setAttribute("aria-labelledby", "tab-" + t.id);
       if (history.replaceState) history.replaceState(null, "", "#" + t.id);
       if (t.id === "chapters") { panel.innerHTML = chapters(); return; }
+      if (t.json) { renderSymbols(t.json, lib); return; }
       if (!t.path) { panel.innerHTML = '<p class="bk-missing">' + esc(t.missing) + "</p>"; return; }
       panel.innerHTML = '<p class="lede">Loading…</p>';
       MTB.loadDoc(t.path).then(function (box) {

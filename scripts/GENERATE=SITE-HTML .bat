@@ -34,11 +34,12 @@ echo   4^) SECTIONS (Canonical Context)
 echo.
 echo   5^) BOOK OUTLINE
 echo   6^) CHAPTER OUTLINE
+echo   7^) BOOK SYMBOLISM
 echo   Q^) Quit
 echo.
 
 set "CHOICE="
-set /p "CHOICE=Enter choice (1-6, Q): "
+set /p "CHOICE=Enter choice (1-7, Q): "
 
 if /i "%CHOICE%"=="Q" goto :EOF
 
@@ -49,6 +50,7 @@ if "%CHOICE%"=="3" set "MODE=RESOURCES"
 if "%CHOICE%"=="4" set "MODE=SECTIONS"
 if "%CHOICE%"=="5" set "MODE=BOOKOUTLINE"
 if "%CHOICE%"=="6" set "MODE=CHAPTEROUTLINE"
+if "%CHOICE%"=="7" set "MODE=BOOKSYMBOLISM"
 
 if "%MODE%"=="" (
   echo.

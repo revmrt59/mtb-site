@@ -1,0 +1,189 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard mtb-psalms-overview"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Psalm 119</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>A singer who loves God's word, settled forever in heaven, keeps asking the LORD for opened eyes, renewed life, and help to obey, and he ends as a servant asking to be sought.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Placed between the Egyptian Hallel, the group of praise psalms in Psalms 113–118, and the Songs of Ascents (Psalms 120–134), Psalm 119 takes up the blessed life of Psalm 1 in twenty-two eight-verse stanzas, one for each letter of the Hebrew alphabet.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:1–8 — Aleph: The Blessed Walk and the Longing to Keep God's Statutes</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:9–16 — Beth: Cleansing a Young Man's Way by God's Word</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:17–24 — Gimel: A Stranger Asking for Opened Eyes</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:25–32 — Daleth: A Plea to Be Revived from the Dust</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:33–40 — He: Petitions for a Taught, Inclined, and Revived Heart</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:41–48 — Vav: Mercy, Salvation, and Bold Witness</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:49–56 — Zayin: Comfort from a Remembered Word in Affliction</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:57–64 — Heth: The LORD as Portion and Hastening to Obey</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:65–72 — Teth: The Good God and the Good Fruit of Affliction</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:73–80 — Yod: The Maker's Faithful Affliction and Comfort</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:81–88 — Kaph: Fainting While Waiting for Rescue</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:89–96 — Lamed: The Word Settled Forever in Heaven</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:97–104 — Mem: Loving the Law That Makes Wise</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:105–112 — Nun: A Lamp for the Feet in Danger</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:113–120 — Samek: Hiding in the LORD and Trembling Before His Judgments</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:121–128 — Ayin: A Servant Asking the LORD to Act</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:129–136 — Pe: Light for the Simple and Tears for the Disobedient</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:137–144 — Tsadde: The Righteous God and His Everlasting Righteousness</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:145–152 — Qoph: Crying for Help When the Wicked Draw Near and the LORD Is Near</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:153–160 — Resh: Pleas for Redemption Grounded in God's Enduring Truth</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:161–168 — Shin: Awe, Peace, and Praise Under Persecution</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 119:169–176 — Tav: Final Prayers and the Lost Sheep's Plea</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>"Your word is a lamp to my feet And a light to my path." (Psalm 119:105)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-psalm-author"><h2 class="mtb-overview-card-header">Author</h2><div class="mtb-overview-card-body"><p>Psalm 119 has no title or superscription, so Scripture does not name its author. The singer does describe himself. He is the LORD's servant (Psalm 119:17), "a stranger in the earth" (Psalm 119:19), a pilgrim (Psalm 119:54), and "small and despised" (Psalm 119:141), and he faces princes and proud opponents. Those details let many believers pray the psalm as their own. They are not enough to identify the writer or reconstruct his life, so it is wisest to leave him unnamed, as the psalm itself does.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-occasion"><h2 class="mtb-overview-card-header">Occasion</h2><div class="mtb-overview-card-body"><p>The psalm names no event and gives no date. Its prayers bring several forms of opposition before God: the scorn of the proud (Psalm 119:51, 69), princes who speak against him and persecute him without cause (Psalm 119:23, 161), a snare the wicked have laid for him (Psalm 119:110), and enemies who "almost made an end of me" (Psalm 119:87). The psalm does not say when these pressures came or how long they lasted, so the occasion is best described by the opposition itself and by the singer's persistent prayer in the middle of it.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-kind"><h2 class="mtb-overview-card-header">Psalm Type</h2><div class="mtb-overview-card-body"><p>Psalm 119 is an alphabetic acrostic and the longest chapter in the Bible. Its subject is the LORD's instruction, and it best fits with the psalms that celebrate His word, beginning with Psalm 1, where the blessed man's "delight is in the law of the LORD" (Psalm 1:2). It is not a calm essay about Scripture, though. It is sustained prayer that mixes praise and confident trust with lament-like cries such as "How many are the days of Your servant?" (Psalm 119:84) and "Help me!" (Psalm 119:86).</p></div></article><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Psalm 119 begins where the Psalter begins, with a blessing on those "Who walk in the law of the LORD" (Psalm 119:1). The next verse joins two things the psalm never pulls apart: the blessed "keep His testimonies" and "seek Him with the whole heart" (Psalm 119:2). Within three verses the description turns into conversation: "You have commanded us To keep Your precepts diligently" (Psalm 119:4). From there almost the whole psalm is spoken to God, so the singer's keeping of God's word is lived out as prayer to the One who gave it, seeking Him and depending on Him at every turn.</p>
+<p>Across twenty-two stanzas he calls God's word by many names, among them law, testimonies, precepts, statutes, commandments, judgments, and word. Yet the same man who treasures it keeps asking for help to see it and live by it. He prays, "Open my eyes" (Psalm 119:18), asking the LORD to let him see wonders that are already present in His law. He asks to be revived when his soul clings to the dust (Psalm 119:25), he trusts the LORD to enlarge his heart (Psalm 119:32), and he asks God to incline that heart toward His testimonies and away from covetousness (Psalm 119:36). Delight, affliction, and these petitions return again and again across the stanzas instead of building step by step toward a single conclusion. In this psalm, obedience is the response of a heart God Himself sustains, never a righteousness the singer makes for himself.</p>
+<p>Real suffering tests that dependence. The proud hold him in derision (Psalm 119:51), princes sit and speak against him (Psalm 119:23), and in the Kaph stanza his enemies nearly take his life (Psalm 119:87). Through it all he leans on God's promised mercy: "Let Your mercies come also to me, O LORD— Your salvation according to Your word" (Psalm 119:41). He can even say that the LORD afflicted him "in faithfulness," and in the same breath he asks for God's merciful kindness to comfort him and His tender mercies to come to him so that he may live (Psalm 119:75–77). He finds his footing in a word "settled in heaven" (Psalm 119:89), and that same unchanging word is "a lamp to my feet" (Psalm 119:105), lighting the next step on a dangerous road.</p>
+<p>In the Qoph stanza, those who follow wickedness draw near, and the singer answers, "You are near, O LORD" (Psalm 119:150–151). In the Resh stanza that follows, with many persecutors against him (Psalm 119:157), he asks three times to be revived (Psalm 119:154, 156, 159). Then comes the psalm's most surprising turn. After 175 verses of devotion, the singer confesses, "I have gone astray like a lost sheep; Seek Your servant, For I do not forget Your commandments" (Psalm 119:176). The psalm that opened by blessing those who seek the LORD closes with a servant asking to be sought. Psalm 119 does not name the Messiah, but read alongside John 10:11, 27–28 and Luke 15:3–7, this plea finds its answer in Jesus, the Good Shepherd who goes after the lost and keeps His sheep. Even the most devoted lover of God's word never outgrows the Shepherd's seeking grace.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><p><strong>Psalm 119:1–8 — Aleph: The Blessed Walk and the Longing to Keep God's Statutes</strong></p>
+<p>The psalm opens by calling blessed those "Who walk in the law of the LORD" (Psalm 119:1), people who keep His testimonies and in the same breath seek Him with the whole heart (Psalm 119:2), and by verse 4 the singer is speaking to God directly. Faced with God's command, he longs for the LORD to steady his own ways (Psalm 119:5), and the stanza ends with his resolve to keep God's statutes joined to the plea, "Oh, do not forsake me utterly!" (Psalm 119:8).</p>
+<p><strong>Psalm 119:9–16 — Beth: Cleansing a Young Man's Way by God's Word</strong></p>
+<p>To the question "How can a young man cleanse his way?" the stanza answers with careful attention to God's word (Psalm 119:9), yet the singer who has sought the LORD with his whole heart still prays not to wander from His commandments (Psalm 119:10). He treasures that word in his heart "That I might not sin against You" (Psalm 119:11), then speaks it aloud, meditates on it, and delights in it.</p>
+<p><strong>Psalm 119:17–24 — Gimel: A Stranger Asking for Opened Eyes</strong></p>
+<p>Calling himself "a stranger in the earth" (Psalm 119:19), the singer speaks as a sojourner living in a land not his own, someone who especially needs the LORD's direction, so he asks God not to hide His commandments from him and to open his eyes to the wonders already present in His law. While princes sit and speak against him, God's testimonies become his delight and his counselors (Psalm 119:23–24).</p>
+<p><strong>Psalm 119:25–32 — Daleth: A Plea to Be Revived from the Dust</strong></p>
+<p>The stanza begins with the singer's soul clinging to the dust, a picture of a man brought very low that can suggest how near to death he feels, and he pleads to be revived according to God's word (Psalm 119:25). By its end he clings to God's testimonies instead of the dust, and he expects to run the course of God's commandments because the LORD will enlarge his heart (Psalm 119:31–32).</p>
+<p><strong>Psalm 119:33–40 — He: Petitions for a Taught, Inclined, and Revived Heart</strong></p>
+<p>Nearly every line asks God to do something in the singer: teach him, give him understanding, make him walk, incline his heart toward God's testimonies and away from covetousness, turn his eyes from worthless things, and revive him. He looks to the LORD to produce the very obedience he longs for.</p>
+<p><strong>Psalm 119:41–48 — Vav: Mercy, Salvation, and Bold Witness</strong></p>
+<p>The singer asks for the LORD's mercies and for the salvation God has promised (Psalm 119:41), confident that when God keeps that promise, His faithful rescue will itself be the answer to anyone who reproaches him (Psalm 119:42). He expects to "walk at liberty" and to speak of God's testimonies before kings without shame (Psalm 119:45–46).</p>
+<p><strong>Psalm 119:49–56 — Zayin: Comfort from a Remembered Word in Affliction</strong></p>
+<p>The stanza opens by asking the LORD to remember His word to His servant, the very promise on which God caused him to hope (Psalm 119:49), and in affliction and under the scorn of the proud the singer finds comfort in the fact that God's word "has given me life" (Psalm 119:50). Remembering God's judgments of old, singing His statutes on his pilgrimage, and recalling the LORD's name in the night keep him steady.</p>
+<p><strong>Psalm 119:57–64 — Heth: The LORD as Portion and Hastening to Obey</strong></p>
+<p>"You are my portion, O LORD" (Psalm 119:57): the LORD Himself is the singer's inheritance. That leads him to think over his ways, turn his feet quickly to God's testimonies, and hold on to God's law even when the wicked bind him.</p>
+<p><strong>Psalm 119:65–72 — Teth: The Good God and the Good Fruit of Affliction</strong></p>
+<p>Confessing that God is good and does good (Psalm 119:68), the singer admits that he went astray before he was afflicted, and he calls the affliction good because it taught him God's statutes. The same stanza names a lie the proud forged against him, so the psalm does not treat every hardship as punishment.</p>
+<p><strong>Psalm 119:73–80 — Yod: The Maker's Faithful Affliction and Comfort</strong></p>
+<p>The singer asks the God whose hands made him for understanding, and he confesses that the LORD afflicted him "in faithfulness" (Psalm 119:75). In the next breath he asks the same God for merciful kindness to comfort him and for tender mercies to come to him so that he may live (Psalm 119:76–77).</p>
+<p><strong>Psalm 119:81–88 — Kaph: Fainting While Waiting for Rescue</strong></p>
+<p>His soul faints as he longs for God's salvation, his eyes fail as he asks, "When will You comfort me?" (Psalm 119:82), and he says he himself has become like "a wineskin in smoke" (Psalm 119:83), dried out and shriveled, worn down almost to nothing. Though the proud have dug pits for him and his enemies have nearly made an end of him on earth (Psalm 119:85, 87), he still hopes in God's word (Psalm 119:81) and cries, "Help me!" to the God whose commandments are faithful (Psalm 119:86); the stanza reports no rescue, but closes with his plea to be revived according to the LORD's lovingkindness so that he may keep the testimony of God's mouth (Psalm 119:88).</p>
+<p><strong>Psalm 119:89–96 — Lamed: The Word Settled Forever in Heaven</strong></p>
+<p>After that near collapse, the singer anchors himself in the word "settled in heaven" (Psalm 119:89) and in the faithfulness that keeps the earth standing. He confesses that he would have perished without delight in God's law, and he grounds his plea in belonging: "I am Yours, save me" (Psalm 119:94).</p>
+<p><strong>Psalm 119:97–104 — Mem: Loving the Law That Makes Wise</strong></p>
+<p>"Oh, how I love Your law! It is my meditation all the day" (Psalm 119:97): the singer's love shows itself in constant attention to God's word, and in this stanza of delight each comparison has its own source: God's commandments, always with him, make him wiser than his enemies; meditating on God's testimonies gives him insight beyond his teachers; and keeping God's precepts gives him understanding beyond the elders who came before him (Psalm 119:98–100). He credits the LORD Himself as his teacher and finds God's words sweeter than honey.</p>
+<p><strong>Psalm 119:105–112 — Nun: A Lamp for the Feet in Danger</strong></p>
+<p>God's word is "a lamp to my feet And a light to my path" (Psalm 119:105) for a man who is afflicted very much and lives in constant danger, and the lamp shows him the next faithful step. Though the wicked have laid a snare for him, he has not strayed from God's precepts, and he sets his heart on God's statutes to the very end (Psalm 119:110, 112).</p>
+<p><strong>Psalm 119:113–120 — Samek: Hiding in the LORD and Trembling Before His Judgments</strong></p>
+<p>Hating the double-minded, people whose loyalties are divided, but loving God's law (Psalm 119:113), the singer calls the LORD his hiding place and shield, asks God to uphold him so that he may live, and asks Him to hold him up so that he will be safe and keep observing His statutes (Psalm 119:116–117). He declares that God puts away the wicked like dross, the worthless waste removed when metal is refined (Psalm 119:119), and the stanza ends with his flesh trembling for fear of God and his confession that he is afraid of God's judgments (Psalm 119:120); the One who shelters him is also the holy God, so refuge and trembling belong together.</p>
+<p><strong>Psalm 119:121–128 — Ayin: A Servant Asking the LORD to Act</strong></p>
+<p>Pressed by oppressors, the servant prays, "Be surety for Your servant for good" (Psalm 119:122), asking the LORD to stand as his guarantor. Though he has acted justly in this conflict, he appeals to God's mercy, asks for understanding, and calls on the LORD to act because people have treated His law as void, and their contempt only moves him to love God's commandments more than fine gold (Psalm 119:126–127).</p>
+<p><strong>Psalm 119:129–136 — Pe: Light for the Simple and Tears for the Disobedient</strong></p>
+<p>The opening of God's words gives light and understanding even to the simple, people who are inexperienced and easily misled (Psalm 119:130), and the singer pants for God's commandments and asks God's face to shine on him. The stanza ends with "Rivers of water" (Psalm 119:136) running from his eyes because God's law is not kept.</p>
+<p><strong>Psalm 119:137–144 — Tsadde: The Righteous God and His Everlasting Righteousness</strong></p>
+<p>This stanza praises the righteous LORD, whose word is "very pure" (Psalm 119:140) and whose righteousness is everlasting (Psalm 119:142). The singer is small, despised, and in anguish, yet God's commandments remain his delight, and resting on the confession that "The righteousness of Your testimonies is everlasting," he asks for understanding so that he may live (Psalm 119:144).</p>
+<p><strong>Psalm 119:145–152 — Qoph: Crying for Help When the Wicked Draw Near and the LORD Is Near</strong></p>
+<p>The singer cries out with his whole heart, rises before dawn, and stays awake through the night watches to meditate on God's word. As those who follow wickedness draw near, he answers, "You are near, O LORD" (Psalm 119:151).</p>
+<p><strong>Psalm 119:153–160 — Resh: Pleas for Redemption Grounded in God's Enduring Truth</strong></p>
+<p>Facing many persecutors, the singer asks the LORD to plead his cause and redeem him, and within this one stanza he prays three times to be revived: according to God's word, according to His judgments, and according to His lovingkindness (Psalm 119:154, 156, 159). He rests those pleas on the confession that "The entirety of Your word is truth" (Psalm 119:160).</p>
+<p><strong>Psalm 119:161–168 — Shin: Awe, Peace, and Praise Under Persecution</strong></p>
+<p>Though princes persecute him "without a cause" (Psalm 119:161), the singer stands in awe of God's word, rejoices in it like someone who finds great treasure, and praises God throughout the day. He declares, "Great peace have those who love Your law" (Psalm 119:165), and it is a peace he holds in the middle of opposition.</p>
+<p><strong>Psalm 119:169–176 — Tav: Final Prayers and the Lost Sheep's Plea</strong></p>
+<p>The final stanza opens with prayers that the singer's cry and supplication will come before the LORD, asking for understanding and deliverance (Psalm 119:169–170), then gathers promises of praise, a request for God's hand to help him, and the plea, "Let my soul live, and it shall praise You" (Psalm 119:175). Then, after all this devotion, the singer confesses that he has gone astray like a lost sheep and asks the LORD to seek His servant, "For I do not forget Your commandments" (Psalm 119:176).</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Psalm 119 gives faithful people words for waiting when God's help seems slow. The singer does not pretend. He asks, "When will You comfort me?" (Psalm 119:82) and "How many are the days of Your servant?" (Psalm 119:84), and he says his eyes fail from seeking God's salvation (Psalm 119:123). He is also honest that his hardships differ. Some affliction taught him: he went astray before it, it taught him God's statutes, and he confesses that the LORD afflicted him "in faithfulness" (Psalm 119:67, 71, 75). Other suffering he calls wrongful persecution (Psalm 119:86), and he says princes persecute him "without a cause" (Psalm 119:161). Read together, these verses suggest that not every suffering is punishment, and that the good God brings out of affliction does not make the persecutors' wrong any less wrong. Through all of it he keeps hoping in God's word, and in this psalm delay does not prove that God's word has failed.</p>
+<p>The psalm also shows God's word guiding real choices while danger is still present. When the wicked lay a snare for him, the singer does not stray from God's precepts (Psalm 119:110). He holds his feet back from every evil way (Psalm 119:101), and once he has thought about his ways, he turns to God's testimonies without delay (Psalm 119:59–60). The lamp does not remove the trap. It lets him see the next faithful step while the trap is still there.</p>
+<p>Finally, the psalm treats understanding Scripture as something God gives. The singer has God's law before him and still prays, "Open my eyes, that I may see Wondrous things from Your law" (Psalm 119:18). That prayer finds a companion scene when the risen Jesus opens His disciples' understanding so that they might comprehend the Scriptures (Luke 24:45).</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Delight joined to dependence:</strong> The singer loves God's word deeply, yet he never treats that love as self-sufficiency, and his delight and his requests keep appearing together. He prays, "Make me walk in the path of Your commandments, For I delight in it," and then, "Incline my heart to Your testimonies" (Psalm 119:35–36). He asks for tender mercies "that I may live," because God's law is his delight (Psalm 119:77), and he still longs for the LORD's salvation while that law remains his delight (Psalm 119:174; see also Psalm 119:16, 24, 92).</p>
+<p><strong>The prayer for life:</strong> Again and again he asks God to revive him, and he testifies that God's word has already given him life (Psalm 119:25, 37, 40, 50, 88, 93, 107, 149, 154, 156, 159).</p>
+<p><strong>Affliction as faithful training:</strong> The singer says affliction turned him back and taught him, and that the LORD afflicted him in faithfulness, while he still pleads honestly for relief (Psalm 119:67, 71, 75, 81–88).</p>
+<p><strong>Opposition from the proud and princes:</strong> Mockery, lies, pits, and persecution run through the psalm (Psalm 119:21, 23, 51, 69, 78, 85, 122, 161). Again and again the singer meets that pressure by turning to God and His word, though not always in the same way. He meditates on God's statutes while princes speak against him (Psalm 119:23), does not turn aside from God's law when the proud deride him (Psalm 119:51), and keeps God's precepts with his whole heart when they forge a lie against him (Psalm 119:69). When they wrong him with falsehood, he asks that the proud be ashamed and meditates on God's precepts (Psalm 119:78), and when princes persecute him without a cause, his heart stands in awe of God's word (Psalm 119:161).</p>
+<p><strong>God's settled word and His nearness:</strong> Against shifting circumstances, the psalm sets a word fixed forever and a LORD who is near when enemies draw close (Psalm 119:89, 151–152, 160).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>God's word seen from every angle:</strong> Psalm 119 is not simply repeating itself. It turns the diamond of God's word so the reader sees it from every angle, using eight Hebrew words for what God has revealed. The Hebrew names below are brief background. The point is how each English term adds a fresh facet to the believer's walk with God.</p>
+<ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>Law</strong> (Hebrew torah): God's instruction as a whole, His revealed will and fatherly teaching (Psalm 119:1, 97).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Testimonies</strong> (Hebrew edot): God's solemn witness, what He has declared true, trustworthy, and binding on His people (Psalm 119:2, 24).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Ways and paths:</strong> a companion image rather than one of the eight terms, picturing the life God's word marks out step by step (Psalm 119:3, 15, 35).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Precepts</strong> (Hebrew piqqudim): specific charges God has appointed, which call for careful attention (Psalm 119:4, 94).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Statutes</strong> (Hebrew chuqqim): God's fixed, established decrees (Psalm 119:5, 54).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Commandments</strong> (Hebrew mitsvot): authoritative commands of the divine King, calling for wholehearted obedience (Psalm 119:32, 176).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Judgments</strong> (Hebrew mishpatim), also translated "ordinances": God's righteous rulings about what is just and right (Psalm 119:7, 43, 91).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Word</strong> (Hebrew davar and imrah): God's spoken and revealed message. The NKJV translates both Hebrew words as "word." With imrah, the context often stresses a reliable saying or promise on which the singer rests his hope (Psalm 119:11, 41, 50, 116).</p>
+</div></li>
+</ul>
+<p><strong>Acrostic:</strong> An acrostic is a poem built on the alphabet. In Hebrew, all eight verses of each stanza of Psalm 119 begin with the same letter, moving from aleph, the first letter, to tav, the last. The letter names in the section titles simply identify the stanzas.</p>
+<p><strong>"Revive me":</strong> The singer returns to this request again and again (Psalm 119:25, 37, 40, 88, 107, 149, 154, 156, 159). He is asking God for renewed life, and he means life he can spend in obedience and praise.</p>
+<p><strong>"Your servant":</strong> The singer never gives his name. Instead he calls himself God's servant (Psalm 119:17, 23, 38, 49, 65, 76, 84, 122, 124, 125, 135, 140, 176). The title expresses belonging and dependence, and it returns in his final plea, "Seek Your servant" (Psalm 119:176).</p>
+<p><strong>Surety:</strong> A surety is a guarantor, someone who pledges himself for another person's debt or obligation. When the singer prays, "Be surety for Your servant for good" (Psalm 119:122), he asks the LORD Himself to stand behind him against the proud.</p></div></article></div></details></div>
+</section>

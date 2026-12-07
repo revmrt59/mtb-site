@@ -1,0 +1,90 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard mtb-psalms-overview"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Psalm 12</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>When faithful people seem to vanish and proud, flattering tongues claim power over the vulnerable, the LORD rises to defend the oppressed with a promise as pure and reliable as silver refined seven times.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>David wrote this psalm “To the Chief Musician,” setting it “On an eight-stringed harp.” It stands between Psalm 11, which asks what the righteous can do when the foundations are destroyed, and Psalm 13, which cries, “How long, O LORD?”</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 12:1–4 — Help, LORD: Flattering Lips and Proud Tongues</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 12:5–6 — The LORD Will Arise; His Pure Words</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 12:7–8 — You Shall Keep Them, O LORD</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“The words of the LORD are pure words, Like silver tried in a furnace of earth, Purified seven times.” (Psalm 12:6)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-psalm-author"><h2 class="mtb-overview-card-header">Author</h2><div class="mtb-overview-card-body"><p>The superscription calls this “A Psalm of David,” and it is addressed “To the Chief Musician,” which shows that it was meant to be sung in Israel’s worship. Scripture does not say at what point in David’s life he wrote it.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-occasion"><h2 class="mtb-overview-card-header">Occasion</h2><div class="mtb-overview-card-body"><p>The psalm names no specific event. Instead, it describes a situation: faithful people seem to have disappeared, neighbors speak empty and flattering words to one another, and proud speakers use their tongues against the poor and needy. Because David describes this condition without tying it to one episode, the psalm speaks to any time when trustworthy speech breaks down and the vulnerable suffer for it.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-kind"><h2 class="mtb-overview-card-header">Psalm Type</h2><div class="mtb-overview-card-body"><p>Psalm 12 is a prayer for help, or lament, with an unusual turn in the middle: the LORD Himself answers with a spoken promise in verse 5. David then confesses his trust in the purity of God’s words and in God’s keeping, and he closes with a sober look at the danger that remains. The musical direction “On an eight-stringed harp” also appears over Psalm 6. Its exact meaning is uncertain.</p></div></article><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Psalm 12 is a psalm about words. David opens with a two-word prayer, “Help, LORD,” because loyal and faithful people seem to be vanishing, and what remains is talk that cannot be trusted. Neighbors speak to one another “With flattering lips and a double heart.” The proud go further and boast, “With our tongue we will prevail; Our lips are our own; Who is lord over us?” Their words are a weapon against the vulnerable, and they are also a refusal to answer to the LORD.</p>
+<p>Then the LORD’s own voice breaks in. He gives His reason plainly: “the oppression of the poor” and “the sighing of the needy.” The proud have polished speech, and the needy have only a sigh, yet the sigh is what the LORD answers. “Now I will arise,” He says, and He promises to set the needy person in “the safety for which he yearns.” He acts out of His own compassion and faithfulness, not because the poor have earned rescue. David responds that “The words of the LORD are pure words,” like silver refined seven times, and that includes the promise just spoken. Words that flatter and boast now stand against words with no falsehood in them.</p>
+<p>The psalm begins and ends among “the sons of men,” where the wicked still prowl. David is confident that the LORD will keep His needy ones, and that confidence does not wait for the danger to disappear.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="psalm-1214-help-lord-flattering-lips-and-proud-tongues">Psalm 12:1–4 — Help, LORD: Flattering Lips and Proud Tongues</h2>
+<p>David turns first to the LORD, because the faithful seem to have disappeared and neighbors now speak with flattery and a divided heart. He asks the LORD to cut off flattering lips and proud tongues, bringing judgment on speakers whose boast denies that anyone, even God, can call them to account.</p>
+<h2 id="psalm-1256-the-lord-will-arise-his-pure-words">Psalm 12:5–6 — The LORD Will Arise; His Pure Words</h2>
+<p>The LORD answers in His own voice, promising to rise because of the oppression of the poor and the sighing of the needy and to set the needy person in the safety he longs for. David responds that the LORD’s words are as pure as silver purified seven times, so this promise can be trusted completely.</p>
+<h2 id="psalm-1278-you-shall-keep-them-o-lord">Psalm 12:7–8 — You Shall Keep Them, O LORD</h2>
+<p>David declares with confidence that the LORD will keep and preserve “them,” best understood as the oppressed and needy of verse 5, from this generation forever. The psalm closes honestly, with the wicked still prowling while vileness is honored, and David’s trust holds in the middle of that pressure.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>The LORD’s response shows that influence does not determine whose suffering matters to Him: even a needy person’s sigh is heard. His promise gives the oppressed grounds for trust that do not depend on their power to persuade or defend themselves. Because His words contain no deceit, faith can rest on His character while danger continues. The closing tension allows confidence in God’s keeping without making the disappearance of trouble the test of His faithfulness.</p>
+<p>Psalm 12 does not name the Messiah, but its concerns find further expression in Christ. Jesus’ announcement of good news and liberty in Luke 4:18 displays the same concern for the oppressed. Peter’s testimony that no deceit was found in Jesus’ mouth (1 Peter 2:22) connects Him with the psalm’s contrast between deceitful human speech and the LORD’s pure words.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>Speech that deceives and dominates:</strong> Neighbors flatter with a double heart, and the proud use their tongues to get their way over others and to deny the LORD’s rule (Psalm 12:2–4).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>The LORD who hears and arises:</strong> The LORD answers the oppression of the poor and the sighing of the needy with His own promise to act (Psalm 12:5).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>The purity of the LORD’s words:</strong> Set against flattering and boasting speech, His words are like silver refined seven times and are fully reliable (Psalm 12:6; compare 12:2–4).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Kept in a hostile generation:</strong> The LORD keeps His needy ones even while the wicked prowl and vileness is honored (Psalm 12:7–8).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Among the sons of men:</strong> The psalm opens with the faithful disappearing “from among the sons of men” and closes with vileness exalted “among the sons of men,” so God’s promise sounds in the middle of the same troubled world (Psalm 12:1, 8).</p>
+</div></li>
+</ul></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>Flattering lips (Psalm 12:2–3):</strong> Smooth speech that tells people what they want to hear while the speaker intends something else.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>A double heart (Psalm 12:2):</strong> Saying one thing while meaning another. When what people say no longer matches what they mean, trust between neighbors breaks down.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Who is lord over us? (Psalm 12:4):</strong> The proud speakers’ claim that no one can hold them accountable for their words. The boast harms their neighbors and openly defies the LORD’s rightful rule.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Purified seven times (Psalm 12:6):</strong> A picture of silver refined in an earthen furnace again and again until no impurity remains. “Seven times” describes complete, thorough refining, not a hidden numerical code, so the LORD’s words are entirely pure and trustworthy.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Vileness is exalted (Psalm 12:8):</strong> Worthless and vile things being honored among people. In such a climate the wicked move about freely on every side.</p>
+</div></li>
+</ul></div></article></div></details></div>
+</section>

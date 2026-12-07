@@ -1,0 +1,96 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard mtb-psalms-overview"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Psalm 10</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>Psalm 10 brings the cry “Why do You stand afar off, O LORD?” to God while a proud oppressor preys on the helpless assuming God will never see, and it ends trusting the eternal King who sees their trouble, hears the humble, and will do justice for the fatherless.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Psalm 10 has no title and reads as a companion to Psalm 9. It takes up the phrase “times of trouble” from Psalm 9:9, where the LORD is called a refuge, and turns it into a cry for help.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 10:1 — Why Do You Stand Afar Off, O LORD?</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 10:2–11 — The Proud Oppressor Who Says God Will Never See</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 10:12–15 — Arise, O LORD, and Break the Arm of the Wicked</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 10:16–18 — The LORD Is King and Hears the Humble</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“But You have seen, for You observe trouble and grief, To repay it by Your hand. The helpless commits himself to You; You are the helper of the fatherless” (Psalm 10:14).</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-psalm-author"><h2 class="mtb-overview-card-header">Author</h2><div class="mtb-overview-card-body"><p>Psalm 10 carries no title, so Scripture does not name its author. Its companion, Psalm 9, is titled “A Psalm of David,” and the two psalms are closely bound together. They repeat key phrases such as “times of trouble” (Psalm 9:9; 10:1) and “Arise, O LORD” (Psalm 9:19; 10:12). Read as a pair, they reasonably point to David as the author of both, though Psalm 10 itself does not say so.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-occasion"><h2 class="mtb-overview-card-header">Occasion</h2><div class="mtb-overview-card-body"><p>Scripture names no historical event behind Psalm 10. The psalm describes the situation itself: a proud man prospers while he persecutes the poor, sits “in the lurking places of the villages” (Psalm 10:8), and hunts the helpless in secret. Psalm 9 celebrated the LORD’s judgment on hostile nations. Psalm 10 seems to turn to oppression nearer home, in ordinary community life, at a time when God appears slow to act.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-kind"><h2 class="mtb-overview-card-header">Psalm Type</h2><div class="mtb-overview-card-body"><p>Psalm 10 is a lament, a prayer that brings distress honestly to God, and it is the lament of someone who still trusts Him. It moves from complaint (verse 1), through a portrait of the oppressor (verses 2–11) and a plea for God to act (verses 12–15), to confident praise of the LORD’s kingship (verses 16–18). It stands beside Psalm 9’s thanksgiving. Parts of the two psalms share a Hebrew alphabet pattern: groups of lines begin with letters that broadly follow the alphabet, with gaps, linking Psalm 9’s praise to Psalm 10’s plea.</p></div></article><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Psalm 9 has just declared the LORD “a refuge in times of trouble,” yet Psalm 10 opens in exactly such a time with God seeming far away. The psalmist asks both why the LORD stands far off and why He hides; he does not pretend that distance is not felt. He speaks it to God directly. That makes the complaint itself an act of faith: he still expects the LORD to listen.</p>
+<p>Most of the psalm then looks at the oppressor, and the first thing it names is his pride. “God is in none of his thoughts” (Psalm 10:4), so he plans and acts as though God has no claim on him. Three times the psalm reports what “he has said in his heart” (verses 6, 11, 13), and those private words reveal his presumed security: he expects never to face adversity, claims God will never see, and assumes God will not require an account. The most telling is “God has forgotten; He hides His face; He will never see” (verse 11). He interprets God’s seeming distance as freedom from accountability. The psalmist carries it to God in prayer, while the oppressor treats it as permission to prey on the poor and helpless.</p>
+<p>The prayer answers the oppressor’s claims. “Do not forget the humble” (verse 12) answers “God has forgotten,” and “But You have seen” (verse 14) answers “He will never see.” God sees trouble and grief to call wrongdoing to account, and the helpless entrust themselves to Him, “the helper of the fatherless.” The closing confession recalls the nations’ downfall and declares, “The LORD is King forever and ever” (verse 16), while the prayer seeks justice for people still under oppression. He has heard the humble and will prepare their hearts; the psalm gives no timetable or mechanism for that care. Their confidence rests on the King who hears and will end the terror of “the man of the earth” (verse 18), a mere mortal.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><p><strong>Psalm 10:1 — Why Do You Stand Afar Off, O LORD?</strong></p>
+<p>The psalmist asks why the LORD stands far off and hides in the very “times of trouble” in which Psalm 9:9 called Him a refuge. He brings the pain of delayed help to God in faithful lament instead of turning away from Him.</p>
+<p><strong>Psalm 10:2–11 — The Proud Oppressor Who Says God Will Never See</strong></p>
+<p>The proud oppressor leaves God out of his reckoning, harms others through his speech, and conceals himself like a lion or a hunter with a net to overpower the helpless. His private boast that God has forgotten and will never see reveals how he presumes to act without accountability.</p>
+<p><strong>Psalm 10:12–15 — Arise, O LORD, and Break the Arm of the Wicked</strong></p>
+<p>The psalmist calls on the LORD to arise and lift His hand in power, placing the oppressor’s claim that God will not require an account before Him. Affirming that God has seen the harm and that the helpless trust Him, he asks God to break the wicked man’s power and call every wrong to account until none remains.</p>
+<p><strong>Psalm 10:16–18 — The LORD Is King and Hears the Humble</strong></p>
+<p>The LORD reigns forever, the nations have perished from His land, and He has heard the humble and will prepare their hearts. He will do justice for the fatherless and oppressed so that mortal man may terrorize them no more.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Psalm 10 shows that honest lament belongs within faith. The psalmist speaks his “Why?” to God, and the closing assurance that God has seen suffering and heard the humble answers the cry about His seeming distance.</p>
+<p>The psalm exposes the oppressor’s presumption that God will neither see nor require an account. Paul draws on its cursing imagery in Romans 3:14 as evidence in his indictment of Jews and Greeks alike as under sin (Romans 3:9); the portrait calls all readers to recognize the seriousness of sinful speech.</p>
+<p>Finally, the psalm shows the LORD’s kingship at work for the helpless and the fatherless. Jesus’ parable of the persistent widow in Luke 18:1–8 carries the same conviction forward, teaching His disciples to keep praying and to trust God to bring justice.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>God’s felt distance and faithful lament</strong> (Psalm 10:1, 11, 14, 17). The psalm opens with God seeming far away and closes with confidence that He has seen suffering and heard the humble. The opening cry keeps its full weight even as the ending answers it.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Pride that leaves God out</strong> (Psalm 10:2–4, 6, 11, 13). The oppressor’s pride shows in his contempt for God, his praise of greed, and his inner claims that he will never be shaken or called to account.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>The God who sees and hears</strong> (Psalm 10:8, 11, 14, 17). The oppressor’s eyes are “secretly fixed on the helpless” to harm them. The LORD sees their trouble and grief and hears their desire in order to help them.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Justice for the helpless and fatherless</strong> (Psalm 10:12, 14–15, 18). The psalm keeps the oppressor’s victims in view and asks God to act on their behalf, ending the power that harms them.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>The LORD’s everlasting kingship</strong> (Psalm 10:16). The oppressor seems secure, but the LORD’s reign outlasts every hostile power: “The LORD is King forever and ever.”</p>
+</div></li>
+</ul></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>“Times of trouble”</strong> (Psalm 10:1; 9:9). Psalm 9 calls the LORD a refuge in times of trouble. Psalm 10 uses the same phrase to ask why He seems to hide in such times.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>“He has said in his heart”</strong> (Psalm 10:6, 11, 13). This phrase introduces what the oppressor tells himself in private. His three inner claims reveal how he leaves God out of his reckoning and presumes to act without accountability.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>The helpless, the humble, and the fatherless</strong> (Psalm 10:8, 10, 12, 14, 17, 18). The oppressor targets vulnerable people, and the LORD sees their suffering, hears their cries, and acts for their defense. The helpless entrust themselves to Him as the helper of the fatherless.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>“Break the arm”</strong> (Psalm 10:15). The arm stands for the oppressor’s strength. The prayer asks God to end his power to harm others.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>“The man of the earth”</strong> (Psalm 10:18). The phrase marks the oppressor as a mere mortal, in the same way that Psalm 9:20 prays the nations will “know themselves to be but men.”</p>
+</div></li>
+</ul></div></article></div></details></div>
+</section>

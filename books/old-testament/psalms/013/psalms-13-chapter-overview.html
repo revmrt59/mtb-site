@@ -1,0 +1,93 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard mtb-psalms-overview"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Psalm 13</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>David’s four “How long” questions carry his sense of God’s distance, his daily sorrow, and an enemy’s threat straight to the LORD, until trust in His mercy turns lament into song.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>The address “To the Chief Musician” points toward shared worship. In its literary setting, Psalm 13 voices a long wait alongside Psalm 12:5’s promise, “Now I will arise,” and Psalm 14:7’s longing for salvation from Zion.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 13:1–2 — How Long, O LORD?</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 13:3–4 — Consider and Hear Me</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Psalm 13:5–6 — I Have Trusted in Your Mercy</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“But I have trusted in Your mercy; My heart shall rejoice in Your salvation.” (Psalm 13:5)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-psalm-author"><h2 class="mtb-overview-card-header">Author</h2><div class="mtb-overview-card-body"><p>The heading of the psalm names its author: “A Psalm of David.” In the NKJV this heading stands with verse 1 as part of the text itself, so Psalm 13 can be read plainly as David’s own prayer. Within the prayer David speaks from inside a long wait for God to act; the psalm does not say when he composed it.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-occasion"><h2 class="mtb-overview-card-header">Occasion</h2><div class="mtb-overview-card-body"><p>Scripture does not name the event behind Psalm 13, and tying it to a particular episode in David’s life would be a guess. The psalm itself describes the situation clearly enough: a wait that has gone on far too long, sorrow that returns every day, an enemy who has the upper hand, and danger serious enough that David fears he will die. Because no occasion is named, the description of the trouble stands on its own.</p></div></article><article class="mtb-overview-card mtb-overview-card-psalm-kind"><h2 class="mtb-overview-card-header">Psalm Type</h2><div class="mtb-overview-card-body"><p>Psalm 13 is a lament, a prayer that pours out grief or complaint to God and asks Him to act. It moves in three short steps from complaint (verses 1–2) to petition (verses 3–4) to trust and praise (verses 5–6). The note “To the Chief Musician” points toward the use of this personal prayer in shared worship.</p></div></article><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Psalm 13 opens with a question David cannot stop asking. “How long” comes four times in two verses, and every time it is aimed at the LORD. David feels forgotten, as though God’s face has turned away from him. He wrestles with his own thoughts while sorrow fills his heart every day, and his enemy stands over him. The long trouble has reached David’s relationship with God, his own heart, and his standing before others. Even so, these are the questions of a man holding on to God, not walking away from Him, and the distance David feels does nothing to change the LORD’s faithful mercy.</p>
+<p>That clinging faith shows when David turns to requests and still calls Him “O LORD my God.” He asks the God whose face seemed hidden to look on him and answer. Then a single word, “But,” turns the psalm. Nothing in the last two verses says the enemy has gone or the danger has passed. David’s confidence rests on the LORD’s mercy and on His past kindness rather than on his own resolve, and the heart that carried sorrow daily now expects to rejoice. The opening “How long, O LORD?” leads to David’s resolve to sing because the LORD has dealt generously with him.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><p><strong>Psalm 13:1–2 — How Long, O LORD?</strong></p>
+<p>David asks “How long” four times, naming a God who seems to forget him and hide His face, his struggle with his own thoughts and the sorrow he carries in his heart every day, and an enemy exalted over him. The questions describe how the long wait feels, and every one of them is spoken directly to God.</p>
+<p><strong>Psalm 13:3–4 — Consider and Hear Me</strong></p>
+<p>Still addressing Him as “O LORD my God,” David asks God to look on him and answer; his plea, “Enlighten my eyes,” seeks renewed strength and life so that he will not die. He also fears his enemy’s boast, “I have prevailed against him,” and his foes’ rejoicing at his fall, the apparent triumph of evil over someone who belongs to the LORD.</p>
+<p><strong>Psalm 13:5–6 — I Have Trusted in Your Mercy</strong></p>
+<p>With the word “But,” David rests on the LORD’s mercy, His faithful and steadfast love, and looks ahead to rejoicing when God’s salvation comes. He resolves to sing because the LORD “has dealt bountifully” with him, while the rescue he asked for remains in God’s hands.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Psalm 13 shows that Scripture gives God’s people words for long waiting. David continues to address his repeated “How long?” to the LORD. His honest complaint is an expression of faith that keeps bringing sorrow to God.</p>
+<p>The psalm also shows where trust finds its footing. David resolves to sing because of the LORD’s mercy and remembered generosity, while the psalm leaves the outcome of his request open. The psalm sets no timetable for every sufferer; it shows where David’s confidence came from.</p>
+<p>Psalm 13 does not name the Messiah, but read with the rest of Scripture, David’s persistence fits Jesus’ teaching that His disciples should keep praying and not lose heart while they wait for God’s justice (Luke 18:1–8). Believers now bring their own “How long?” to a High Priest who sympathizes with their weakness and welcomes them to the throne of grace (Hebrews 4:15–16).</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>Persistent prayer in a long wait:</strong> Four questions begin “How long,” and every one is addressed to the LORD (Psalm 13:1–2).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Felt distance and faithful mercy:</strong> David feels that God is hiding His face, yet he trusts in a mercy that has not changed (Psalm 13:1, 5).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Real danger and the enemy’s boast:</strong> An exalted enemy, the threat of death, and the feared boast “I have prevailed against him” make the prayer urgent (Psalm 13:2–4).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>From sorrow to song:</strong> The heart that held sorrow daily expects to rejoice, and David resolves to sing because of the LORD’s remembered generosity (Psalm 13:2, 5–6).</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Face and eyes:</strong> David responds to God’s seemingly hidden face by asking Him to look toward him and renew his strength. The petition echoes the complaint, without the psalm reporting an answer (Psalm 13:1, 3).</p>
+</div></li>
+</ul></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><ul>
+<li><div data-custom-style="List Bullet">
+<p><strong>Hide Your face (Psalm 13:1):</strong> A face turned toward someone signals favor and attention. David uses the picture to describe how the long wait feels, as though the LORD had turned away from him.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Take counsel in my soul (Psalm 13:2):</strong> Turning things over in one’s own mind. David wrestles with his thoughts while sorrow fills his heart every day.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Enlighten my eyes (Psalm 13:3):</strong> A plea for God to renew David’s strength and life. Light returning to the eyes pictures vigor coming back to someone who is failing.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Sleep the sleep of death (Psalm 13:3):</strong> A way of speaking about dying. David is in real danger of losing his life, which is why his request is so urgent.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Mercy (Psalm 13:5):</strong> The LORD’s faithful and steadfast love. It is the ground of David’s trust while the psalm leaves the outcome of his plea unstated.</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p><strong>Dealt bountifully (Psalm 13:6):</strong> Treated generously. David remembers the LORD’s kindness to him and makes it his reason to sing.</p>
+</div></li>
+</ul></div></article></div></details></div>
+</section>

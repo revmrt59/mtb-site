@@ -1,0 +1,2355 @@
+{
+ "intro": "Offerings, rituals, and laws in Leviticus: what they were, what they picture, how they point to Christ, and what they mean for us.",
+ "groups": [
+  {
+   "id": "the-five-offerings",
+   "title": "The Five Offerings",
+   "intro": "",
+   "items": [
+    {
+     "id": "the-five-offerings--the-burnt-offering",
+     "title": "The Burnt Offering",
+     "hebrew": "Olah",
+     "strongs": "H5930",
+     "refs": "Lev. 1; 6:8–13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The worshiper brought a male bull, sheep, or goat without blemish, or a bird, and laid his hand on its head. The whole animal was burned on the altar. The priest kept only the skin (Lev. 7:8)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Nothing was held back. The whole offering went up in smoke to God, a picture of a life given completely to Him."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus offered Himself completely to the Father's will. \"Christ also has loved us and given Himself for us, an offering and a sacrifice to God for a sweet-smelling aroma\" (Eph. 5:2)."
+      },
+      {
+       "label": "For Us",
+       "text": "God calls us to present our whole selves as \"a living sacrifice\" (Rom. 12:1), not to bargain over partial obedience."
+      }
+     ],
+     "cross": "Eph. 5:2; Heb. 10:5–7; Rom. 12:1"
+    },
+    {
+     "id": "the-five-offerings--the-grain-offering",
+     "title": "The Grain Offering",
+     "hebrew": "Minchah",
+     "strongs": "H4503",
+     "refs": "Lev. 2; 6:14–23",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The grain offering was fine flour, or cakes made from it, with oil, frankincense, and salt. No leaven or honey was burned with it. A memorial handful was burned on the altar, and the priests ate the rest in the court of the tabernacle."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The worshiper brought the fruit of his daily work to God. The salt spoke of a lasting covenant, and the absence of leaven spoke of purity."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is the bread of life (John 6:35), pure and without sin, anointed with the Spirit, and crushed in suffering to feed His people."
+      },
+      {
+       "label": "For Us",
+       "text": "Ordinary work offered to God with gratitude and integrity becomes worship. \"Whatever you do, do it heartily, as to the Lord\" (Col. 3:23)."
+      }
+     ],
+     "cross": "John 6:35; 1 Cor. 10:17; Col. 3:23"
+    },
+    {
+     "id": "the-five-offerings--the-peace-offering",
+     "title": "The Peace Offering",
+     "hebrew": "Shelamim",
+     "strongs": "H8002",
+     "refs": "Lev. 3; 7:11–34",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "A male or female animal without blemish was offered, often with bread. The fat was burned on the altar, the priest received the breast and the right thigh, and the worshiper and his family ate the rest."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The peace offering was a shared meal in God's presence, celebrating peace with Him, thanksgiving, kept vows, and joy."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is our peace (Eph. 2:14). He \"made peace through the blood of His cross\" (Col. 1:20) and invites us to His table."
+      },
+      {
+       "label": "For Us",
+       "text": "Believers live in restored fellowship with the Father and with one another, celebrated at the Lord's Table (1 Cor. 10:16–17)."
+      }
+     ],
+     "cross": "Eph. 2:14; Col. 1:20; 1 Cor. 10:16–17"
+    },
+    {
+     "id": "the-five-offerings--the-sin-offering",
+     "title": "The Sin Offering",
+     "hebrew": "Chatta'ah",
+     "strongs": "H2403",
+     "refs": "Lev. 4:1–5:13; 6:24–30",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The sin offering was required for unintentional sins and for some kinds of uncleanness. The animal depended on who had sinned, from a bull down to birds or flour. Its blood was put on the horns of the altar, and in the most serious cases before the veil."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Sin defiles God's dwelling and breaks fellowship with Him. The blood of an innocent substitute cleansed the defilement and bore the guilt."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"For He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him\" (2 Cor. 5:21)."
+      },
+      {
+       "label": "For Us",
+       "text": "Do not hide or excuse your sins, even unintended ones. Confess them honestly and rest in the cleansing of Christ's blood (1 John 1:7–9)."
+      }
+     ],
+     "cross": "2 Cor. 5:21; Heb. 1:3; 13:11–12; 1 John 1:7–9"
+    },
+    {
+     "id": "the-five-offerings--the-guilt-offering",
+     "title": "The Guilt Offering",
+     "hebrew": "Asham",
+     "strongs": "H817",
+     "refs": "Lev. 5:14–6:7; 7:1–10",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "A ram without blemish was offered for wrongs such as cheating a neighbor or misusing what belonged to God. The guilty person also repaid what he had taken and added a fifth more."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Being forgiven by God and making things right with the person you wronged belong together. Sin creates a real debt that must be paid."
+      },
+      {
+       "label": "In Christ",
+       "text": "In Isaiah 53:10, \"When You make His soul an offering for sin,\" the Hebrew word for offering is asham, the guilt offering. Christ paid the debt we owed."
+      },
+      {
+       "label": "For Us",
+       "text": "Real repentance goes toward people as well as toward God. Like Zacchaeus (Luke 19:8), make amends and restore what you can."
+      }
+     ],
+     "cross": "Isa. 53:10; Col. 2:14; Luke 19:8"
+    }
+   ]
+  },
+  {
+   "id": "one-sin-offering-four-kinds-of-people",
+   "title": "One Sin Offering, Four Kinds of People",
+   "intro": "Leviticus 4 and 5 set out the sin offering for four kinds of people. The greater the person's responsibility, the greater the offering.",
+   "items": [
+    {
+     "id": "one-sin-offering-four-kinds-of-people--the-high-priest-or-the-whole-congregation",
+     "title": "The High Priest or the Whole Congregation",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 4:3–21",
+     "layers": [
+      {
+       "label": "Offering Required",
+       "text": "A young bull without blemish."
+      },
+      {
+       "label": "What It Was",
+       "text": "The priest sprinkled the blood seven times before the veil and put some on the horns of the golden altar of incense. The rest of the bull was burned outside the camp."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The sin of the leader, or of the whole people, defiled the sanctuary itself, so it took the costliest sacrifice and the blood went deepest in."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ, our sinless High Priest, needed no offering for Himself. He entered the heavenly sanctuary with His own blood for His people (Heb. 7:27; 9:12)."
+      },
+      {
+       "label": "For Us",
+       "text": "Greater influence brings greater accountability before God (Jas. 3:1)."
+      }
+     ],
+     "cross": "Heb. 7:27; 9:12; Jas. 3:1"
+    },
+    {
+     "id": "one-sin-offering-four-kinds-of-people--a-ruler",
+     "title": "A Ruler",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 4:22–26",
+     "layers": [
+      {
+       "label": "Offering Required",
+       "text": "A male goat without blemish."
+      },
+      {
+       "label": "What It Was",
+       "text": "The blood was put on the horns of the bronze altar, and the fat was burned on it."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Leaders stand under the same law as everyone else. No rank excuses anyone from repentance."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ, the King of kings, humbled Himself under the Law and bore the guilt of rulers and people alike."
+      },
+      {
+       "label": "For Us",
+       "text": "In Christ's kingdom, authority shows itself in humble, quick repentance, not privilege or self-protection (Mark 10:42–45)."
+      }
+     ],
+     "cross": "Mark 10:42–45; 1 Pet. 5:2–3"
+    },
+    {
+     "id": "one-sin-offering-four-kinds-of-people--one-of-the-common-people",
+     "title": "One of the Common People",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 4:27–35",
+     "layers": [
+      {
+       "label": "Offering Required",
+       "text": "A female goat or a female lamb without blemish."
+      },
+      {
+       "label": "What It Was",
+       "text": "The blood was put on the horns of the bronze altar, and the fat was burned on it."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Even one ordinary person's sin required the life of a substitute. No sin is too small to matter to a holy God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is \"the Lamb of God who takes away the sin of the world\" (John 1:29), and He gave Himself for each one personally (Gal. 2:20)."
+      },
+      {
+       "label": "For Us",
+       "text": "No believer is lost in the crowd. Each one has direct access to Christ's cleansing."
+      }
+     ],
+     "cross": "John 1:29; Gal. 2:20"
+    },
+    {
+     "id": "one-sin-offering-four-kinds-of-people--a-poor-person",
+     "title": "A Poor Person",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 5:7–13",
+     "layers": [
+      {
+       "label": "Offering Required",
+       "text": "Two turtledoves or two young pigeons, or for the very poor a tenth of an ephah of fine flour, without oil or frankincense."
+      },
+      {
+       "label": "What It Was",
+       "text": "With birds, one was a sin offering and one a burnt offering. With flour, the priest burned a handful on the altar, on top of the offerings already there."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "God never priced the poor out of forgiveness."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ \"became poor, that you through His poverty might become rich\" (2 Cor. 8:9). His salvation is offered \"without money and without price\" (Isa. 55:1)."
+      },
+      {
+       "label": "For Us",
+       "text": "No one is shut out of Christ's atonement by poverty, status, or inability to pay. It is a gift (Eph. 2:8)."
+      }
+     ],
+     "cross": "Isa. 55:1; 2 Cor. 8:9; Eph. 2:8"
+    }
+   ]
+  },
+  {
+   "id": "what-was-offered",
+   "title": "What Was Offered",
+   "intro": "",
+   "items": [
+    {
+     "id": "what-was-offered--blood",
+     "title": "Blood",
+     "hebrew": "Dam",
+     "strongs": "H1818",
+     "refs": "Lev. 1:5; 4:5–7; 17:10–14",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The blood of the sacrifice was splashed on the altar, put on its horns, or sprinkled before the veil and the mercy seat. Israel was never to eat blood."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "\"For the life of the flesh is in the blood, and I have given it to you upon the altar to make atonement for your souls\" (Lev. 17:11). Life belongs to God, and He appointed blood for atonement."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ entered the Most Holy Place \"with His own blood\" and \"obtained eternal redemption\" (Heb. 9:12)."
+      },
+      {
+       "label": "For Us",
+       "text": "Stop trying to pay for your sins. Rest in a cleansed conscience and the peace bought by the blood of Jesus (1 Pet. 1:18–19)."
+      }
+     ],
+     "cross": "Matt. 26:28; Heb. 9:12–14, 22; 1 Pet. 1:18–19"
+    },
+    {
+     "id": "what-was-offered--the-fat",
+     "title": "The Fat",
+     "hebrew": "Chelev",
+     "strongs": "H2459",
+     "refs": "Lev. 3:3–4, 16–17; 7:23–25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The fat around the inner organs, the kidneys, and the liver was removed from every animal sacrifice and burned on the altar. Israel was not to eat it. \"All the fat is the LORD's\" (Lev. 3:16)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The richest, choicest part belonged to God alone."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus gave the Father the full strength and devotion of His life, holding nothing back."
+      },
+      {
+       "label": "For Us",
+       "text": "Give God the first and best of your heart and energy, not your leftovers (Mal. 1:8)."
+      }
+     ],
+     "cross": "Gen. 4:4; Ps. 63:5; Mal. 1:8; Rom. 12:1"
+    },
+    {
+     "id": "what-was-offered--without-blemish",
+     "title": "Without Blemish",
+     "hebrew": "Tamim",
+     "strongs": "H8549",
+     "refs": "Lev. 1:3; 3:1; 22:18–25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Every animal offered had to be without blemish. Blind, injured, maimed, or diseased animals were not accepted."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "A whole and healthy animal pictured the perfection required to come before a holy God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ \"offered Himself without spot to God\" (Heb. 9:14). We were redeemed \"with the precious blood of Christ, as of a lamb without blemish and without spot\" (1 Pet. 1:19)."
+      },
+      {
+       "label": "For Us",
+       "text": "United to the spotless Lamb, we stand blameless in Him, and we pursue wholehearted integrity."
+      }
+     ],
+     "cross": "Heb. 9:14; 1 Pet. 1:19; Eph. 5:27"
+    },
+    {
+     "id": "what-was-offered--fine-flour",
+     "title": "Fine Flour",
+     "hebrew": "Solet",
+     "strongs": "H5560",
+     "refs": "Lev. 2:1; 5:11; 6:15",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Finely ground flour was brought as a grain offering, or as the sin offering of the very poor."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Flour is the fruit of work and the stuff of daily bread, given back to God with thanks."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is the bread of life (John 6:35), ground and sifted through suffering to feed the world."
+      },
+      {
+       "label": "For Us",
+       "text": "Your daily work and ordinary provision become worship when you offer them to God with thanks (Col. 3:23)."
+      }
+     ],
+     "cross": "John 6:35; 1 Cor. 10:17; Col. 3:23"
+    },
+    {
+     "id": "what-was-offered--olive-oil",
+     "title": "Olive Oil",
+     "hebrew": "Shemen",
+     "strongs": "H8081",
+     "refs": "Lev. 2:1, 4; 8:10–12; 14:15–18",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Oil was mixed into or poured on grain offerings, used to anoint the tabernacle and the priests, and put on a cleansed leper."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Oil marks people and things set apart for God, with joy and strength for His service."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"The Spirit of the LORD is upon Me, because He has anointed Me\" (Luke 4:18). Messiah means Anointed One."
+      },
+      {
+       "label": "For Us",
+       "text": "Every believer has an anointing from the Holy One (1 John 2:20), set apart for God and given power to live as we never could in the flesh."
+      }
+     ],
+     "cross": "Isa. 61:1; Luke 4:18; 1 John 2:20, 27"
+    },
+    {
+     "id": "what-was-offered--frankincense",
+     "title": "Frankincense",
+     "hebrew": "Levonah",
+     "strongs": "H3828",
+     "refs": "Lev. 2:1–2, 15; 24:7",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Frankincense was put on grain offerings and beside the showbread, and burned on the altar as a sweet aroma."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It pictures pure devotion and prayer rising before God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's obedient life was a sweet-smelling aroma to God (Eph. 5:2), and He still intercedes for us."
+      },
+      {
+       "label": "For Us",
+       "text": "Your prayers and praise rise to God as incense (Ps. 141:2), not because they are eloquent, but because they are offered in Christ."
+      }
+     ],
+     "cross": "Ps. 141:2; Eph. 5:2; Rev. 5:8; 8:3–4"
+    },
+    {
+     "id": "what-was-offered--the-salt-of-the-covenant",
+     "title": "The Salt of the Covenant",
+     "hebrew": "Melach",
+     "strongs": "H4417",
+     "refs": "Lev. 2:13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Every grain offering was to be seasoned with salt: \"you shall not allow the salt of the covenant of your God to be lacking\" (Lev. 2:13)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Salt keeps food from spoiling. It pictures a covenant that lasts and does not decay (Num. 18:19)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ has made a new covenant in His blood that can never spoil or be revoked."
+      },
+      {
+       "label": "For Us",
+       "text": "Believers are \"the salt of the earth\" (Matt. 5:13). Let your speech \"always be with grace, seasoned with salt\" (Col. 4:6)."
+      }
+     ],
+     "cross": "Num. 18:19; Matt. 5:13; Mark 9:49–50; Col. 4:6"
+    },
+    {
+     "id": "what-was-offered--leaven",
+     "title": "Leaven",
+     "hebrew": "Se'or",
+     "strongs": "H7603",
+     "refs": "Lev. 2:11",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "No leaven was to be burned on the altar."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Leaven spreads through the whole lump and puffs it up. In Scripture it often pictures sin, pride, or false teaching."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's life had no leaven of sin, pride, or hypocrisy."
+      },
+      {
+       "label": "For Us",
+       "text": "Watch for small compromises. \"A little leaven leavens the whole lump\" (Gal. 5:9)."
+      }
+     ],
+     "cross": "Matt. 16:6; 1 Cor. 5:6–8; Gal. 5:9"
+    },
+    {
+     "id": "what-was-offered--leavened-bread-at-the-fellowship-meal",
+     "title": "Leavened Bread at the Fellowship Meal",
+     "hebrew": "Chamets",
+     "strongs": "H2557",
+     "refs": "Lev. 7:13; 23:17",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Leavened bread was never burned on the altar, yet God required it with the thanksgiving offering and in the two wave loaves of the Feast of Weeks."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Leaven is not evil in itself. In a fellowship meal, leavened bread is ordinary food shared with thanks."
+      },
+      {
+       "label": "In Christ",
+       "text": "At Pentecost the two leavened loaves, offered with a sin offering, can picture the church: not perfect in ourselves, yet accepted through Christ's blood."
+      },
+      {
+       "label": "For Us",
+       "text": "You do not have to be perfect before you come to God's table. Come honestly, accepted in Christ."
+      }
+     ],
+     "cross": "Lev. 23:17; Acts 2:1–4; Eph. 2:14–18"
+    },
+    {
+     "id": "what-was-offered--honey",
+     "title": "Honey",
+     "hebrew": "Devash",
+     "strongs": "H1706",
+     "refs": "Lev. 2:11–12",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Honey was not to be burned on the altar, though it could be brought as an offering of firstfruits."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Like leaven, honey ferments. It was kept off the altar."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's devotion to the Father rested on steady obedience, not passing sweetness or feelings."
+      },
+      {
+       "label": "For Us",
+       "text": "Worship is governed by God's Word and truth, not just by what feels sweet (John 4:24)."
+      }
+     ],
+     "cross": "Prov. 25:16, 27; John 4:24"
+    },
+    {
+     "id": "what-was-offered--the-fire-that-never-went-out",
+     "title": "The Fire That Never Went Out",
+     "hebrew": "Esh",
+     "strongs": "H784",
+     "refs": "Lev. 6:9–13; 9:24",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "At the first offerings, fire came out from the LORD and consumed the sacrifice (Lev. 9:24). After that the priests kept the fire burning: \"it shall never go out\" (Lev. 6:13)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The fire showed that God was present and was accepting Israel's sacrifices."
+      },
+      {
+       "label": "In Christ",
+       "text": "At the cross the fire of God's justice fell once for all on Christ, so it will never fall on those who trust Him."
+      },
+      {
+       "label": "For Us",
+       "text": "Keep the fire of devotion burning. \"Stir up the gift of God which is in you\" (2 Tim. 1:6)."
+      }
+     ],
+     "cross": "Heb. 12:29; Rom. 12:1; 2 Tim. 1:6"
+    },
+    {
+     "id": "what-was-offered--strange-fire",
+     "title": "Strange Fire",
+     "hebrew": "Zur",
+     "strongs": "H2114",
+     "refs": "Lev. 10:1–2",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Aaron's sons Nadab and Abihu offered \"profane fire before the LORD, which He had not commanded them\" (Lev. 10:1). Fire came out from the LORD and they died."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Self-made worship that ignores what God has said treats His holiness lightly."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ did nothing on His own. He did only what He saw the Father do (John 5:19)."
+      },
+      {
+       "label": "For Us",
+       "text": "Come to God with reverence and awe on His terms, not with religion of our own invention (Heb. 12:28–29)."
+      }
+     ],
+     "cross": "Num. 3:4; John 5:19; Heb. 12:28–29"
+    }
+   ]
+  },
+  {
+   "id": "priestly-actions-and-holy-places",
+   "title": "Priestly Actions and Holy Places",
+   "intro": "",
+   "items": [
+    {
+     "id": "priestly-actions-and-holy-places--laying-on-of-hands",
+     "title": "Laying On of Hands",
+     "hebrew": "Samakh",
+     "strongs": "H5564",
+     "refs": "Lev. 1:4; 3:2; 4:4; 16:21",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Before the animal was killed, the worshiper laid his hand on its head. On the Day of Atonement the high priest laid both hands on the live goat and confessed Israel's sins over it (Lev. 16:21)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The worshiper identified himself with the animal, and in Leviticus 16 the people's sins were put on the substitute."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"The LORD has laid on Him the iniquity of us all\" (Isa. 53:6). Our guilt was laid on Christ, and His righteousness is counted to us."
+      },
+      {
+       "label": "For Us",
+       "text": "Faith is leaning your whole weight on Christ, trusting His death in your place."
+      }
+     ],
+     "cross": "Isa. 53:6; 2 Cor. 5:21; 1 Pet. 2:24"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-wave-offering",
+     "title": "The Wave Offering",
+     "hebrew": "Tenuphah",
+     "strongs": "H8573",
+     "refs": "Lev. 7:30; 8:27; 23:11",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Certain portions, such as the breast of the peace offering and the first sheaf of the harvest, were waved before the LORD and then given to the priest."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The gift was presented to God as His, then received back from His hand as provision."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ, risen from the dead, is \"the firstfruits of those who have fallen asleep\" (1 Cor. 15:20), presented to the Father for us."
+      },
+      {
+       "label": "For Us",
+       "text": "Everything you have belongs to God first and comes back to you to manage for Him. \"What do you have that you did not receive?\" (1 Cor. 4:7)."
+      }
+     ],
+     "cross": "1 Cor. 15:20, 23; 1 Cor. 4:7"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-heave-offering",
+     "title": "The Heave Offering",
+     "hebrew": "Terumah",
+     "strongs": "H8641",
+     "refs": "Lev. 7:14, 32, 34; 10:14–15",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The right thigh of the peace offering and some of the bread were set apart, lifted up as a contribution to the LORD, and given to the priest."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The priests' food came from God's table."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ was lifted up on the cross (John 12:32) and exalted to heaven, and He is the food and strength of His people."
+      },
+      {
+       "label": "For Us",
+       "text": "Lift your thanks to God, and gladly support those who serve in the gospel (1 Cor. 9:13–14)."
+      }
+     ],
+     "cross": "John 12:32; 1 Cor. 9:13–14; Phil. 4:18"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-horns-of-the-altar",
+     "title": "The Horns of the Altar",
+     "hebrew": "Qeren",
+     "strongs": "H7161",
+     "refs": "Lev. 4:7, 18, 25, 30, 34; 8:15; 16:18",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Both altars had a horn at each corner, and the blood of the sin offering was put on them."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Horns speak of strength and refuge. A man in danger could take hold of the horns of the altar (1 Kgs. 1:50)."
+      },
+      {
+       "label": "In Christ",
+       "text": "God \"has raised up a horn of salvation for us\" (Luke 1:69) in Christ."
+      },
+      {
+       "label": "For Us",
+       "text": "When sin or fear accuses you, take hold of Christ and His cross as your refuge (Heb. 6:18)."
+      }
+     ],
+     "cross": "1 Kgs. 1:50; Ps. 18:2; Luke 1:69; Heb. 6:18"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-right-ear",
+     "title": "The Right Ear",
+     "hebrew": "Ozen",
+     "strongs": "H241",
+     "refs": "Lev. 8:23–24; 14:14, 17, 25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "At the priests' ordination, blood was put on the right ear. At a leper's cleansing, blood and then oil were put there."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The ear was set apart to listen to God and obey."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"My ears You have opened\" (Ps. 40:6). Jesus listened to His Father perfectly."
+      },
+      {
+       "label": "For Us",
+       "text": "Your ear belongs to Christ. \"My sheep hear My voice\" (John 10:27)."
+      }
+     ],
+     "cross": "Ps. 40:6; John 10:27; Rom. 10:17"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-right-thumb-and-big-toe",
+     "title": "The Right Thumb and Big Toe",
+     "hebrew": "Bohen",
+     "strongs": "H931",
+     "refs": "Lev. 8:23–24; 14:14, 17, 25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Blood was put on the right thumb and the right big toe, along with the right ear."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The hand speaks of work and the foot of the way a person walks. The whole person was set apart for God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's hands did only the Father's work and His feet walked only in the Father's way, and His hands and feet were pierced for us."
+      },
+      {
+       "label": "For Us",
+       "text": "Present your work and your daily walk to God as instruments of righteousness (Rom. 6:13)."
+      }
+     ],
+     "cross": "John 5:19; Rom. 6:13; 12:1"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--levels-of-holiness",
+     "title": "Levels of Holiness",
+     "hebrew": "Qodesh",
+     "strongs": "H6944",
+     "refs": "Lev. 6:16, 26; 7:6; 16:2–3",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Some offerings were \"most holy\" and could be eaten only by the priests in the court. Others were holy and could be eaten by the priests' families or the worshiper's household. Only the high priest entered the Most Holy Place, once a year."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Each step closer to God's presence was more restricted. Coming near to God required a mediator."
+      },
+      {
+       "label": "In Christ",
+       "text": "When Christ died, the veil was torn from top to bottom (Matt. 27:51), opening \"a new and living way\" into God's presence (Heb. 10:20)."
+      },
+      {
+       "label": "For Us",
+       "text": "You do not stand far off in the outer court. \"Let us draw near with a true heart in full assurance of faith\" (Heb. 10:22)."
+      }
+     ],
+     "cross": "Matt. 27:51; Heb. 9:1–8; 10:19–22"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--eating-limits-and-burning-what-was-left",
+     "title": "Eating Limits and Burning What Was Left",
+     "hebrew": "Yatar",
+     "strongs": "H3498",
+     "refs": "Lev. 7:15–18; 19:5–8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The meat of a thanksgiving offering had to be eaten the same day. A vow or freewill offering could be eaten on the first or second day. Anything left on the third day was burned."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The holy meal was not to be kept until it spoiled. It was to be eaten fresh and shared."
+      },
+      {
+       "label": "In Christ",
+       "text": "God did not allow His Holy One to see corruption (Ps. 16:10). Christ rose on the third day."
+      },
+      {
+       "label": "For Us",
+       "text": "Fellowship with God and generosity toward others are for today, not to be stored up or put off."
+      }
+     ],
+     "cross": "Ps. 16:10; Acts 2:27, 31"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--outside-the-camp",
+     "title": "Outside the Camp",
+     "hebrew": "Machaneh",
+     "strongs": "H4264",
+     "refs": "Lev. 4:12, 21; 13:46; 16:27; 24:14",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The bodies of the sin offerings for the high priest and the congregation were burned outside the camp. Lepers lived outside the camp, and the blasphemer was taken outside the camp."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Outside the camp was the place of removal and rejection, away from God's dwelling."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"Jesus also, that He might sanctify the people with His own blood, suffered outside the gate\" (Heb. 13:12)."
+      },
+      {
+       "label": "For Us",
+       "text": "\"Therefore let us go forth to Him, outside the camp, bearing His reproach\" (Heb. 13:13), leaving behind the world's approval."
+      }
+     ],
+     "cross": "Heb. 13:11–14"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-ashes-of-the-altar",
+     "title": "The Ashes of the Altar",
+     "hebrew": "Deshen",
+     "strongs": "H1880",
+     "refs": "Lev. 1:16; 6:10–11",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Each day a priest in linen garments removed the ashes from the altar and carried them outside the camp to a clean place."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The ashes showed that the sacrifice had been fully burned and accepted."
+      },
+      {
+       "label": "In Christ",
+       "text": "On the cross Jesus said, \"It is finished!\" (John 19:30). Nothing is left to be paid."
+      },
+      {
+       "label": "For Us",
+       "text": "Rest in the finished work of the cross. God's judgment on your sin has already been spent on Christ (Rom. 8:1)."
+      }
+     ],
+     "cross": "John 19:30; Heb. 9:13; Rom. 8:1"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-lampstand",
+     "title": "The Lampstand",
+     "hebrew": "Menorah",
+     "strongs": "H4501",
+     "refs": "Lev. 24:1–4",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel brought \"pure oil of pressed olives\" (Lev. 24:2) to keep the lamps of the lampstand burning continually."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The light in God's house was never to go out."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is the Light of the World (John 8:12), and He walks among the lampstands, His churches (Rev. 1:12–13, 20)."
+      },
+      {
+       "label": "For Us",
+       "text": "Filled with the Spirit, believers and churches shine Christ's light steadily in a dark world (Matt. 5:14–16)."
+      }
+     ],
+     "cross": "Matt. 5:14–16; John 8:12; Rev. 1:12–13, 20"
+    },
+    {
+     "id": "priestly-actions-and-holy-places--the-twelve-loaves",
+     "title": "The Twelve Loaves",
+     "hebrew": "Lechem",
+     "strongs": "H3899",
+     "refs": "Lev. 24:5–9",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Twelve cakes of fine flour were set in two rows on the gold table with frankincense, replaced every Sabbath, and eaten by the priests in a holy place."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The twelve tribes were always before God, and His priests were fed from His table."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is the bread of life (John 6:35), always before the Father and always feeding His people."
+      },
+      {
+       "label": "For Us",
+       "text": "Live in steady fellowship with God, feeding on Christ every day."
+      }
+     ],
+     "cross": "Matt. 12:4; John 6:35, 48"
+    }
+   ]
+  },
+  {
+   "id": "the-ordination-of-the-priests",
+   "title": "The Ordination of the Priests",
+   "intro": "Leviticus 8 tells how Aaron and his sons were ordained, step by step.",
+   "items": [
+    {
+     "id": "the-ordination-of-the-priests--1-washed-clothed-and-anointed",
+     "title": "1. Washed, Clothed, and Anointed",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 8:6–13",
+     "layers": [
+      {
+       "label": "What Was Used",
+       "text": "Water, the priestly garments, and the anointing oil."
+      },
+      {
+       "label": "What Happened",
+       "text": "Moses washed Aaron and his sons with water, dressed them in the priestly garments, and anointed Aaron with oil."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Their old status was washed away, and they were clothed for holy service and anointed for it."
+      },
+      {
+       "label": "In Christ",
+       "text": "At His baptism Jesus was anointed with the Holy Spirit and commissioned by the Father (Matt. 3:16–17)."
+      },
+      {
+       "label": "For Us",
+       "text": "Believers are washed by regeneration (Titus 3:5), clothed with Christ (Gal. 3:27), and anointed by the Spirit to serve."
+      }
+     ],
+     "cross": "Matt. 3:16–17; Titus 3:5; Gal. 3:27"
+    },
+    {
+     "id": "the-ordination-of-the-priests--2-the-sin-offering",
+     "title": "2. The Sin Offering",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 8:14–17",
+     "layers": [
+      {
+       "label": "What Was Used",
+       "text": "A bull for a sin offering."
+      },
+      {
+       "label": "What Happened",
+       "text": "Aaron and his sons laid their hands on the bull. Its blood was put on the horns of the altar, and the rest was burned outside the camp."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Before the priests could serve for others, their own sin, and the altar itself, had to be cleansed."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus had no sin of His own. He is the spotless High Priest who cleanses us once for all (Heb. 7:26–27)."
+      },
+      {
+       "label": "For Us",
+       "text": "Ministry begins with being cleansed yourself. We serve others as forgiven people, never as self-righteous ones (1 Tim. 1:15–16)."
+      }
+     ],
+     "cross": "Heb. 7:26–27; 1 Tim. 1:15–16"
+    },
+    {
+     "id": "the-ordination-of-the-priests--3-the-burnt-offering",
+     "title": "3. The Burnt Offering",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 8:18–21",
+     "layers": [
+      {
+       "label": "What Was Used",
+       "text": "The first ram, as a burnt offering."
+      },
+      {
+       "label": "What Happened",
+       "text": "They laid their hands on the ram, and the whole ram was burned on the altar as a sweet aroma."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The priests' whole lives now belonged to God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus said, \"for their sakes I sanctify Myself\" (John 17:19)."
+      },
+      {
+       "label": "For Us",
+       "text": "Before God uses your hands, He asks for your whole heart (Rom. 12:1)."
+      }
+     ],
+     "cross": "John 17:19; Rom. 12:1"
+    },
+    {
+     "id": "the-ordination-of-the-priests--4-the-ram-of-consecration",
+     "title": "4. The Ram of Consecration",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 8:22–30",
+     "layers": [
+      {
+       "label": "What Was Used",
+       "text": "The second ram, the ram of consecration."
+      },
+      {
+       "label": "What Happened",
+       "text": "Blood was put on the right ear, right thumb, and right big toe of each priest. The fat, the bread, and the right thigh were put in their hands and waved before the LORD, then burned. Oil and blood were sprinkled on them and their garments."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "What they heard, what they did, and where they walked were set apart for God. The Hebrew phrase for ordaining a priest is literally to fill his hands: God filled their empty hands with His service."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ heard only the Father's voice, did only the Father's works, and walked in His way, and His hands and feet were pierced to make us His."
+      },
+      {
+       "label": "For Us",
+       "text": "Christ redeems what you hear, what you do, and where you go, and He fills your empty hands with His grace (Rom. 6:13)."
+      }
+     ],
+     "cross": "Rom. 6:13; John 5:19; Heb. 10:5"
+    },
+    {
+     "id": "the-ordination-of-the-priests--5-seven-days-at-the-door",
+     "title": "5. Seven Days at the Door",
+     "hebrew": "",
+     "strongs": "",
+     "refs": "Lev. 8:31–36",
+     "layers": [
+      {
+       "label": "What Was Used",
+       "text": "The meat of the ram and the bread of consecration."
+      },
+      {
+       "label": "What Happened",
+       "text": "Aaron and his sons boiled and ate the meat and bread at the door of the tabernacle and stayed there seven days, keeping the charge of the LORD."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Seven days recalls the days of creation. A new priesthood was formed in God's presence before its public ministry began (Lev. 9)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is our High Priest who \"has been perfected forever\" (Heb. 7:28) and lives always in the Father's presence."
+      },
+      {
+       "label": "For Us",
+       "text": "Before rushing into ministry, abide in Christ and feed on Him. \"Without Me you can do nothing\" (John 15:5)."
+      }
+     ],
+     "cross": "Gen. 2:1–3; John 15:4–5; Heb. 7:24–28"
+    }
+   ]
+  },
+  {
+   "id": "the-priests-garments",
+   "title": "The Priests' Garments",
+   "intro": "",
+   "items": [
+    {
+     "id": "the-priests-garments--the-holy-garments",
+     "title": "The Holy Garments",
+     "hebrew": "Beged",
+     "strongs": "H899",
+     "refs": "Lev. 8:7–9; 21:10",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Aaron and his sons wore holy garments when they served, different from ordinary clothing."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The garments marked them as set apart to stand between God and the people, \"for glory and for beauty\" (Exod. 28:2)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is clothed with the glory of a priesthood that will never end."
+      },
+      {
+       "label": "For Us",
+       "text": "God has clothed believers \"with the garments of salvation\" (Isa. 61:10). We put off the rags of self-righteousness and put on Christ (Gal. 3:27)."
+      }
+     ],
+     "cross": "Exod. 28:2; Isa. 61:10; Gal. 3:27; 1 Pet. 2:9"
+    },
+    {
+     "id": "the-priests-garments--the-ephod",
+     "title": "The Ephod",
+     "hebrew": "Ephod",
+     "strongs": "H646",
+     "refs": "Lev. 8:7",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Moses put the ephod on Aaron. Its two shoulder stones were engraved with the names of the twelve tribes."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The high priest carried all twelve tribes on his shoulders before God."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"The government will be upon His shoulder\" (Isa. 9:6). Christ carries His people."
+      },
+      {
+       "label": "For Us",
+       "text": "You do not hold yourself up before God. Christ carries you, and He never drops a name engraved on His shoulders."
+      }
+     ],
+     "cross": "Exod. 28:6–12; Isa. 9:6; Heb. 4:14–16"
+    },
+    {
+     "id": "the-priests-garments--the-breastpiece",
+     "title": "The Breastpiece",
+     "hebrew": "Choshen",
+     "strongs": "H2833",
+     "refs": "Lev. 8:8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Moses put the breastpiece on Aaron, with its twelve stones, one for each tribe, over his heart."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The high priest carried Israel on his heart before the LORD."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ carries each believer on His heart and always lives to intercede for us (Heb. 7:25)."
+      },
+      {
+       "label": "For Us",
+       "text": "In weakness, grief, or failure, remember that your name is on the heart of Jesus."
+      }
+     ],
+     "cross": "Exod. 28:15–30; Heb. 7:25; Rom. 8:34"
+    },
+    {
+     "id": "the-priests-garments--the-urim",
+     "title": "The Urim",
+     "hebrew": "Urim",
+     "strongs": "H224",
+     "refs": "Lev. 8:8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Moses put the Urim in the breastpiece. It was used to learn God's will (Num. 27:21). The name likely means lights."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "God gave His people light for their decisions through the high priest."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is the true Light (John 1:9), and in these last days God has spoken to us by His Son (Heb. 1:1–2)."
+      },
+      {
+       "label": "For Us",
+       "text": "Through Christ's Word and Spirit, believers walk in the light of God's guidance."
+      }
+     ],
+     "cross": "Num. 27:21; John 1:9; 8:12; Heb. 1:1–2"
+    },
+    {
+     "id": "the-priests-garments--the-thummim",
+     "title": "The Thummim",
+     "hebrew": "Thummim",
+     "strongs": "H8550",
+     "refs": "Lev. 8:8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The Thummim was put in the breastpiece with the Urim. The name likely means perfections."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It speaks of God's truth and perfect judgment."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is full of grace and truth (John 1:14), and He judges in righteousness (Rev. 19:11)."
+      },
+      {
+       "label": "For Us",
+       "text": "Trust Christ's leadership in your life. His decisions for you are always good and true."
+      }
+     ],
+     "cross": "Deut. 33:8; John 1:14; Rev. 19:11"
+    },
+    {
+     "id": "the-priests-garments--the-holy-crown",
+     "title": "The Holy Crown",
+     "hebrew": "Tsits",
+     "strongs": "H6731",
+     "refs": "Lev. 8:9",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Moses put the turban on Aaron's head and on the front of it the golden plate, the holy crown, engraved HOLINESS TO THE LORD."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "With it the high priest bore the guilt of Israel's holy gifts, so they would be accepted (Exod. 28:36–38)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's holiness covers the flaws in our best worship and makes our spiritual sacrifices acceptable (1 Pet. 2:5)."
+      },
+      {
+       "label": "For Us",
+       "text": "Serve God with joy and freedom, not fearful perfectionism. Christ makes your service acceptable."
+      }
+     ],
+     "cross": "Exod. 28:36–38; Zech. 14:20; 1 Pet. 2:5"
+    },
+    {
+     "id": "the-priests-garments--the-plain-linen-garments",
+     "title": "The Plain Linen Garments",
+     "hebrew": "Bad",
+     "strongs": "H906",
+     "refs": "Lev. 6:10; 16:4, 23",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "On the Day of Atonement the high priest set aside his garments of gold and colors and wore plain linen: tunic, trousers, sash, and turban. \"These are holy garments\" (Lev. 16:4)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "He went into the Most Holy Place in humble white, without his splendor."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ laid aside His glory and took the form of a servant to make atonement for us (Phil. 2:6–8)."
+      },
+      {
+       "label": "For Us",
+       "text": "Come to God in humility, not self-display, and live in the fine linen of righteous acts (Rev. 19:8)."
+      }
+     ],
+     "cross": "Phil. 2:6–8; Rev. 19:8"
+    },
+    {
+     "id": "the-priests-garments--no-uncovered-head",
+     "title": "No Uncovered Head",
+     "hebrew": "Para",
+     "strongs": "H6544",
+     "refs": "Lev. 10:6; 21:10",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "After Nadab and Abihu died, Moses told Aaron and his sons, \"Do not uncover your heads nor tear your clothes\" (Lev. 10:6). They were not to show the usual signs of mourning while they served."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Their calling to God and their submission to His judgment came before their personal grief."
+      },
+      {
+       "label": "In Christ",
+       "text": "In Gethsemane Christ was crushed with sorrow, yet He held to the Father's will."
+      },
+      {
+       "label": "For Us",
+       "text": "Grieve honestly (1 Thess. 4:13), yet keep your first loyalty to God and His kingdom, above even your closest earthly ties (Luke 9:59–62)."
+      }
+     ],
+     "cross": "Ezek. 24:16–17; Luke 9:59–62; 1 Thess. 4:13"
+    },
+    {
+     "id": "the-priests-garments--no-torn-garments",
+     "title": "No Torn Garments",
+     "hebrew": "Qara",
+     "strongs": "H7167",
+     "refs": "Lev. 10:6; 21:10",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The high priest was not to tear his garments, though a leper was to tear his (Lev. 13:45)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Intact garments speak of a priesthood that stays unbroken."
+      },
+      {
+       "label": "In Christ",
+       "text": "At Jesus' trial the high priest Caiaphas tore his clothes (Matt. 26:65). Meanwhile Jesus, whose tunic was not torn (John 19:23–24), was about to begin a priesthood that never ends (Heb. 7:23–25)."
+      },
+      {
+       "label": "For Us",
+       "text": "Rest in a High Priest whose office can never be torn or interrupted."
+      }
+     ],
+     "cross": "Matt. 26:65; John 19:23; Heb. 7:23–25"
+    }
+   ]
+  },
+  {
+   "id": "clean-unclean-and-cleansing",
+   "title": "Clean, Unclean, and Cleansing",
+   "intro": "",
+   "items": [
+    {
+     "id": "clean-unclean-and-cleansing--clean-animals",
+     "title": "Clean Animals",
+     "hebrew": "Tahor",
+     "strongs": "H2889",
+     "refs": "Lev. 11:1–47; 20:25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel could eat land animals that chew the cud and have split hooves, fish with fins and scales, and certain birds."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "God said these food laws marked Israel as separate from the nations: \"I am the LORD your God, who has separated you from the peoples\" (Lev. 20:24)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus declared all foods clean (Mark 7:19), and God showed Peter that believing Gentiles are clean too (Acts 10:15)."
+      },
+      {
+       "label": "For Us",
+       "text": "Holiness is no longer about the menu. It is a daily life set apart for God: \"Be holy, for I am holy\" (1 Pet. 1:16)."
+      }
+     ],
+     "cross": "Mark 7:19; Acts 10:11–15; 1 Pet. 1:15–16"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--unclean-animals",
+     "title": "Unclean Animals",
+     "hebrew": "Tame",
+     "strongs": "H2931",
+     "refs": "Lev. 11:4–47; 20:25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Animals that did not have the marks of clean animals, including scavengers and creeping things, were not to be eaten, and touching their carcasses made a person unclean."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Israel learned every day to tell the difference between holy and common, clean and unclean."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ came into an unclean world without being defiled by sin and brought cleansing to those who were far off."
+      },
+      {
+       "label": "For Us",
+       "text": "Use discernment about what you feed your soul. Think on whatever is true, noble, just, and pure (Phil. 4:8)."
+      }
+     ],
+     "cross": "Acts 10:14–15; 2 Cor. 6:17; Phil. 4:8"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--leprosy",
+     "title": "Leprosy",
+     "hebrew": "Tsara'at",
+     "strongs": "H6883",
+     "refs": "Lev. 13:1–46",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "A person with a spreading skin disease (\"leprosy\" in the NKJV) was examined by the priest. If unclean, he tore his clothes, covered his mouth, cried \"Unclean! Unclean!\" (Lev. 13:45), and lived outside the camp."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Leprosy was like a living death (Num. 12:12). It cut a person off from the people and from the sanctuary."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus touched lepers and made them clean (Mark 1:40–42). His holiness was stronger than their uncleanness."
+      },
+      {
+       "label": "For Us",
+       "text": "Sin isolates and deadens the soul, yet no one is too defiled for the touch of Jesus."
+      }
+     ],
+     "cross": "Num. 12:12; Mark 1:40–42; Luke 17:12–19"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--leprosy-in-garments-and-houses",
+     "title": "Leprosy in Garments and Houses",
+     "hebrew": "Nega",
+     "strongs": "H5061",
+     "refs": "Lev. 13:47–59; 14:33–53",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "A spreading greenish or reddish mold in cloth, leather, or the walls of a house was examined by the priest. Affected stones were removed, the house was scraped and replastered, and if the plague spread, the house was torn down."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Corruption can spread beyond a person into clothing and homes. It had to be cut out."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is faithful over God's house (Heb. 3:6) and cleanses His church."
+      },
+      {
+       "label": "For Us",
+       "text": "Ask the Spirit to search not only your private sins, but the habits and patterns in your home where decay can spread (1 Cor. 5:6–7)."
+      }
+     ],
+     "cross": "Jude 23; 1 Cor. 5:6–7; Heb. 3:6"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--the-two-birds",
+     "title": "The Two Birds",
+     "hebrew": "Tsippor",
+     "strongs": "H6833",
+     "refs": "Lev. 14:4–7, 49–52",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "For a cleansed leper, one bird was killed over running water in a clay pot. The living bird was dipped in its blood and let loose in the open field."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "One bird died; the other, marked by its blood, flew free."
+      },
+      {
+       "label": "In Christ",
+       "text": "The two birds picture Christ's death and resurrection. He \"was delivered up because of our offenses, and was raised because of our justification\" (Rom. 4:25)."
+      },
+      {
+       "label": "For Us",
+       "text": "You are not only washed from past defilement. You are set free into new life (Rom. 6:4)."
+      }
+     ],
+     "cross": "Rom. 4:25; 6:4; 2 Cor. 5:17"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--cedar-wood",
+     "title": "Cedar Wood",
+     "hebrew": "Erez",
+     "strongs": "H730",
+     "refs": "Lev. 14:4, 6, 49, 51",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Cedar wood was used with scarlet and hyssop to sprinkle the blood and water on a cleansed leper or house."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Cedar lasts and resists decay, the opposite of the spreading rot of leprosy."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ brings life that does not decay."
+      },
+      {
+       "label": "For Us",
+       "text": "Believers are \"born again, not of corruptible seed but incorruptible\" (1 Pet. 1:23), and \"shall grow like a cedar in Lebanon\" (Ps. 92:12)."
+      }
+     ],
+     "cross": "Num. 19:6; Ps. 92:12; 1 Pet. 1:23"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--scarlet",
+     "title": "Scarlet",
+     "hebrew": "Shani",
+     "strongs": "H8144",
+     "refs": "Lev. 14:4, 6, 49, 51",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Scarlet yarn was used with the cedar and hyssop in the cleansing."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Its red color speaks of blood and life returning to one who had been like the dead."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"Though your sins are like scarlet, they shall be as white as snow\" (Isa. 1:18)."
+      },
+      {
+       "label": "For Us",
+       "text": "Your deepest stains are answered by the blood of Christ."
+      }
+     ],
+     "cross": "Isa. 1:18; Heb. 9:19"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--hyssop",
+     "title": "Hyssop",
+     "hebrew": "Ezov",
+     "strongs": "H231",
+     "refs": "Lev. 14:4, 6, 49, 51",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Hyssop, a small bushy plant, was used like a brush to apply the blood and water."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Hyssop applied the benefit of the sacrifice to the person who needed it, as it had applied the Passover blood (Exod. 12:22)."
+      },
+      {
+       "label": "In Christ",
+       "text": "What Christ did on the cross must be personally received by faith."
+      },
+      {
+       "label": "For Us",
+       "text": "Pray as David did: \"Purge me with hyssop, and I shall be clean\" (Ps. 51:7)."
+      }
+     ],
+     "cross": "Exod. 12:22; Ps. 51:7; Heb. 9:19"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--running-water",
+     "title": "Running Water",
+     "hebrew": "Chay",
+     "strongs": "H2416",
+     "refs": "Lev. 14:5, 50; 15:13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The cleansing of a leper and of certain discharges required running water. The Hebrew says living water."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Fresh, flowing water pictures life and renewal washing away what belongs to death."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus offers living water (John 4:10), the Holy Spirit flowing from within those who believe (John 7:38)."
+      },
+      {
+       "label": "For Us",
+       "text": "Let the Word and the Spirit keep you fresh, not stagnant (Eph. 5:26)."
+      }
+     ],
+     "cross": "Jer. 2:13; John 4:10; 7:38; Eph. 5:26"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--bodily-discharges",
+     "title": "Bodily Discharges",
+     "hebrew": "Zov",
+     "strongs": "H2101",
+     "refs": "Lev. 15:1–33",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Various bodily discharges made a person ritually unclean for a time, requiring washing, and in long-lasting cases an offering."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "This was not moral sin. It was a reminder of human weakness and mortality when coming to the living God."
+      },
+      {
+       "label": "In Christ",
+       "text": "A woman who had bled for twelve years touched Jesus' garment and was healed (Mark 5:25–34)."
+      },
+      {
+       "label": "For Us",
+       "text": "When you feel drained, weak, or ashamed, reach out to Christ in faith. His power to restore never runs out."
+      }
+     ],
+     "cross": "Mark 5:25–34"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--after-childbirth",
+     "title": "After Childbirth",
+     "hebrew": "Niddah",
+     "strongs": "H5079",
+     "refs": "Lev. 12:1–8; 15:19–30",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "After childbirth a mother was ritually unclean for a set time, then brought a burnt offering and a sin offering."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The mystery of blood and new life called for reverence and for a way back into worship."
+      },
+      {
+       "label": "In Christ",
+       "text": "Mary kept this law after Jesus was born, bringing the offering of the poor (Luke 2:22–24). Christ was \"born of a woman, born under the law, to redeem those who were under the law\" (Gal. 4:4–5)."
+      },
+      {
+       "label": "For Us",
+       "text": "God's grace meets us at every threshold of life and brings us back into joyful worship."
+      }
+     ],
+     "cross": "Luke 2:22–24; Gal. 4:4–5"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--shaving-all-the-hair",
+     "title": "Shaving All the Hair",
+     "hebrew": "Galach",
+     "strongs": "H1548",
+     "refs": "Lev. 14:8–9",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "A cleansed leper shaved all his hair on the first day and again on the seventh, including his head, beard, and eyebrows."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Everything that had belonged to the old defilement was stripped away, like starting life over."
+      },
+      {
+       "label": "In Christ",
+       "text": "In Christ we are not patched up; we are born again (John 3:3) and made a new creation (2 Cor. 5:17)."
+      },
+      {
+       "label": "For Us",
+       "text": "Put off the old self completely (Eph. 4:22–24)."
+      }
+     ],
+     "cross": "John 3:3; 2 Cor. 5:17; Eph. 4:22–24"
+    },
+    {
+     "id": "clean-unclean-and-cleansing--washing-clothes",
+     "title": "Washing Clothes",
+     "hebrew": "Kavas",
+     "strongs": "H3526",
+     "refs": "Lev. 14:8–9; 15:5–13; 16:26, 28",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Anyone who became unclean, or who handled the scapegoat or the burned sin offerings, had to wash his clothes."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Washing marked the line between uncleanness and readiness to worship."
+      },
+      {
+       "label": "In Christ",
+       "text": "The saints in heaven \"washed their robes and made them white in the blood of the Lamb\" (Rev. 7:14)."
+      },
+      {
+       "label": "For Us",
+       "text": "Keep short accounts with God. Confess daily the grime you pick up from the world, so your witness stays clean (Ps. 51:2)."
+      }
+     ],
+     "cross": "Ps. 51:2; John 13:10; Rev. 7:14"
+    }
+   ]
+  },
+  {
+   "id": "the-day-of-atonement",
+   "title": "The Day of Atonement",
+   "intro": "",
+   "items": [
+    {
+     "id": "the-day-of-atonement--the-cloud-of-incense",
+     "title": "The Cloud of Incense",
+     "hebrew": "Qetoret",
+     "strongs": "H7004",
+     "refs": "Lev. 16:12–13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The high priest brought two handfuls of sweet incense into the Most Holy Place and put it on the coals, \"that the cloud of incense may cover the mercy seat that is on the Testimony, lest he die\" (Lev. 16:13)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The cloud shielded the high priest from the full glory of God's presence."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's intercession covers us, so we can stand before the holy God and live (Heb. 7:25)."
+      },
+      {
+       "label": "For Us",
+       "text": "Come to God with awe and with confidence, never casually and never in terror, because Christ surrounds you."
+      }
+     ],
+     "cross": "1 Tim. 6:16; Heb. 7:25; Rev. 8:3–4"
+    },
+    {
+     "id": "the-day-of-atonement--the-mercy-seat",
+     "title": "The Mercy Seat",
+     "hebrew": "Kapporet",
+     "strongs": "H3727",
+     "refs": "Lev. 16:2, 13–15",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "On the Day of Atonement the high priest sprinkled blood on and before the mercy seat, the gold cover of the ark where God appeared in the cloud."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Here God's Law, inside the ark, met the atoning blood on top."
+      },
+      {
+       "label": "In Christ",
+       "text": "God set forth Christ \"as a propitiation by His blood\" (Rom. 3:25). Paul's Greek word is the word used for the mercy seat (Heb. 9:5)."
+      },
+      {
+       "label": "For Us",
+       "text": "Because Jesus is our mercy seat, God's throne is a throne of grace for you (Heb. 4:16)."
+      }
+     ],
+     "cross": "Rom. 3:25; Heb. 4:16; 9:5"
+    },
+    {
+     "id": "the-day-of-atonement--blood-sprinkled-seven-times",
+     "title": "Blood Sprinkled Seven Times",
+     "hebrew": "Nazah",
+     "strongs": "H5137",
+     "refs": "Lev. 16:14–15, 19",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The high priest sprinkled the blood seven times before the mercy seat and seven times on the altar."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Seven speaks of completeness. The sanctuary was fully cleansed from a year of Israel's sins."
+      },
+      {
+       "label": "In Christ",
+       "text": "The high priest did this every year. Christ \"by one offering He has perfected forever those who are being sanctified\" (Heb. 10:14)."
+      },
+      {
+       "label": "For Us",
+       "text": "Your forgiveness is not partial or temporary. Christ's blood has fully cleansed you."
+      }
+     ],
+     "cross": "Heb. 9:12–14; 10:14, 22"
+    },
+    {
+     "id": "the-day-of-atonement--the-lord-s-goat",
+     "title": "The LORD's Goat",
+     "hebrew": "Sa'ir",
+     "strongs": "H8163",
+     "refs": "Lev. 16:7–9, 15",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Two goats were chosen, and lots were cast over them. The goat for the LORD was killed as a sin offering for the people, and its blood was brought into the Most Holy Place."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "This goat shows atonement toward God: His justice satisfied by a substitute's death."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ \"is the propitiation for our sins\" (1 John 2:2). He entered heaven once for all with His own blood (Heb. 9:12)."
+      },
+      {
+       "label": "For Us",
+       "text": "You are reconciled to God not because He overlooked sin, but because His justice was satisfied in Christ."
+      }
+     ],
+     "cross": "Heb. 9:12, 26; 1 John 2:2"
+    },
+    {
+     "id": "the-day-of-atonement--the-scapegoat",
+     "title": "The Scapegoat",
+     "hebrew": "Azazel",
+     "strongs": "H5799",
+     "refs": "Lev. 16:8, 10, 20–22",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The high priest laid both hands on the second goat's head, confessed all Israel's sins over it, and sent it away into the wilderness. \"The goat shall bear on itself all their iniquities to an uninhabited land\" (Lev. 16:22)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "This goat shows sin carried away, completely and for good."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ is \"the Lamb of God who takes away the sin of the world\" (John 1:29). \"As far as the east is from the west, so far has He removed our transgressions from us\" (Ps. 103:12)."
+      },
+      {
+       "label": "For Us",
+       "text": "Do not live haunted by sins you have confessed. Christ has carried them away, and God remembers them no more (Heb. 10:17)."
+      }
+     ],
+     "cross": "Ps. 103:12; Isa. 53:6; John 1:29; Heb. 10:17"
+    }
+   ]
+  },
+  {
+   "id": "holiness-in-everyday-life",
+   "title": "Holiness in Everyday Life",
+   "intro": "",
+   "items": [
+    {
+     "id": "holiness-in-everyday-life--unmixed-seed-and-livestock",
+     "title": "Unmixed Seed and Livestock",
+     "hebrew": "Kil'ayim",
+     "strongs": "H3610",
+     "refs": "Lev. 19:19",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel was not to crossbreed different kinds of livestock or sow a field with two kinds of seed."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "These laws kept the order of creation, each \"according to its kind\" (Gen. 1:11), and taught Israel to keep their faith unmixed."
+      },
+      {
+       "label": "In Christ",
+       "text": "The gospel is pure seed, not mixed with human works or pagan ideas."
+      },
+      {
+       "label": "For Us",
+       "text": "Live with undivided loyalty to Christ, not double-minded (Jas. 1:8)."
+      }
+     ],
+     "cross": "Gen. 1:11–25; Deut. 22:9; 2 Cor. 6:14; Jas. 1:8"
+    },
+    {
+     "id": "holiness-in-everyday-life--unmixed-fabric",
+     "title": "Unmixed Fabric",
+     "hebrew": "Sha'atnez",
+     "strongs": "H8162",
+     "refs": "Lev. 19:19",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israelites were not to wear a garment of mixed linen and wool. Many have noted that the tabernacle curtains and the priests' sashes combined colored yarn with linen, so the mixture belonged to the holy place."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The law kept a line between what was set apart for the sanctuary and ordinary life."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ alone unites God and man perfectly in one Person."
+      },
+      {
+       "label": "For Us",
+       "text": "Honor God's boundaries and give Him undivided devotion. \"No one can serve two masters\" (Matt. 6:24)."
+      }
+     ],
+     "cross": "Deut. 22:11; Matt. 6:24"
+    },
+    {
+     "id": "holiness-in-everyday-life--fruit-trees-in-their-first-years",
+     "title": "Fruit Trees in Their First Years",
+     "hebrew": "Arel",
+     "strongs": "H6189",
+     "refs": "Lev. 19:23–25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "When Israel planted a fruit tree, its fruit was not eaten for three years. In the fourth year it was holy to the LORD, and in the fifth year the people could eat it."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Israel learned patience and to honor God as the owner of the land before enjoying its fruit."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ, the true Vine (John 15:1–5), waited for the Father's hour before bearing the harvest of salvation."
+      },
+      {
+       "label": "For Us",
+       "text": "Honor God first with your increase (Prov. 3:9), and do not grab at every blessing."
+      }
+     ],
+     "cross": "Prov. 3:9–10; John 15:1–5; Matt. 6:33"
+    },
+    {
+     "id": "holiness-in-everyday-life--the-corners-of-the-field",
+     "title": "The Corners of the Field",
+     "hebrew": "Pe'ah",
+     "strongs": "H6285",
+     "refs": "Lev. 19:9; 23:22",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel was not to harvest the corners of the field, but to leave them for the poor and the stranger."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Every field became a sign of God's generosity and His care for the vulnerable."
+      },
+      {
+       "label": "In Christ",
+       "text": "Boaz, who let Ruth glean in his field (Ruth 2), points to Christ our Redeemer, who provides for the needy and the outsider."
+      },
+      {
+       "label": "For Us",
+       "text": "Leave margin in your time, money, and life, so others can experience God's generosity through you (2 Cor. 9:9–11)."
+      }
+     ],
+     "cross": "Ruth 2:2–7; 2 Cor. 9:9–11"
+    },
+    {
+     "id": "holiness-in-everyday-life--gleanings",
+     "title": "Gleanings",
+     "hebrew": "Leqet",
+     "strongs": "H3951",
+     "refs": "Lev. 19:9–10; 23:22",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel was not to gather up the grain that fell during the harvest or go back over the vineyard a second time. What was left belonged to the poor."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Gleaning checked greed and reminded Israel that God provided for them when they were slaves in Egypt (Deut. 24:22)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ \"became poor, that you through His poverty might become rich\" (2 Cor. 8:9)."
+      },
+      {
+       "label": "For Us",
+       "text": "Do not hoard. Give with an open hand and trust God to replenish what you leave for others (Gal. 2:10)."
+      }
+     ],
+     "cross": "Deut. 24:19–22; 2 Cor. 8:9; Gal. 2:10"
+    }
+   ]
+  },
+  {
+   "id": "the-feasts-and-the-jubilee",
+   "title": "The Feasts and the Jubilee",
+   "intro": "",
+   "items": [
+    {
+     "id": "the-feasts-and-the-jubilee--the-sabbath",
+     "title": "The Sabbath",
+     "hebrew": "Shabbat",
+     "strongs": "H7676",
+     "refs": "Lev. 23:3; 25:1–7",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Israel rested from ordinary work every seventh day, and every seventh year the land rested."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The Sabbath declared that God, not human labor, sustains life. It rested on God's rest at creation and was a sign of His covenant with Israel."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is Lord of the Sabbath (Mark 2:28). The Sabbath finds its fulfillment in Him, and we enter God's rest by faith in His finished work (Heb. 4:3–10)."
+      },
+      {
+       "label": "For Us",
+       "text": "Stop trying to earn God's favor and rest in Christ (Matt. 11:28–30). Set apart a day each week to lay aside ordinary work, worship with God's people, and delight in the Lord."
+      }
+     ],
+     "cross": "Gen. 2:2–3; Matt. 11:28–30; Heb. 4:9–10"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--passover",
+     "title": "Passover",
+     "hebrew": "Pesach",
+     "strongs": "H6453",
+     "refs": "Lev. 23:5",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Passover was kept on the fourteenth day of the first month at twilight, remembering God's deliverance from Egypt through the blood of the lamb."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Passover remembers redemption: rescue from judgment and slavery by a substitute's blood."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"For indeed Christ, our Passover, was sacrificed for us\" (1 Cor. 5:7). Jesus ate the Passover with His disciples and gave them the bread and cup (Luke 22:15–20)."
+      },
+      {
+       "label": "For Us",
+       "text": "Your new life began under the shelter of Christ's blood. Remember it each time you share the Lord's Supper."
+      }
+     ],
+     "cross": "Exod. 12:1–14; Luke 22:15–20; 1 Cor. 5:7"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-feast-of-unleavened-bread",
+     "title": "The Feast of Unleavened Bread",
+     "hebrew": "Matzah",
+     "strongs": "H4682",
+     "refs": "Lev. 23:6–8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "For seven days after Passover, Israel ate only unleavened bread."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It recalled the haste of leaving Egypt and a clean break from Egypt's influence."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ's sinless body was broken for us, and God did not let it see corruption (Acts 2:27)."
+      },
+      {
+       "label": "For Us",
+       "text": "Redemption leads straight into a holy life: \"let us keep the feast... with the unleavened bread of sincerity and truth\" (1 Cor. 5:8)."
+      }
+     ],
+     "cross": "1 Cor. 5:7–8; Acts 2:27"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-firstfruits",
+     "title": "The Firstfruits",
+     "hebrew": "Omer",
+     "strongs": "H6016",
+     "refs": "Lev. 23:9–14",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "The first sheaf of the harvest was waved before the LORD \"on the day after the Sabbath\" (Lev. 23:11). No new grain could be eaten until it was offered."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The first sheaf was given to God as a pledge that the whole harvest would follow."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ rose on the day after the Sabbath, \"the firstfruits of those who have fallen asleep\" (1 Cor. 15:20)."
+      },
+      {
+       "label": "For Us",
+       "text": "Christ's resurrection guarantees yours. Death has lost its sting (1 Cor. 15:55)."
+      }
+     ],
+     "cross": "1 Cor. 15:20–23, 55"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-feast-of-weeks",
+     "title": "The Feast of Weeks",
+     "hebrew": "Shavua",
+     "strongs": "H7620",
+     "refs": "Lev. 23:15–21",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Fifty days after the firstfruits, Israel offered two loaves baked with leaven, along with burnt offerings and peace offerings."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It celebrated the wheat harvest and God's rich provision."
+      },
+      {
+       "label": "In Christ",
+       "text": "On the day of Pentecost, the risen Christ poured out the Holy Spirit (Acts 2:33), and three thousand were added that day (Acts 2:41)."
+      },
+      {
+       "label": "For Us",
+       "text": "Live in the power of the Spirit, united with believers from every background and sent into the harvest."
+      }
+     ],
+     "cross": "Acts 2:1–4, 33, 41"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-feast-of-trumpets",
+     "title": "The Feast of Trumpets",
+     "hebrew": "Teru'ah",
+     "strongs": "H8643",
+     "refs": "Lev. 23:23–25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "On the first day of the seventh month Israel held \"a memorial of blowing of trumpets\" (Lev. 23:24)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The trumpets woke the people and prepared them for the Day of Atonement."
+      },
+      {
+       "label": "In Christ",
+       "text": "\"For the Lord Himself will descend from heaven with a shout... and with the trumpet of God\" (1 Thess. 4:16)."
+      },
+      {
+       "label": "For Us",
+       "text": "Stay awake and watchful for the King's return (1 Thess. 5:6)."
+      }
+     ],
+     "cross": "1 Cor. 15:52; 1 Thess. 4:16; 5:6"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-ram-s-horn-of-jubilee",
+     "title": "The Ram's Horn of Jubilee",
+     "hebrew": "Shophar",
+     "strongs": "H7782",
+     "refs": "Lev. 25:9",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "On the Day of Atonement in the fiftieth year, the trumpet was sounded throughout the land to begin the Jubilee."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The trumpet announced liberty and a new start reaching every corner of the land."
+      },
+      {
+       "label": "In Christ",
+       "text": "It pictures the gospel announcing Christ's reign and freedom won by His atonement."
+      },
+      {
+       "label": "For Us",
+       "text": "Sound the clear, glad news of freedom in Christ to those still in bondage."
+      }
+     ],
+     "cross": "Isa. 27:13; 58:1; Rev. 11:15"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-feast-of-tabernacles",
+     "title": "The Feast of Tabernacles",
+     "hebrew": "Sukkah",
+     "strongs": "H5521",
+     "refs": "Lev. 23:33–43",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "For seven days in the fall, Israel lived in booths made of branches, \"that your generations may know that I made the children of Israel dwell in booths when I brought them out of the land of Egypt\" (Lev. 23:43)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It celebrated God's shelter in the wilderness and the joy of the final harvest."
+      },
+      {
+       "label": "In Christ",
+       "text": "The Word became flesh and dwelt among us (John 1:14). At this feast Jesus offered rivers of living water (John 7:37–38). In the end God will dwell with His people forever (Rev. 21:3)."
+      },
+      {
+       "label": "For Us",
+       "text": "Live as joyful pilgrims in earthly tents, sheltered by God now and looking forward to our eternal home (2 Cor. 5:1)."
+      }
+     ],
+     "cross": "John 1:14; 7:2, 37–38; 2 Cor. 5:1; Rev. 21:3"
+    },
+    {
+     "id": "the-feasts-and-the-jubilee--the-year-of-jubilee",
+     "title": "The Year of Jubilee",
+     "hebrew": "Yovel",
+     "strongs": "H3104",
+     "refs": "Lev. 25:8–55",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Every fiftieth year, Israel was to \"proclaim liberty throughout all the land\" (Lev. 25:10). Family land went back to its owners, and Israelites who had sold themselves into service went free."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "God said, \"the land is Mine\" (Lev. 25:23). The Jubilee restored what had been lost."
+      },
+      {
+       "label": "In Christ",
+       "text": "In Nazareth Jesus read Isaiah 61, \"to proclaim liberty to the captives... to proclaim the acceptable year of the LORD,\" and said, \"Today this Scripture is fulfilled in your hearing\" (Luke 4:18–21)."
+      },
+      {
+       "label": "For Us",
+       "text": "In Christ your debt of sin is canceled (Col. 2:14), your slavery is broken, and your inheritance is restored."
+      }
+     ],
+     "cross": "Isa. 61:1–2; Luke 4:18–21; Col. 2:14"
+    }
+   ]
+  },
+  {
+   "id": "covenant-blessings-curses-and-vows",
+   "title": "Covenant Blessings, Curses, and Vows",
+   "intro": "",
+   "items": [
+    {
+     "id": "covenant-blessings-curses-and-vows--rain-in-its-season",
+     "title": "Rain in Its Season",
+     "hebrew": "Geshem",
+     "strongs": "H1653",
+     "refs": "Lev. 26:4",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "God promised, \"I will give you rain in its season, the land shall yield its produce\" (Lev. 26:4)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Timely rain was the sign of God's favor on an obedient people."
+      },
+      {
+       "label": "In Christ",
+       "text": "The prophets promised showers of blessing in the days of Messiah (Ezek. 34:26), and the Spirit is poured out like rain."
+      },
+      {
+       "label": "For Us",
+       "text": "Trust God's timing. \"In due season we shall reap if we do not lose heart\" (Gal. 6:9)."
+      }
+     ],
+     "cross": "Deut. 28:12; Ezek. 34:26; Joel 2:23; Gal. 6:9"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--heavens-like-iron-earth-like-bronze",
+     "title": "Heavens Like Iron, Earth Like Bronze",
+     "hebrew": "Barzel",
+     "strongs": "H1270",
+     "refs": "Lev. 26:19",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "God warned, \"I will make your heavens like iron and your earth like bronze\" (Lev. 26:19): no rain from above, and hard ground below."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "When Israel broke the covenant, creation itself would turn hard against them."
+      },
+      {
+       "label": "In Christ",
+       "text": "On the cross Christ said, \"I thirst!\" (John 19:28). He came under the curse (Gal. 3:13) so heaven would be opened to us."
+      },
+      {
+       "label": "For Us",
+       "text": "Persistent rebellion hardens the heart and dries up the soul. Let it drive you back to humble repentance."
+      }
+     ],
+     "cross": "Deut. 28:23; John 19:28; Gal. 3:13"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--the-broken-staff-of-bread",
+     "title": "The Broken Staff of Bread",
+     "hebrew": "Matteh",
+     "strongs": "H4294",
+     "refs": "Lev. 26:26",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "God warned of famine: \"When I have cut off your supply of bread\" (Lev. 26:26), so that ten women would bake in one oven and people would eat and not be satisfied. The Hebrew speaks of breaking the staff of bread."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Bread is the staff that holds up life. Breaking it shows that self-sufficiency without God collapses."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus is the bread of life. \"He who comes to Me shall never hunger\" (John 6:35)."
+      },
+      {
+       "label": "For Us",
+       "text": "Plenty without God never satisfies. Feed on Christ and His Word (Matt. 4:4)."
+      }
+     ],
+     "cross": "Ps. 105:16; Matt. 4:4; John 6:35"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--the-uncircumcised-heart",
+     "title": "The Uncircumcised Heart",
+     "hebrew": "Levav",
+     "strongs": "H3824",
+     "refs": "Lev. 26:41",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "In exile, God promised, \"if their uncircumcised hearts are humbled, and they accept their guilt,\" He would remember His covenant (Lev. 26:41–42)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The outward sign was always meant to point to a humble, responsive heart."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ performs the circumcision \"made without hands\" (Col. 2:11) and removes the heart of stone."
+      },
+      {
+       "label": "For Us",
+       "text": "Faith is never mere outward ritual. Walk in humility and a tender heart before God (Rom. 2:28–29)."
+      }
+     ],
+     "cross": "Deut. 30:6; Jer. 4:4; Rom. 2:28–29; Col. 2:11"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--the-shekel-of-the-sanctuary",
+     "title": "The Shekel of the Sanctuary",
+     "hebrew": "Sheqel",
+     "strongs": "H8255",
+     "refs": "Lev. 27:3–25",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "When people, animals, houses, or fields were vowed to the LORD, their value was set \"according to the shekel of the sanctuary\" (Lev. 27:25), a fixed standard."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "God set the value. It could not be bargained down."
+      },
+      {
+       "label": "In Christ",
+       "text": "We were not redeemed with silver or gold, but with the precious blood of Christ (1 Pet. 1:18–19). \"You were bought at a price\" (1 Cor. 6:20)."
+      },
+      {
+       "label": "For Us",
+       "text": "Your worth is not set by people's opinions, but by the price Christ paid for you."
+      }
+     ],
+     "cross": "Exod. 30:13; 1 Cor. 6:20; 1 Pet. 1:18–19"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--the-devoted-thing",
+     "title": "The Devoted Thing",
+     "hebrew": "Cherem",
+     "strongs": "H2764",
+     "refs": "Lev. 27:28–29",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Anything devoted to the LORD under this vow could never be sold or bought back: \"every devoted offering is most holy to the LORD\" (Lev. 27:28)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "It was given to God completely, with no way back."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ gave Himself to the Father's plan without reserve, even becoming a curse for us (Gal. 3:13)."
+      },
+      {
+       "label": "For Us",
+       "text": "Following Christ is not an experiment you can undo. \"You are not your own\" (1 Cor. 6:19)."
+      }
+     ],
+     "cross": "Josh. 6:17; Gal. 3:13; 1 Cor. 6:19–20"
+    },
+    {
+     "id": "covenant-blessings-curses-and-vows--the-tithe",
+     "title": "The Tithe",
+     "hebrew": "Ma'aser",
+     "strongs": "H4643",
+     "refs": "Lev. 27:30–32",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"All the tithe of the land... is the LORD's. It is holy to the LORD\" (Lev. 27:30). The tenth animal that passed under the shepherd's rod was holy to the LORD."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The tithe was not a gift on top of what Israel owed. It already belonged to the LORD, and giving it acknowledged that everything is His."
+      },
+      {
+       "label": "In Christ",
+       "text": "Christ the Good Shepherd gave not a tenth but His whole self for us."
+      },
+      {
+       "label": "For Us",
+       "text": "Put God first in what He provides. Give the full tithe, one tenth of your increase, as belonging to the Lord, and give offerings beyond it, faithfully, willingly, and cheerfully (2 Cor. 9:7). Giving is worship, not a formula for prosperity."
+      }
+     ],
+     "cross": "Mal. 3:8–10; 1 Cor. 9:13–14; 2 Cor. 9:6–8"
+    }
+   ]
+  }
+ ],
+ "book": "leviticus"
+}

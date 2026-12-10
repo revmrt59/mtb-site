@@ -565,6 +565,19 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
 /* About page: two columns (Mastering the Bible | the Bible), stacked buttons */
 .about-cols { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 760px) { .about-cols { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .about-cols { grid-template-columns: 1fr 1fr 1fr; } }
+.doc.about-article .sym { max-width: none; padding-top: 4px; }
+.doc .sym details > summary { margin: 0; border: 0; border-radius: 0; display: flex; }
+.doc .sym .sym-group > summary { min-height: 60px; padding: 12px 18px; }
+.doc .sym .sym-item > summary { min-height: 50px; padding: 13px 18px 13px 26px; }
+.doc .sym details > summary::after { content: "›"; white-space: normal; }
+.doc .sym details[open] > summary::after { content: "›"; }
+.doc .sym .sym-group > .sym-body { padding-top: 12px; }
+.doc .sym .sym-g-intro { margin: 14px 22px 8px 26px; }
+.doc.about-article .sym-body > p { line-height: 1.6; }
+.doc.about-article .sym-body table, .doc.about-article table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+.doc.about-article td, .doc.about-article th { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+.doc.about-article thead th { background: var(--tint); font-weight: 700; color: var(--navy); }
 .about-col .h2 { margin: 0 0 12px; font-size: 24px; }
 .doc-list.stacked { grid-template-columns: 1fr; }
 

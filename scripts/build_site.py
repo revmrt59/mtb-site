@@ -187,6 +187,10 @@ ABOUT_ORDER = ["about-mastering-the-bible", "how-to-use-this-resource", "core-co
                "why-are-there-so-many-translations", "why-so-many-translations"]
 
 
+GUIDE_ORDER = ["about-tenets-of-faith", "the-lens-for-reading-and-understanding-scripture", "how-mtb-reads-scripture",
+               "core-definitions", "core-teachings", "where-mtb-stands"]
+
+
 def build_pages():
     """List of About pages (title from each page's first heading) for the new About page."""
     out = {}
@@ -210,6 +214,15 @@ def build_pages():
             order = ABOUT_ORDER.index(stem) if stem in ABOUT_ORDER else 99
             items.append((order, title, {"path": folder + "/" + name, "title": title}))
         out[key] = [x[2] for x in sorted(items, key=lambda x: (x[0], x[1]))]
+    # Middle column of the About page: Interpretive Guidelines, gathered from both folders.
+    stem = lambda item: item["path"].rsplit("/", 1)[-1][:-5]
+    guide = [i for k in ("about", "bible") for i in out.get(k, []) if stem(i) in GUIDE_ORDER]
+    out["guide"] = sorted(guide, key=lambda i: GUIDE_ORDER.index(stem(i)))
+    for i in out["guide"]:
+        if stem(i) == "about-tenets-of-faith":
+            i["title"] = "Tenets of Faith"
+    for k in ("about", "bible"):
+        out[k] = [i for i in out.get(k, []) if stem(i) not in GUIDE_ORDER]
     write_json(os.path.join(OUT_DIR, "pages.json"), out)
 
 

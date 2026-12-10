@@ -7,7 +7,7 @@
 
   if (isAbout) {
     document.title = "About · Mastering the Bible";
-    head.innerHTML = '<h1 id="ch-title">About</h1><p class="ch-main-idea">About Mastering the Bible, and about the Bible itself.</p>';
+    head.innerHTML = '<h1 id="ch-title">About</h1><p class="ch-main-idea">About Mastering the Bible, our interpretive guidelines, and the Bible itself.</p>';
     fetch("data/pages.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (pages) {
       function list(title, id, items) {
         if (!items || !items.length) return "";
@@ -15,13 +15,57 @@
           items.map(function (p) { return '<a href="' + MTB.docUrl(p.path) + '"><strong>' + esc(p.title) + "</strong>" + (p.note ? "<span>" + esc(p.note) + "</span>" : "") + "</a>"; }).join("") +
           "</div></section>";
       }
-      main.innerHTML = '<div class="about-cols">' + list("About Mastering the Bible", "mtb", pages.about) + list("About the Bible", "bible", pages.bible) + "</div>";
+      main.innerHTML = '<div class="about-cols">' + list("About Mastering the Bible", "mtb", pages.about) + list("Interpretive Guidelines", "guide", pages.guide) + list("About the Bible", "bible", pages.bible) + "</div>";
       if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
     }).catch(function () { main.innerHTML = '<p class="notice">The About pages could not be loaded.</p>'; });
     return;
   }
 
   var path = new URLSearchParams(location.search).get("p") || "";
+
+  // Interpretive Guidelines pages open in layers: group → topic → teaching.
+  var LAYERED = ["about/core-definitions.html", "about/how-mtb-reads-scripture.html", "about/core-teachings.html"];
+  function layered(box) {
+    var top = box.querySelector("h3") ? "H2" : null;
+    var groupTag = top || "H2", itemTag = top ? "H3" : null;
+    var nodes = Array.prototype.slice.call(box.children), wrap = document.createElement("div"), group = null, item = null;
+    wrap.className = "sym";
+    function details(cls, title) {
+      var d = document.createElement("details"), s = document.createElement("summary");
+      d.className = cls; s.innerHTML = '<span class="sym-g-title">' + title + "</span>"; d.appendChild(s); return d;
+    }
+    function tidy(p) {
+      var t = p.textContent.trim(), m;
+      if ((m = /^How MTB teaches this\.\s*(.*)$/.exec(t))) { p.className = "sym-meta"; p.innerHTML = '<span class="sym-k">How MTB teaches this</span> ' + MTB.esc(m[1]); }
+      else if (/^Scripture:/.test(t)) { p.className = "sym-cross"; p.innerHTML = '<span class="sym-k">Scripture</span> ' + MTB.esc(t.replace(/^Scripture:\s*/, "")); }
+      return p;
+    }
+    nodes.forEach(function (n) {
+      if (n.tagName === "H1" || n.classList.contains("mtb-print-controls") || n.tagName === "STYLE") return;
+      if (n.tagName === groupTag) {
+        group = details("sym-group", n.innerHTML); group.id = n.id; item = null;
+        var body = document.createElement("div"); body.className = itemTag ? "sym-items" : "sym-body"; group.appendChild(body);
+        wrap.appendChild(group); n.remove(); return;
+      }
+      if (itemTag && n.tagName === itemTag && group) {
+        item = details("sym-item", n.innerHTML); item.id = n.id;
+        var ib = document.createElement("div"); ib.className = "sym-body"; item.appendChild(ib);
+        group.lastChild.appendChild(item); n.remove(); return;
+      }
+      if (!group) { if (n.tagName === "P" && !n.className) n.classList.add("sym-intro"); return; }
+      n.remove();
+      if (n.tagName === "P") tidy(n);
+      if (item) item.lastChild.appendChild(n);
+      else if (itemTag) { n.classList.add("sym-g-intro"); group.insertBefore(n, group.lastChild); }
+      else group.lastChild.appendChild(n);
+    });
+    box.appendChild(wrap);
+    box.querySelectorAll(".sym-group").forEach(function (g) {
+      var c = g.querySelectorAll(".sym-item").length;
+      if (c) g.querySelector("summary").insertAdjacentHTML("beforeend", '<span class="sym-count">' + c + "</span>");
+    });
+    if (location.hash) { var t = box.querySelector(location.hash); if (t) { t.open = true; var g = t.closest(".sym-group"); if (g) g.open = true; } }
+  }
   MTB.loadDoc(path).then(function (box) {
     if (!box) { head.innerHTML = '<h1 id="ch-title">Page not found</h1>'; main.innerHTML = '<p class="notice">This page isn’t available.</p>'; return; }
     var title = MTB.docTitle(box) || path.replace(/^.*\//, "").replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\bMtb\b/, "MTB").replace(/\bOf\b/, "of");
@@ -38,6 +82,7 @@
     if (first && first.tagName !== "H1" && same(first.textContent) === same(title)) first.remove();
     main.innerHTML = "";
     main.appendChild(box);
+    if (LAYERED.indexOf(path) >= 0) layered(box);
     if (isTenets && MTB.formatTenets) MTB.formatTenets(box);
     else if (box.classList.contains("about-article") && MTB.enableScripturePreviews) MTB.enableScripturePreviews(box);
   });

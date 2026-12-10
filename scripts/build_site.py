@@ -194,6 +194,7 @@ GUIDE_TAGS = {"about-tenets-of-faith": "Take Heed to Doctrine",
               "reading-for-life": "Words of Life",
               "seeing-jesus-and-gods-character-in-every-passage": "We See Jesus",
               "the-love-story-at-the-heart-of-scripture": "For God So Loved"}
+GUIDE_NO_NOTE = {"seeing-jesus-and-gods-character-in-every-passage"}
 # Pages kept for old links but no longer listed (the Lens was split into three pages, Dec 2026).
 HIDDEN_PAGES = {"the-lens-for-reading-and-understanding-scripture"}
 
@@ -230,7 +231,8 @@ def build_pages():
         if stem(i) == "about-tenets-of-faith":
             i["title"] = "Tenets of Faith"
         if stem(i) in GUIDE_TAGS:
-            i["note"] = i["title"]
+            if stem(i) not in GUIDE_NO_NOTE:
+                i["note"] = i["title"]
             i["title"] = GUIDE_TAGS[stem(i)]
     for k in ("about", "bible"):
         out[k] = [i for i in out.get(k, []) if stem(i) not in GUIDE_ORDER and stem(i) not in HIDDEN_PAGES]

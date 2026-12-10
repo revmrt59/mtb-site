@@ -24,7 +24,30 @@
   var path = new URLSearchParams(location.search).get("p") || "";
 
   // Interpretive Guidelines pages open in layers: group → topic → teaching.
-  var LAYERED = ["about/core-definitions.html", "about/how-mtb-reads-scripture.html", "about/core-teachings.html"];
+  var LAYERED = ["about/core-definitions.html", "about/how-mtb-reads-scripture.html", "about/core-teachings.html",
+    "about/reading-for-life.html", "about/seeing-jesus-and-gods-character-in-every-passage.html", "about/where-mtb-stands.html"];
+  // "Instead of: … We see: …" examples become side-by-side comparison cards.
+  function compare(box) {
+    var re = /^Instead of:?\s*([\s\S]*?)\s*We see(?: instead)?:\s*([\s\S]*)$/;
+    function card(m) {
+      var strip = function (t) { return MTB.esc(t.trim().replace(/^[\u201c"]|[\u201d"]\.?$/g, "").replace(/\.$/, "") + "."); };
+      var d = document.createElement("div"); d.className = "cmp";
+      d.innerHTML = '<div class="cmp-old"><span class="cmp-k">Instead of</span><p>' + strip(m[1]) + '</p></div>' +
+        '<div class="cmp-new"><span class="cmp-k">We see</span><p>' + strip(m[2]) + "</p></div>";
+      return d;
+    }
+    box.querySelectorAll("ul, ol").forEach(function (list) {
+      var items = Array.prototype.slice.call(list.children);
+      if (!items.length || !items.every(function (li) { return re.test(li.textContent.trim()); })) return;
+      var wrap = document.createElement("div"); wrap.className = "cmp-list";
+      items.forEach(function (li) { wrap.appendChild(card(re.exec(li.textContent.trim()))); });
+      list.replaceWith(wrap);
+    });
+    box.querySelectorAll("p").forEach(function (para) {
+      var m = re.exec(para.textContent.trim());
+      if (m) { var w = document.createElement("div"); w.className = "cmp-list"; w.appendChild(card(m)); para.replaceWith(w); }
+    });
+  }
   function layered(box) {
     var top = box.querySelector("h3") ? "H2" : null;
     var groupTag = top || "H2", itemTag = top ? "H3" : null;
@@ -82,7 +105,7 @@
     if (first && first.tagName !== "H1" && same(first.textContent) === same(title)) first.remove();
     main.innerHTML = "";
     main.appendChild(box);
-    if (LAYERED.indexOf(path) >= 0) layered(box);
+    if (LAYERED.indexOf(path) >= 0) { compare(box); layered(box); }
     if (isTenets && MTB.formatTenets) MTB.formatTenets(box);
     else if (box.classList.contains("about-article") && MTB.enableScripturePreviews) MTB.enableScripturePreviews(box);
   });

@@ -703,3 +703,15 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
   .sym-body { padding: 0 14px 16px 18px; }
 }
 .sym-g-intro { margin: 10px 22px 6px 26px; color: var(--ink-2); line-height: 1.6; font-family: var(--serif); }
+
+/* Interpretive Guidelines: "Instead of / We see" comparison cards */
+.cmp-list { display: grid; gap: 12px; margin: 10px 0 16px; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.cmp > div { padding: 12px 16px; }
+.cmp-old { background: var(--tint); color: var(--ink-2); }
+.cmp-new { border-left: 3px solid var(--gold); }
+.cmp-k { display: block; font: 700 11px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 4px; }
+.cmp-old .cmp-k { color: var(--muted); }
+.cmp p { margin: 0; line-height: 1.55; }
+.cmp-new p { color: var(--navy); }
+@media (max-width: 640px) { .cmp { grid-template-columns: 1fr; } .cmp-new { border-left: 0; border-top: 3px solid var(--gold); } }

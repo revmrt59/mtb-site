@@ -7,6 +7,77 @@
 
   function titleCase(s) { return s.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
 
+  function formatOutline(box) {
+    var heading = box.querySelector("h2#major-movements");
+    if (!heading) return;
+    var segmenter = typeof Intl.Segmenter === "function"
+      ? new Intl.Segmenter("en", { granularity: "sentence" })
+      : null;
+    var inMovement = false;
+    for (var block = heading.nextElementSibling; block && !block.matches("h1, h2");) {
+      var next = block.nextElementSibling;
+      if (block.matches("h3")) inMovement = true;
+      if (inMovement && block.matches("p") && block.textContent.trim()) outlinePoints(block, segmenter);
+      block = next;
+    }
+  }
+
+  function outlinePoints(paragraph, segmenter) {
+    var text = paragraph.textContent;
+    // Mask punctuation within quotes and references before finding sentence boundaries.
+    var masked = text.replace(/"[^"]*"|“[^”]*”|\([^()]*\)/g, function (part) {
+      return part.replace(/[.!?]/g, "_");
+    });
+    var walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    var nodes = [], offset = 0, node;
+    while ((node = walker.nextNode())) {
+      nodes.push({ node: node, start: offset });
+      offset += node.length;
+    }
+    var starts = [0];
+    if (segmenter) {
+      for (var sentence of segmenter.segment(masked)) {
+        var index = sentence.index;
+        if (!index || !/^[“"‘'\p{Lu}\d]/u.test(text.slice(index))) continue;
+        var insideLinkOrAnchor = nodes.some(function (part) {
+          var anchor = part.node.parentElement.closest("a, [id]");
+          if (!anchor || anchor === paragraph) return false;
+          return index > part.start && index < part.start + part.node.length ||
+            index === part.start && anchor.textContent !== part.node.textContent;
+        });
+        if (!insideLinkOrAnchor) starts.push(index);
+      }
+    }
+    starts.push(text.length);
+
+    var list = document.createElement("ul");
+    list.className = "bk-outline-points";
+    if (paragraph.id) list.id = paragraph.id;
+    function pointAt(index, end) {
+      return nodes.find(function (part) {
+        return end ? index <= part.start + part.node.length : index < part.start + part.node.length;
+      });
+    }
+    for (var i = 1; i < starts.length; i++) {
+      var first = pointAt(starts[i - 1], false), last = pointAt(starts[i], true);
+      var range = document.createRange();
+      range.setStart(first.node, starts[i - 1] - first.start);
+      range.setEnd(last.node, starts[i] - last.start);
+      var item = document.createElement("li");
+      var content = range.cloneContents();
+      var ancestor = range.commonAncestorContainer;
+      if (ancestor.nodeType === Node.TEXT_NODE) ancestor = ancestor.parentElement;
+      while (ancestor && ancestor !== paragraph) {
+        var wrapper = ancestor.cloneNode(false);
+        wrapper.appendChild(content);
+        content = wrapper;
+        ancestor = ancestor.parentElement;
+      }
+      item.appendChild(content);
+      list.appendChild(item);
+    }
+    paragraph.replaceWith(list);
+  }
 
   /* Key Questions: keep Scripture links on the site. A chapter that is on the site opens at
      the verse; any other passage opens in a small NKJV popup instead of an outside website. */
@@ -237,6 +308,7 @@
         if (!box) { panel.innerHTML = '<p class="bk-missing">' + esc(t.missing || "This page isn’t available yet.") + "</p>"; return; }
         box.className = "doc hide-h1";
         if (t.id === "context") tidyContext(box);
+        if (t.id === "outline") formatOutline(box);
         if (t.id === "key-questions") linkScripture(box, lib);
         panel.innerHTML = "";
         panel.appendChild(box);

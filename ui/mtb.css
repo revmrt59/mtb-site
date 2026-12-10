@@ -508,6 +508,8 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
 .doc p { margin: 0 0 10px; }
 .doc ul, .doc ol { margin: 0 0 12px; padding-left: 22px; }
 .doc li { margin-bottom: 4px; }
+.doc .bk-outline-points { margin-bottom: 20px; padding-inline-start: 1.4em; list-style: disc; }
+.doc .bk-outline-points > li + li { margin-top: 6px; }
 .doc img { max-width: 100%; height: auto; border-radius: 10px; }
 .doc table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 15px; display: block; overflow-x: auto; }
 .doc th, .doc td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }

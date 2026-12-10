@@ -187,8 +187,11 @@ ABOUT_ORDER = ["about-mastering-the-bible", "how-to-use-this-resource", "core-co
                "why-are-there-so-many-translations", "why-so-many-translations"]
 
 
-GUIDE_ORDER = ["about-tenets-of-faith", "the-lens-for-reading-and-understanding-scripture", "how-mtb-reads-scripture",
+GUIDE_ORDER = ["about-tenets-of-faith", "reading-for-life", "seeing-jesus-and-gods-character-in-every-passage",
+               "the-love-story-at-the-heart-of-scripture", "how-mtb-reads-scripture",
                "core-definitions", "core-teachings", "where-mtb-stands"]
+# Pages kept for old links but no longer listed (the Lens was split into three pages, Dec 2026).
+HIDDEN_PAGES = {"the-lens-for-reading-and-understanding-scripture"}
 
 
 def build_pages():
@@ -222,7 +225,7 @@ def build_pages():
         if stem(i) == "about-tenets-of-faith":
             i["title"] = "Tenets of Faith"
     for k in ("about", "bible"):
-        out[k] = [i for i in out.get(k, []) if stem(i) not in GUIDE_ORDER]
+        out[k] = [i for i in out.get(k, []) if stem(i) not in GUIDE_ORDER and stem(i) not in HIDDEN_PAGES]
     write_json(os.path.join(OUT_DIR, "pages.json"), out)
 
 

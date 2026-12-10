@@ -190,6 +190,10 @@ ABOUT_ORDER = ["about-mastering-the-bible", "how-to-use-this-resource", "core-co
 GUIDE_ORDER = ["about-tenets-of-faith", "reading-for-life", "seeing-jesus-and-gods-character-in-every-passage",
                "the-love-story-at-the-heart-of-scripture", "how-mtb-reads-scripture",
                "core-definitions", "core-teachings", "where-mtb-stands"]
+GUIDE_TAGS = {"about-tenets-of-faith": "Take Heed to Doctrine",
+              "reading-for-life": "Words of Life",
+              "seeing-jesus-and-gods-character-in-every-passage": "We See Jesus",
+              "the-love-story-at-the-heart-of-scripture": "For God So Loved"}
 # Pages kept for old links but no longer listed (the Lens was split into three pages, Dec 2026).
 HIDDEN_PAGES = {"the-lens-for-reading-and-understanding-scripture"}
 
@@ -221,9 +225,13 @@ def build_pages():
     stem = lambda item: item["path"].rsplit("/", 1)[-1][:-5]
     guide = [i for k in ("about", "bible") for i in out.get(k, []) if stem(i) in GUIDE_ORDER]
     out["guide"] = sorted(guide, key=lambda i: GUIDE_ORDER.index(stem(i)))
+    # Button labels: a short Scripture-shaped tag, with the page's full title shown beneath it.
     for i in out["guide"]:
         if stem(i) == "about-tenets-of-faith":
             i["title"] = "Tenets of Faith"
+        if stem(i) in GUIDE_TAGS:
+            i["note"] = i["title"]
+            i["title"] = GUIDE_TAGS[stem(i)]
     for k in ("about", "bible"):
         out[k] = [i for i in out.get(k, []) if stem(i) not in GUIDE_ORDER and stem(i) not in HIDDEN_PAGES]
     write_json(os.path.join(OUT_DIR, "pages.json"), out)

@@ -31,6 +31,7 @@
     var link = b.overview
       ? '<a class="bc-link" href="' + MTB.bookUrl(b.slug) + '">Book Overview</a>'
       : '<span class="bc-link bc-missing">Book Overview coming</span>';
+    if (b.faq) note += ' &middot; <a class="bc-link" href="' + MTB.bookUrl(b.slug) + '#faq">Reader Questions</a>';
     return '<article class="book-card">' +
       '<div class="bc-top"><h4>' + esc(b.name) + "</h4>" + link + "</div>" +
       '<div class="bc-note">' + note + "</div>" +

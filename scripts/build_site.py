@@ -453,7 +453,15 @@ def main():
                         # Symbolism tab: book-symbols-<book>.json, made by Scripts/build_book_symbolism.py.
                         if ("book-symbols-%s.json" % slug) in files:
                             b["symbols"] = "book-symbols-%s.json" % slug
-                        # Key Questions: generated as key-decision.html (older names also accepted).
+                        faq = "book-faq-%s.html" % slug
+                        if faq in files:
+                            with open(os.path.join(bk, faq), encoding="utf-8") as src:
+                                questions = src.read()
+                            if ('data-book="%s"' % slug in questions and '<details class="faq-item">' in questions):
+                                b["faq"] = faq
+                            else:
+                                problems.append("Invalid Reader Questions file: " + faq)
+                        # Key Decisions: generated as key-decision.html (older names also accepted).
                         b["keyq"] = next((k for k in ("key-decision.html", "key-decisions-%s.html" % slug, "key-questions-%s.html" % slug) if k in files), "")
                         if b["keyq"]:
                             # Chapters with their own Key Questions, so a chapter page can link to them:

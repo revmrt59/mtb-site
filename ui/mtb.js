@@ -48,8 +48,8 @@
       }
       return MTB._lib;
     },
-    /* A book is worth opening when it has ready chapters or a Book Overview. */
-    hasContent: function (b) { return b.ready.length > 0 || !!b.overview; },
+    /* A book is worth opening when it has ready chapters or a book resource. */
+    hasContent: function (b) { return b.ready.length > 0 || !!b.overview || !!b.faq; },
     /* Flatten: every book with testament + group info. */
     books: function (lib) {
       var out = [];
@@ -159,6 +159,7 @@
         var html = '<div class="pk-booklinks">';
         if (b.overview) html += '<a href="' + MTB.bookUrl(b.slug) + '">Book Overview</a>';
         html += '<a href="' + MTB.bookUrl(b.slug) + '#context">Bible Context: ' + esc(b.group.name) + "</a>";
+        if (b.faq) html += '<a href="' + MTB.bookUrl(b.slug) + '#faq">Reader Questions</a>';
         if (b.outline) html += '<a href="' + MTB.bookUrl(b.slug) + '#outline">Book Outline</a>';
         (b.special || []).forEach(function (s) { html += '<a href="' + MTB.bookUrl(b.slug) + "#extra-" + esc(s.id) + '">' + esc(s.label) + "</a>"; });
         html += "</div>";
@@ -192,7 +193,7 @@
             books.map(function (b) {
               var ok = MTB.hasContent(b);
               return '<button type="button" class="pk-book" data-book="' + esc(b.slug) + '"' + (ok ? "" : " disabled") +
-                ' aria-label="' + esc(b.name) + (ok ? (b.ready.length ? ", " + b.ready.length + (b.ready.length === 1 ? " chapter" : " chapters") + " ready" : ", Book Overview") : ", coming later") + '">' + esc(b.name) + "</button>";
+                ' aria-label="' + esc(b.name) + (ok ? (b.ready.length ? ", " + b.ready.length + (b.ready.length === 1 ? " chapter" : " chapters") + " ready" : (b.overview ? ", Book Overview" : ", Reader Questions")) : ", coming later") + '">' + esc(b.name) + "</button>";
             }).join("") + "</div></div>";
         });
         if (groups) html2 += '<section><h3 class="pk-test">' + esc(t.name) + "</h3>" + groups + "</section>";

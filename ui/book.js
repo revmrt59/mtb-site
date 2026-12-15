@@ -1,4 +1,4 @@
-/* Book page: Book Overview, Bible Context, Chapters, Key Questions, Symbolism, Resources, and any special tab. */
+/* Book page: Book Overview, Bible Context, Chapters, Key Decisions, Symbolism, Resources, and any special tab. */
 (function () {
   "use strict";
   var MTB = window.MTB, esc = MTB.esc;
@@ -79,7 +79,7 @@
     paragraph.replaceWith(list);
   }
 
-  /* Key Questions: keep Scripture links on the site. A chapter that is on the site opens at
+  /* Key Decisions: keep Scripture links on the site. A chapter that is on the site opens at
      the verse; any other passage opens in a small NKJV popup instead of an outside website. */
   var NKJV = {};
   function nkjvBook(slug) {
@@ -100,10 +100,10 @@
     var byName = {};
     MTB.books(lib).forEach(function (x) { byName[x.name.toLowerCase()] = x; byName[x.slug.replace(/-/g, " ")] = x; });
     byName["psalm"] = byName["psalms"]; byName["song of songs"] = byName["song of songs"] || byName["song of solomon"];
-    Array.prototype.forEach.call(box.querySelectorAll('a[href^="http"]'), function (a) {
+    Array.prototype.forEach.call(box.querySelectorAll('a[href^="http"], a[data-faq-ref]'), function (a) {
       var href = a.getAttribute("href") || "";
-      if (!/mtb\.bible|masteringthebible|biblegateway\.com|biblehub\.com/i.test(href)) return;
-      var r = parseRef(a.textContent), bk = r && byName[r.name.toLowerCase()];
+      if (!a.dataset.faqRef && !/mtb\.bible|masteringthebible|biblegateway\.com|biblehub\.com/i.test(href)) return;
+      var r = parseRef(a.dataset.faqRef || a.textContent), bk = r && byName[r.name.toLowerCase()];
       if (!bk) return;
       a.removeAttribute("target"); a.removeAttribute("rel");
       var onSite = bk.ready.some(function (x) { return x.n === r.c; });
@@ -116,7 +116,7 @@
       if (!a) return;
       e.preventDefault(); e.stopPropagation();
       var r = JSON.parse(a.dataset.ref);
-      showPassage(a.textContent, a.dataset.slug, r);
+      showPassage(a.dataset.faqRef || a.textContent, a.dataset.slug, r);
     });
   }
   function showPassage(label, slug, r) {
@@ -263,7 +263,8 @@
       tabs.push({ id: "extra-" + s.id, label: s.label, path: base + s.file });
     });
     tabs.push({ id: "chapters", label: "Chapters" });
-    if (b.keyq) tabs.push({ id: "key-questions", label: "Key Questions", path: base + b.keyq });
+    if (b.faq) tabs.push({ id: "faq", label: "Reader Questions", path: base + b.faq });
+    if (b.keyq) tabs.push({ id: "key-questions", label: "Key Decisions", path: base + b.keyq });
     if (b.symbols) tabs.push({ id: "symbolism", label: "Symbolism", json: base + b.symbols });
     if (b.resources) tabs.push({ id: "resources", label: "Resources", path: base + b.slug + "-0-book-resources.html" });
 
@@ -295,7 +296,9 @@
       box.insertBefore(intro, box.firstChild);
     }
 
+    var activeRequest = 0;
     function show(id) {
+      var request = ++activeRequest;
       var t = tabs.filter(function (x) { return x.id === id; })[0] || tabs[0];
       Array.prototype.forEach.call(tabsEl.querySelectorAll(".bk-tab"), function (el) { el.setAttribute("aria-selected", String(el.dataset.tab === t.id)); });
       panel.setAttribute("aria-labelledby", "tab-" + t.id);
@@ -305,11 +308,13 @@
       if (!t.path) { panel.innerHTML = '<p class="bk-missing">' + esc(t.missing) + "</p>"; return; }
       panel.innerHTML = '<p class="lede">Loading…</p>';
       MTB.loadDoc(t.path).then(function (box) {
+        if (request !== activeRequest) return;
         if (!box) { panel.innerHTML = '<p class="bk-missing">' + esc(t.missing || "This page isn’t available yet.") + "</p>"; return; }
         box.className = "doc hide-h1";
         if (t.id === "context") tidyContext(box);
         if (t.id === "outline") formatOutline(box);
-        if (t.id === "key-questions") linkScripture(box, lib);
+        if (t.id === "faq") box.querySelectorAll(".faq-item").forEach(function (item) { item.open = false; });
+        if (t.id === "key-questions" || t.id === "faq") linkScripture(box, lib);
         panel.innerHTML = "";
         panel.appendChild(box);
         if (jumpTo) {
@@ -324,7 +329,7 @@
       var btn = e.target.closest(".bk-tab");
       if (btn) show(btn.dataset.tab);
     });
-    // Links inside a document (Key Questions "Jump to", "Back to top", "Related") scroll
+    // Links inside a document (Key Decisions "Jump to", "Back to top", "Related") scroll
     // within the page instead of changing the tab.
     panel.addEventListener("click", function (e) {
       var a = e.target.closest('a[href^="#"]');
@@ -345,7 +350,7 @@
     // A chapter page links to "#key-questions/<heading id>" to open its own questions.
     var jumpTo = "";
     if (start.indexOf("/") > 0) { jumpTo = decodeURIComponent(start.slice(start.indexOf("/") + 1)); start = start.slice(0, start.indexOf("/")); }
-    if (!start) start = b.overview ? "overview" : "chapters";
+    if (!start) start = b.overview ? "overview" : (!b.ready.length && b.faq ? "faq" : "chapters");
     show(start);
   });
 })();

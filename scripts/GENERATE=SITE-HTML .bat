@@ -35,11 +35,12 @@ echo.
 echo   5^) BOOK OUTLINE
 echo   6^) CHAPTER OUTLINE
 echo   7^) BOOK SYMBOLISM
+echo   9^) READER QUESTIONS (FAQ)
 echo   Q^) Quit
 echo.
 
 set "CHOICE="
-set /p "CHOICE=Enter choice (1-7, Q): "
+set /p "CHOICE=Enter choice (1-7, 9, Q): "
 
 if /i "%CHOICE%"=="Q" goto :EOF
 
@@ -52,6 +53,7 @@ if "%CHOICE%"=="5" set "MODE=BOOKOUTLINE"
 if "%CHOICE%"=="6" set "MODE=CHAPTEROUTLINE"
 if "%CHOICE%"=="7" set "MODE=BOOKSYMBOLISM"
 
+if "%CHOICE%"=="9" set "MODE=BOOKFAQ"
 if "%MODE%"=="" (
   echo.
   echo Invalid choice. Try again.

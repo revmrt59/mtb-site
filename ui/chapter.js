@@ -192,7 +192,7 @@
     }
     var bk = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
     var kq = bk && bk.keyq_ch && bk.keyq_ch[String(CH)];
-    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">Key Questions on ' + esc(title) + " (" + kq.n + ") →</a>";
+    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">Key Decisions on ' + esc(title) + " (" + kq.n + ") →</a>";
     var cards = ov.cards.filter(function (c) { return c.title !== "Chapter Sections"; });
     if (cards.length) {
       html += '<button type="button" class="deeper-btn" aria-expanded="false" aria-controls="deeper">Go deeper into ' + esc(title) + " ▾</button>" +

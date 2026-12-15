@@ -416,6 +416,31 @@ def placeholder_check(data):
     return ["placeholder text (\"Coming soon\") shows to readers: %s. Finish it or remove the chapter from the Library" % where]
 
 
+def visuals_by_book(problems, notes):
+    """Count published visuals per book from data/visuals.json (made by Scripts/build_book_visuals.py).
+    A visual counts on its own book and on every book it is shared with."""
+    path = os.path.join(OUT_DIR, "visuals.json")
+    if not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        problems.append("Visuals: data/visuals.json could not be read (%s)" % e)
+        return {}
+    if data.get("draft_preview"):
+        problems.append("Visuals: data/visuals.json is a DRAFT preview. Run build_book_visuals.py without --draft before pushing")
+    count = {}
+    for v in data.get("visuals", []):
+        for f in (v.get("file"), v.get("full")):
+            if f and not os.path.isfile(os.path.join(SITE_ROOT, f)):
+                problems.append("Visuals: %s is listed but its image is missing: %s" % (v.get("title"), f))
+        for slug in [v.get("book")] + list(v.get("books") or []):
+            if slug:
+                count[slug] = count.get(slug, 0) + 1
+    return count
+
+
 def build_word_popups():
     site = Path(SITE_ROOT)
     bridge = site.parents[1] / 'Scripts' / 'STEP_WordData' / 'site_bridge.py'
@@ -429,6 +454,7 @@ def main():
     notes = []
     lib = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M"), "testaments": []}
     totals = {"chapters": 0, "complete": 0, "books": 0}
+    visual_count = visuals_by_book(problems, notes)
 
     for t_key, t_name, groups in CANON:
         t_out = {"key": t_key, "name": t_name, "groups": []}
@@ -438,6 +464,9 @@ def main():
                 book_dir = os.path.join(BOOKS_DIR, t_key, slug)
                 b = {"slug": slug, "name": name, "chapters": nchap, "ready": [], "overview": False,
                      "resources": False, "special": []}
+                # Visuals tab: only books with at least one published visual (their own or shared with them).
+                if visual_count.get(slug):
+                    b["visuals"] = visual_count[slug]
                 if os.path.isdir(book_dir):
                     bk = os.path.join(book_dir, "000-book")
                     if os.path.isdir(bk):

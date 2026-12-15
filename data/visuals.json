@@ -1,0 +1,23 @@
+{
+ "generated": "2026-12-14 11:52",
+ "draft_preview": false,
+ "visuals": [
+  {
+   "id": "exodus-tabernacle-overview-floor-plan",
+   "file": "assets/visuals/book-visual-exodus-tabernacle-overview-floor-plan.jpg",
+   "full": "assets/visuals/book-visual-exodus-tabernacle-overview-floor-plan-full.jpg",
+   "book": "exodus",
+   "books": [],
+   "category": "Tabernacle",
+   "sublayer": "Overview",
+   "sort": 1,
+   "title": "Tabernacle Floor Plan",
+   "refs": "Exodus 25:22; 26:31–36; 27:9–19; 40:20–33",
+   "caption": "The inner veil marked off the Most Holy Place, where God promised to meet with Moses above the mercy seat (Exodus 25:22; 26:33–34). The high priest brought blood behind that veil on the Day of Atonement, and through the blood of Jesus we can now draw near to God with confidence (Leviticus 16:14–15; Hebrews 10:19–22).",
+   "key": "East to west, the outer court contains the east gate, bronze altar, and bronze laver. Beyond the entrance screen, the Holy Place contains the table of showbread on the north, the golden lampstand on the south, and the incense altar before the inner veil. Beyond the veil, the Most Holy Place contains the ark of the covenant with the mercy seat above it (Exodus 26:33–36; 27:9–18; 40:20–33).",
+   "note": "The plan is schematic. The tent's position within the court, furniture sizes, and spacing are approximate.",
+   "width": 2720,
+   "height": 1530
+  }
+ ]
+}

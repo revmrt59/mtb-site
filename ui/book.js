@@ -1,4 +1,4 @@
-/* Book page: Book Overview, Bible Context, Chapters, Key Decisions, Symbolism, Resources, and any special tab. */
+/* Book page: Book Overview, Bible Context, Chapters, Key Decisions, Symbolism, Visuals, Resources, and any special tab. */
 (function () {
   "use strict";
   var MTB = window.MTB, esc = MTB.esc;
@@ -229,6 +229,225 @@
       panel.innerHTML = html + "</div>";
     }).catch(function () { panel.innerHTML = '<p class="bk-missing">The symbols for this book could not be loaded.</p>'; });
   }
+  /* Visuals tab: Category → Sublayer → item, all labels from data/visuals.json
+     (made from the visuals manifest by Scripts/build_book_visuals.py; filenames are never parsed).
+     A category with one visual opens it directly; so does a sublayer with one item. */
+  var VIS = null;
+  function visualsFor(slug) {
+    if (!VIS) VIS = fetch(MTB.root + "data/visuals.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("404"); return r.json();
+    });
+    return VIS.then(function (d) {
+      return (d.visuals || []).filter(function (v) { return v.book === slug || (v.books || []).indexOf(slug) >= 0; })
+        .sort(function (a, b) { return (a.sort - b.sort) || a.title.localeCompare(b.title); });
+    });
+  }
+  function groupBy(list, key) {
+    var order = [], map = {};
+    list.forEach(function (v) {
+      var k = v[key];
+      if (!map[k]) { map[k] = []; order.push(k); }
+      map[k].push(v);
+    });
+    return order.map(function (k) { return { name: k, items: map[k] }; });
+  }
+  function renderVisuals(b, lib, openId) {
+    panel.innerHTML = '<p class="lede">Loading…</p>';
+    visualsFor(b.slug).then(function (list) {
+      if (!list.length) { panel.innerHTML = '<p class="bk-missing">There are no visuals for ' + esc(b.name) + " yet.</p>"; return; }
+      var by = symBooks(lib), cats = groupBy(list, "category");
+      cats.forEach(function (c) { c.subs = groupBy(c.items, "sublayer"); });
+      panel.innerHTML = '<div class="vis"><p class="vis-intro">Maps, plans, diagrams, and timelines for ' + esc(b.name) +
+        '. Choose a topic, then a visual. Tap any image to enlarge it.</p>' +
+        '<div class="vis-menu" role="group" aria-label="Visual topics">' + cats.map(function (c, i) {
+          return '<button type="button" class="vis-btn vis-cat" data-cat="' + i + '" aria-pressed="false">' + esc(c.name) +
+            '<span class="vis-n">' + c.items.length + "</span></button>";
+        }).join("") + '</div><div class="vis-subs" hidden></div><div class="vis-items" hidden></div><div class="vis-view" aria-live="polite"></div></div>';
+      var root = panel.querySelector(".vis"), subsEl = root.querySelector(".vis-subs"),
+        itemsEl = root.querySelector(".vis-items"), view = root.querySelector(".vis-view");
+      var cur = { cat: -1, sub: -1, id: "" };
+
+      function press(box, sel, attr, val) {
+        Array.prototype.forEach.call(box.querySelectorAll(sel), function (el) { el.setAttribute("aria-pressed", String(el.getAttribute(attr) === String(val))); });
+      }
+      function pickCat(i, quiet) {
+        var c = cats[i];
+        cur.cat = i; cur.sub = -1;
+        press(root.querySelector(".vis-menu"), ".vis-cat", "data-cat", i);
+        // Layer 2 only when a category has something to choose between.
+        if (c.items.length === 1) { subsEl.hidden = true; itemsEl.hidden = true; openVisual(c.items[0], quiet); return; }
+        if (c.subs.length === 1) { subsEl.hidden = true; pickSub(0, quiet); return; }
+        subsEl.innerHTML = c.subs.map(function (s, j) {
+          return '<button type="button" class="vis-btn vis-sub" data-sub="' + j + '" aria-pressed="false">' + esc(s.name) + '<span class="vis-n">' + s.items.length + "</span></button>";
+        }).join("");
+        subsEl.setAttribute("aria-label", c.name + " sections");
+        subsEl.setAttribute("role", "group");
+        subsEl.hidden = false; itemsEl.hidden = true; view.innerHTML = "";
+      }
+      function pickSub(j, quiet) {
+        var s = cats[cur.cat].subs[j];
+        cur.sub = j;
+        press(subsEl, ".vis-sub", "data-sub", j);
+        if (s.items.length === 1) { itemsEl.hidden = true; openVisual(s.items[0], quiet); return; }
+        itemsEl.innerHTML = '<ol class="vis-list" aria-label="' + esc(cats[cur.cat].name + " · " + s.name) + '">' + s.items.map(function (v) {
+          return '<li><button type="button" class="vis-item" data-id="' + esc(v.id) + '" aria-pressed="false">' + esc(v.title) + "</button></li>";
+        }).join("") + "</ol>";
+        itemsEl.hidden = false; view.innerHTML = "";
+      }
+      function openVisual(v, quiet) {
+        cur.id = v.id;
+        press(itemsEl, ".vis-item", "data-id", v.id);
+        var shared = v.book !== b.slug ? MTB.books(lib).filter(function (x) { return x.slug === v.book; })[0] : null;
+        view.innerHTML = '<figure class="vis-fig" id="visual-' + esc(v.id) + '">' +
+          '<figcaption class="vis-head"><span class="vis-crumb">' + esc(v.category) + (v.sublayer && v.sublayer !== v.category ? " · " + esc(v.sublayer) : "") + "</span>" +
+          '<h2 class="vis-title">' + esc(v.title) + (v.draft ? ' <span class="vis-draft">Draft preview</span>' : "") + "</h2>" +
+          (v.refs ? '<p class="vis-refs"><span class="sym-k">Scripture</span> ' + linkList(v.refs, by) + "</p>" : "") + "</figcaption>" +
+          '<button type="button" class="vis-img" data-zoom aria-label="Enlarge ' + esc(v.title) + '">' +
+          '<img src="' + esc(MTB.root + v.file) + '" alt="' + esc(v.caption || v.title) + '"' + (v.width ? ' width="' + v.width + '" height="' + v.height + '"' : "") + ' decoding="async">' +
+          '<span class="vis-expand" aria-hidden="true">⤢ Enlarge</span></button>' +
+          (v.key ? '<div class="vis-text"><h3>Key</h3><p>' + linkProse(v.key, by) + "</p></div>" : "") +
+          (v.caption ? '<div class="vis-text vis-caption"><p>' + linkProse(v.caption, by) + "</p></div>" : "") +
+          (v.note ? '<p class="vis-note">' + linkProse(v.note, by) + "</p>" : "") +
+          (shared ? '<p class="vis-note">Shared from <a href="' + MTB.bookUrl(shared.slug) + '#visuals/' + encodeURIComponent(v.id) + '">' + esc(shared.name) + "</a>.</p>" : "") +
+          "</figure>";
+        view.querySelector("[data-zoom]").addEventListener("click", function () { openZoom(v); });
+        if (history.replaceState) history.replaceState(null, "", "#visuals/" + encodeURIComponent(v.id));
+        if (!quiet) {
+          var top = view.getBoundingClientRect().top + window.pageYOffset - 120;
+          if (top > window.pageYOffset + 40 || top < window.pageYOffset) window.scrollTo({ top: top, behavior: "smooth" });
+        }
+      }
+
+      root.addEventListener("click", function (e) {
+        var btn = e.target.closest(".vis-cat, .vis-sub, .vis-item");
+        if (!btn) return;
+        if (btn.classList.contains("vis-cat")) pickCat(+btn.dataset.cat);
+        else if (btn.classList.contains("vis-sub")) pickSub(+btn.dataset.sub);
+        else openVisual(list.filter(function (v) { return v.id === btn.dataset.id; })[0]);
+      });
+
+      // Open a linked visual (#visuals/<id>); otherwise open the only category, if there is one.
+      var target = openId && list.filter(function (v) { return v.id === openId; })[0];
+      if (target) {
+        var ci = cats.findIndex(function (c) { return c.name === target.category; });
+        pickCat(ci, true);
+        if (cats[ci].items.length > 1) {
+          var sj = cats[ci].subs.findIndex(function (s) { return s.name === target.sublayer; });
+          if (cats[ci].subs.length > 1) pickSub(sj, true);
+          if (cats[ci].subs[sj].items.length > 1) openVisual(target, true);
+        }
+      } else if (cats.length === 1) pickCat(0, true);
+    }).catch(function () { panel.innerHTML = '<p class="bk-missing">The visuals for this book could not be loaded.</p>'; });
+  }
+
+  /* Enlarged view: fits the screen first; tap, pinch, the mouse wheel (with Ctrl), or + / − to zoom;
+     drag or scroll to move around; Full screen for projection. */
+  function openZoom(v) {
+    var ov = document.createElement("div");
+    ov.className = "vis-zoom";
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", v.title);
+    ov.innerHTML = '<div class="vz-bar"><p class="vz-title">' + esc(v.title) + (v.refs ? ' <span>' + esc(v.refs) + "</span>" : "") + "</p>" +
+      '<div class="vz-tools"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit to screen">Fit</button>' +
+      '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+      (document.fullscreenEnabled ? '<button type="button" data-z="fs" aria-label="Full screen">⛶</button>' : "") +
+      '<button type="button" data-z="close" class="vz-close" aria-label="Close">×</button></div></div>' +
+      '<div class="vz-stage"><img src="' + esc(MTB.root + (v.full || v.file)) + '" alt="' + esc(v.caption || v.title) + '" draggable="false"></div>';
+    var stage = ov.querySelector(".vz-stage"), img = stage.querySelector("img"), lastFocus = document.activeElement;
+    var scale = 1, natW = v.width || 0, natH = v.height || 0;
+
+    function fitScale() {
+      if (!natW) return 1;
+      return Math.min(stage.clientWidth / natW, stage.clientHeight / natH);
+    }
+    function apply(s, cx, cy) {
+      var fit = fitScale(), max = Math.max(fit * 6, 1.5);
+      s = Math.min(Math.max(s, fit), max);
+      var r = stage.getBoundingClientRect();
+      if (cx == null) { cx = r.left + stage.clientWidth / 2; cy = r.top + stage.clientHeight / 2; }
+      // Keep the point under the finger or cursor in place while zooming.
+      var px = (stage.scrollLeft + cx - r.left - img.offsetLeft) / (natW * scale),
+        py = (stage.scrollTop + cy - r.top - img.offsetTop) / (natH * scale);
+      scale = s;
+      img.style.width = Math.round(natW * s) + "px"; img.style.height = Math.round(natH * s) + "px";
+      ov.classList.toggle("is-zoomed", s > fit * 1.01);
+      stage.scrollLeft = px * natW * s + img.offsetLeft - (cx - r.left);
+      stage.scrollTop = py * natH * s + img.offsetTop - (cy - r.top);
+    }
+    function fit() { scale = fitScale(); apply(scale); }
+    function start() { if (!natW) { natW = img.naturalWidth; natH = img.naturalHeight; } fit(); }
+
+    function close() {
+      if (document.fullscreenElement) document.exitFullscreen();
+      ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", fit);
+      window.removeEventListener("pointermove", dragMove); window.removeEventListener("pointerup", dragEnd);
+      document.documentElement.classList.remove("vz-lock");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function key(e) {
+      if (e.key === "Escape" && !document.fullscreenElement) close();
+      else if (e.key === "+" || e.key === "=") apply(scale * 1.4);
+      else if (e.key === "-") apply(scale / 1.4);
+      else if (e.key === "0") fit();
+    }
+    ov.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-z]");
+      if (!t) return;
+      var z = t.dataset.z;
+      if (z === "close") close();
+      else if (z === "in") apply(scale * 1.5);
+      else if (z === "out") apply(scale / 1.5);
+      else if (z === "fit") fit();
+      else if (z === "fs") { if (document.fullscreenElement) document.exitFullscreen(); else ov.requestFullscreen().catch(function () {}); }
+    });
+
+    // Tap or click: zoom in where tapped, or back to fit. Mouse drag pans.
+    var drag = null, moved = false;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
+      drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; moved = false;
+    });
+    function dragMove(e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) moved = true;
+      stage.scrollLeft = drag.l - (e.clientX - drag.x); stage.scrollTop = drag.t - (e.clientY - drag.y);
+    }
+    function dragEnd() { drag = null; }
+    window.addEventListener("pointermove", dragMove);
+    window.addEventListener("pointerup", dragEnd);
+    stage.addEventListener("click", function (e) {
+      if (moved) { moved = false; return; }
+      if (e.target !== img) { if (!ov.classList.contains("is-zoomed")) close(); return; }
+      if (ov.classList.contains("is-zoomed")) fit(); else apply(Math.max(Math.min(fitScale() * 3, 1), fitScale() * 1.5), e.clientX, e.clientY);
+    });
+    stage.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault(); apply(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Two-finger pinch (one finger scrolls the enlarged image as usual).
+    var pinch = null;
+    function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    stage.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 2) pinch = { d: dist(e.touches), s: scale };
+    }, { passive: true });
+    stage.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      apply(pinch.s * dist(e.touches) / pinch.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+      moved = true;
+    }, { passive: false });
+    stage.addEventListener("touchend", function (e) { if (e.touches.length < 2) pinch = null; });
+
+    document.addEventListener("keydown", key);
+    window.addEventListener("resize", fit);
+    document.documentElement.classList.add("vz-lock");
+    document.body.appendChild(ov);
+    // Size the image only once the viewer is on the page and the stage has its size.
+    if (natW || (img.complete && img.naturalWidth)) start(); else img.addEventListener("load", start);
+    ov.querySelector(".vz-close").focus();
+  }
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a.sym-ref");
     if (!a) return;
@@ -266,6 +485,7 @@
     if (b.faq) tabs.push({ id: "faq", label: "Reader Questions", path: base + b.faq });
     if (b.keyq) tabs.push({ id: "key-questions", label: "Key Decisions", path: base + b.keyq });
     if (b.symbols) tabs.push({ id: "symbolism", label: "Symbolism", json: base + b.symbols });
+    if (b.visuals) tabs.push({ id: "visuals", label: "Visuals", visuals: true });
     if (b.resources) tabs.push({ id: "resources", label: "Resources", path: base + b.slug + "-0-book-resources.html" });
 
     tabsEl.innerHTML = tabs.map(function (t) {
@@ -305,6 +525,7 @@
       if (history.replaceState) history.replaceState(null, "", "#" + t.id);
       if (t.id === "chapters") { panel.innerHTML = chapters(); return; }
       if (t.json) { renderSymbols(t.json, lib); return; }
+      if (t.visuals) { var open = jumpTo; jumpTo = ""; renderVisuals(b, lib, open); return; }
       if (!t.path) { panel.innerHTML = '<p class="bk-missing">' + esc(t.missing) + "</p>"; return; }
       panel.innerHTML = '<p class="lede">Loading…</p>';
       MTB.loadDoc(t.path).then(function (box) {

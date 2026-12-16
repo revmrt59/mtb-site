@@ -169,12 +169,12 @@ def word_summary(path):
     if not m:
         return "", ""
     block = m.group(1)
-    paras = re.findall(r"<p[^>]*>(.*?)</p>", block, flags=re.S)
-    head = ""
-    if paras:
-        first = _plain(paras[0])
-        head = first.split(" - ")[0].strip().title() if " - " in first else ""
-    body = [p for p in paras[1:] if "ws-summary-label" not in p and _plain(p).lower() != "summary"]
+    paras = re.findall(r"<p\b[^>]*>(.*?)</p>", block, flags=re.S)
+    # Current studies use h1. Older pages put the title in the first paragraph.
+    heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", block, flags=re.S)
+    first = _plain(heading.group(1) if heading else (paras[0] if paras else ""))
+    head = first.split(" - ")[0].strip().title() if " - " in first else ""
+    body = [p for p in (paras if heading else paras[1:]) if _plain(p).lower() != "summary"]
     summary = _plain(body[0]) if body else ""
     if len(summary) > 420:
         cut = summary[:420]

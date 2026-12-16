@@ -1,0 +1,86 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 30</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD confronts Judah’s reliance on Egypt while offering the returning people rest and mercy.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Isaiah 30 belongs to the time when Judah’s leaders sent envoys to Egypt to seek protection against Assyria.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:1–5 — Woe to Those Who Go Down to Egypt</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:6–7 — Treasure Carried to a Useless Ally</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:8–14 — A Rebellious People Who Silence the Prophets</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:15–17 — In Returning and Rest You Shall Be Saved</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:18–22 — The LORD Waits to Be Gracious</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:23–26 — Rain, Plenty, and Healing</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 30:27–33 — The LORD’s Voice Beats Down Assyria</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“For thus says the Lord GOD, the Holy One of Israel: ‘In returning and rest you shall be saved; In quietness and confidence shall be your strength.’” (Isaiah 30:15)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>“Woe to the rebellious children,” says the LORD (30:1). Judah’s leaders make plans without His Spirit and hurry to Egypt “And have not asked My advice” (30:2). They load treasure on donkeys and camels and carry it through dangerous desert to an ally who will do nothing. God gives Egypt a mocking name: Rahab-Hem-Shebeth, Rahab who sits still. Worse, the people tell their prophets, “Speak to us smooth things” (30:10), and want to hear no more of the Holy One. Their sin is like a bulging wall about to collapse.</p>
+<p>God’s offer was simple: “In returning and rest you shall be saved; In quietness and confidence shall be your strength.” But the next words are sad: “But you would not” (30:15). They chose swift horses, and they will flee.</p>
+<p>Yet the LORD does not give up: “Therefore the LORD will wait, that He may be gracious to you” (30:18). He will answer their cry, and they will hear a word behind them: “This is the way, walk in it” (30:21). They will throw away their idols, and God will send rain and heal His people’s wounds. Then His voice will beat down Assyria while His people sing.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="isaiah-3015-woe-to-those-who-go-down-to-egypt">Isaiah 30:1–5 — Woe to Those Who Go Down to Egypt</h2>
+<p>Woe to the rebellious children who make plans without the LORD and go down to Egypt without asking His advice. Pharaoh’s protection will become their shame.</p>
+<h2 id="isaiah-3067-treasure-carried-to-a-useless-ally">Isaiah 30:6–7 — Treasure Carried to a Useless Ally</h2>
+<p>Envoys carry treasure through a dangerous desert to Egypt, a people who cannot help. The LORD calls Egypt Rahab-Hem-Shebeth, a power that sits still.</p>
+<h2 id="isaiah-30814-a-rebellious-people-who-silence-the-prophets">Isaiah 30:8–14 — A Rebellious People Who Silence the Prophets</h2>
+<p>Isaiah writes a lasting witness against a people who tell the prophets to speak smooth things and stop speaking of the Holy One. Their iniquity will be like a bulging wall that suddenly collapses.</p>
+<h2 id="isaiah-301517-in-returning-and-rest-you-shall-be-saved">Isaiah 30:15–17 — In Returning and Rest You Shall Be Saved</h2>
+<p>The Holy One offers salvation in returning and rest and strength in quietness and confidence. But the people refuse and choose to flee on swift horses, so they will be left like a lone pole on a hill.</p>
+<h2 id="isaiah-301822-the-lord-waits-to-be-gracious">Isaiah 30:18–22 — The LORD Waits to Be Gracious</h2>
+<p>The LORD waits to be gracious and will answer the cry of His people in Zion. Their teachers will be seen again, a voice will guide them in the way, and they will throw away their idols.</p>
+<h2 id="isaiah-302326-rain-plenty-and-healing">Isaiah 30:23–26 — Rain, Plenty, and Healing</h2>
+<p>The LORD will send rain, rich harvests, and streams on every hill. The sun will shine sevenfold on the day He binds up His people’s wounds.</p>
+<h2 id="isaiah-302733-the-lords-voice-beats-down-assyria">Isaiah 30:27–33 — The LORD’s Voice Beats Down Assyria</h2>
+<p>The LORD comes from afar in burning anger, and His people sing as at a holy festival. His voice will beat down Assyria, and Tophet has long been prepared for its king.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Isaiah 30 exposes a common temptation: running to visible help before asking God. Judah wanted protection and reassuring words, not the Holy One’s guidance. God’s way of salvation was repentance, rest, and quiet trust, and it is still His way for anxious people.</p>
+<p>The chapter also shows the patience of God. Even after His people refused Him, He waited to be gracious. He promises to guide those who return to Him with a word that says, “This is the way, walk in it,” and to heal what their wandering has wounded.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Help sought apart from God.</strong> Judah goes to Egypt without asking the LORD (30:1–2).</p>
+<p><strong>Refusing the truth.</strong> The people want smooth words, not the Holy One (30:9–11).</p>
+<p><strong>Returning and rest.</strong> Salvation comes through repentance and quiet trust (30:15).</p>
+<p><strong>God waits to be gracious.</strong> The LORD longs to show mercy (30:18–19).</p>
+<p><strong>Guidance and healing.</strong> He leads His people in the way and binds their wounds (30:20–26).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Rahab-Hem-Shebeth (30:7).</strong> A mocking name for Egypt, meaning Rahab who sits still.</p>
+<p><strong>Smooth things (30:10).</strong> Comforting messages that ignore God’s truth.</p>
+<p><strong>Returning and rest (30:15).</strong> Repentance and settled confidence in the Holy One.</p>
+<p><strong>This is the way (30:21).</strong> God’s guiding word for those who turn back to Him.</p>
+<p><strong>Tophet (30:33).</strong> A place of burning, here prepared for the king of Assyria.</p></div></article></div></details></div>
+</section>

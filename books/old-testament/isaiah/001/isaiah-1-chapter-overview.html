@@ -1,0 +1,76 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 1</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD exposes Judah’s rebellion and calls for cleansing that leads to justice and restored Zion.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Isaiah 1 opens the book and dates Isaiah’s ministry to the reigns of Uzziah, Jotham, Ahaz, and Hezekiah. Judah’s land lies wasted, and Jerusalem stands isolated “as a besieged city” (1:8).</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 1:1–9 — The LORD’s Charge Against Rebellious Children</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 1:10–17 — Worship the LORD Will Not Accept</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 1:18–20 — The Offer to Reason Together</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 1:21–23 — The Faithful City Become a Harlot</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 1:24–31 — The LORD Purges and Redeems Zion</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“‘Come now, and let us reason together,’ Says the LORD, ‘Though your sins are like scarlet, They shall be as white as snow; Though they are red like crimson, They shall be as wool.’” (Isaiah 1:18)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The book opens like a courtroom. The LORD calls heaven and earth as witnesses: “I have nourished and brought up children, And they have rebelled against Me” (1:2). An ox knows its owner, but Israel does not know its God. Judah is beaten from head to foot, and only a small remnant left by the LORD’s mercy has kept it from becoming like Sodom.</p>
+<p>The people have not stopped worshiping. The temple courts are crowded with sacrifices, feasts, and prayers. But the LORD refuses it all, because “Your hands are full of blood” (1:15). He calls them to wash, stop doing evil, seek justice, and defend the fatherless and the widow. Then comes the great invitation: “Come now, and let us reason together” (1:18). Scarlet sins can be made white as snow.</p>
+<p>Jerusalem, once the faithful city, has become a harlot. Her leaders love bribes and ignore the weak. So the LORD will turn His hand against her as a refiner purges dross, until she is again called “the city of righteousness, the faithful city” (1:26). Those who repent will be redeemed; those who forsake the LORD will be consumed.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="isaiah-119-the-lords-charge-against-rebellious-children">Isaiah 1:1–9 — The LORD’s Charge Against Rebellious Children</h2>
+<p>The LORD calls heaven and earth to hear His charge against the children He raised who have rebelled against Him. Judah lies wounded and desolate, and only the small remnant the LORD left has kept it from the fate of Sodom and Gomorrah.</p>
+<h2 id="isaiah-11017-worship-the-lord-will-not-accept">Isaiah 1:10–17 — Worship the LORD Will Not Accept</h2>
+<p>The LORD refuses Judah’s sacrifices, feasts, and prayers because their hands are full of blood. He commands them to wash themselves, cease to do evil, seek justice, and defend the fatherless and the widow.</p>
+<h2 id="isaiah-11820-the-offer-to-reason-together">Isaiah 1:18–20 — The Offer to Reason Together</h2>
+<p>The LORD invites Judah to reason with Him and promises that scarlet sins will be made white as snow. The willing and obedient will eat the good of the land, but those who refuse and rebel will be devoured by the sword.</p>
+<h2 id="isaiah-12123-the-faithful-city-become-a-harlot">Isaiah 1:21–23 — The Faithful City Become a Harlot</h2>
+<p>Isaiah laments that the faithful city has become a harlot. Jerusalem’s silver has become dross, and its princes love bribes while the fatherless and the widow go undefended.</p>
+<h2 id="isaiah-12431-the-lord-purges-and-redeems-zion">Isaiah 1:24–31 — The LORD Purges and Redeems Zion</h2>
+<p>The LORD will purge Jerusalem’s dross, restore her judges, and make her the faithful city again. Zion and her penitents will be redeemed, while those who forsake the LORD will be shamed by their idols and burn with no one to quench them.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Isaiah 1 shows that God cares how His people treat others, not only how they worship. He refuses to listen to prayers offered by people whose hands are full of blood (1:15), a deliberate rejection of worship joined to injustice. Yet the same chapter holds out one of the Bible’s clearest offers of grace: sins red like crimson can be made white as wool.</p>
+<p>The chapter also shows that God’s judgment on His people aims at cleansing. He purges dross to restore a faithful city. In Christ, God cleanses a people to belong wholly to Him, “zealous for good works” (Titus 2:14), and that cleansing reaches prayer, conduct, and the way we treat others.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Covenant rebellion.</strong> The LORD’s own children have forsaken Him and provoked the Holy One of Israel (1:2–4).</p>
+<p><strong>A remnant by grace.</strong> Judah survives only because the LORD of hosts left a small remnant (1:9).</p>
+<p><strong>Worship joined to injustice.</strong> The LORD rejects offerings and prayers from hands full of blood (1:11–15).</p>
+<p><strong>The offer of cleansing.</strong> Scarlet sins can be made white as snow for those who return (1:18–19).</p>
+<p><strong>Purging that restores.</strong> The LORD refines Jerusalem to make it the faithful city again (1:25–27).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>The Holy One of Israel (1:4).</strong> Isaiah’s favorite name for God, stressing His perfect holiness and His covenant bond with His people.</p>
+<p><strong>Remnant (1:9).</strong> The few the LORD preserves through judgment by His mercy.</p>
+<p><strong>Sodom and Gomorrah (1:9–10).</strong> Cities destroyed for their wickedness, used here to expose how far Judah has fallen.</p>
+<p><strong>Dross (1:22, 25).</strong> The impurities removed when metal is refined, a picture of the corruption God purges from Jerusalem.</p>
+<p><strong>Terebinth (1:29–30).</strong> A large shade tree linked with idol worship in Judah.</p></div></article></div></details></div>
+</section>

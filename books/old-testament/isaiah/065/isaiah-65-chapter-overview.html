@@ -1,0 +1,86 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 65</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD distinguishes His servants from rebels and promises the joy and peace of renewed creation.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Isaiah 65 is God’s reply to the lament that ends chapter 64.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:1–7 — Hands Stretched Out to a Rebellious People</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:8–10 — A Blessing Preserved for My Servants’ Sake</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:11–12 — Those Who Forsake the LORD</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:13–16 — My Servants Shall Eat, but You Shall Be Hungry</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:17–19 — New Heavens and a New Earth</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:20–23 — Long Life and Labor Not in Vain</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 65:24–25 — Before They Call, I Will Answer</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“For behold, I create new heavens and a new earth; And the former shall not be remembered or come to mind.” (Isaiah 65:17)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The people asked whether God would stay silent. He answers that He has been available all along: “I was sought by those who did not ask for Me” (65:1), and “I have stretched out My hands all day long to a rebellious people” (65:2). They sacrifice in gardens, sit among the graves, and even say, “I am holier than you!” (65:5). God will repay them.</p>
+<p>Yet He will not destroy everyone. Just as people spare a cluster of grapes because there is still good wine in it, “So will I do for My servants’ sake” (65:8). “Behold, My servants shall eat, But you shall be hungry” (65:13).</p>
+<p>Then the LORD announces something breathtaking: “For behold, I create new heavens and a new earth” (65:17). He will make Jerusalem a joy and rejoice over her Himself, and weeping will be heard no more. Isaiah describes it in terms his hearers knew: no more infant deaths, and a death at one hundred counted young, yet the sinner of a hundred years is still accursed (65:20). People will live in the houses they build and eat what they plant, their labor never wasted. The wolf and the lamb will feed together, and nothing will hurt or destroy on His holy mountain.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="isaiah-6517-hands-stretched-out-to-a-rebellious-people">Isaiah 65:1–7 — Hands Stretched Out to a Rebellious People</h2>
+<p>The LORD was found by those who did not seek Him and has held out His hands all day to a rebellious people. They practice idolatry and pride themselves on being holier than others, so He will repay them.</p>
+<h2 id="isaiah-65810-a-blessing-preserved-for-my-servants-sake">Isaiah 65:8–10 — A Blessing Preserved for My Servants’ Sake</h2>
+<p>As grapes are spared because a blessing is in the cluster, the LORD will spare His servants. Jacob’s descendants will inherit His mountains, and the land will become pasture for those who seek Him.</p>
+<h2 id="isaiah-651112-those-who-forsake-the-lord">Isaiah 65:11–12 — Those Who Forsake the LORD</h2>
+<p>Those who forsake the LORD and set tables for the gods of fortune will be destined for the sword. They did not answer when He called.</p>
+<h2 id="isaiah-651316-my-servants-shall-eat-but-you-shall-be-hungry">Isaiah 65:13–16 — My Servants Shall Eat, but You Shall Be Hungry</h2>
+<p>The LORD’s servants will eat, drink, and sing for joy, while those who forsook Him go hungry and wail. His servants will receive a new name, and former troubles will be forgotten.</p>
+<h2 id="isaiah-651719-new-heavens-and-a-new-earth">Isaiah 65:17–19 — New Heavens and a New Earth</h2>
+<p>The LORD will create new heavens and a new earth, and the former things will not be remembered. He will make Jerusalem a joy and rejoice in His people, and weeping will be heard no more.</p>
+<h2 id="isaiah-652023-long-life-and-labor-not-in-vain">Isaiah 65:20–23 — Long Life and Labor Not in Vain</h2>
+<p>Lives will no longer be cut short, and a death at one hundred will count as young, though sinners remain accountable. People will live in the houses they build and enjoy what they plant, and their labor will not be in vain.</p>
+<h2 id="isaiah-652425-before-they-call-i-will-answer">Isaiah 65:24–25 — Before They Call, I Will Answer</h2>
+<p>The LORD will answer before His people call. The wolf and lamb will feed together, and nothing will hurt or destroy in His holy mountain.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Isaiah 65 shows God’s patience and His justice. He holds out His hands all day to rebellious people, yet those who keep refusing Him face real loss, while His servants inherit joy. Paul applies the opening verses to the Gentiles who found God and to Israel’s disobedience (Romans 10:20–21).</p>
+<p>The chapter also gives a vivid picture of the world God is making. Life is full, work is fruitful, prayer is answered, and peace fills creation, while 65:20 still treats sin seriously, and Isaiah does not set out a sequence for the reign and the new creation. Isaiah 25:8 promises that death will be swallowed up, Revelation shows it ending in the new heavens and earth (Revelation 21:4), and believers already share in new creation in Christ (2 Corinthians 5:17).</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>God’s outstretched hands.</strong> The LORD reaches out all day to a rebellious people (65:1–2).</p>
+<p><strong>A preserved remnant.</strong> God spares His servants like a blessing in the cluster (65:8–10).</p>
+<p><strong>Two destinies.</strong> His servants rejoice while those who forsake Him wail (65:13–15).</p>
+<p><strong>New creation.</strong> God creates new heavens, a new earth, and a joyful Jerusalem (65:17–19).</p>
+<p><strong>Fullness of life.</strong> Long life, fruitful labor, answered prayer, and peace, with sin still accountable (65:20–25).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Holier than you (65:5).</strong> The self-righteous pride of those who practice idolatry.</p>
+<p><strong>Gad and Meni (65:11).</strong> Pagan gods of fortune and destiny.</p>
+<p><strong>New heavens and a new earth (65:17).</strong> God’s renewed creation. Isaiah pictures it as long, fruitful life while sin is still judged (65:20), and Isaiah 25:8 and Revelation 21:4 show death itself finally removed.</p>
+<p><strong>Days of a tree (65:22).</strong> A long lifespan, like the life of a great tree.</p>
+<p><strong>Holy mountain (65:25).</strong> Zion, the place of God’s peaceful reign.</p></div></article></div></details></div>
+</section>

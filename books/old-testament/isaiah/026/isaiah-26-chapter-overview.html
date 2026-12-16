@@ -1,0 +1,76 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 26</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD gives peace to those who trust Him and promises life beyond their own failed efforts to save.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Isaiah 26 is a song for “that day” (26:1), continuing the celebration of God’s reign in chapters 24–27.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 26:1–6 — A Strong City and Perfect Peace</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 26:7–11 — Waiting for the LORD’s Judgments</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 26:12–15 — Other Masters Dead; the Nation Increased</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 26:16–18 — In Labor, Yet Bringing Forth Wind</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 26:19–21 — Your Dead Shall Live; Hide Until the Indignation Passes</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“You will keep him in perfect peace, Whose mind is stayed on You, Because he trusts in You.” (Isaiah 26:3)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Judah sings: “We have a strong city; God will appoint salvation for walls and bulwarks” (26:1). The gates open for the faithful, and the LORD gives a precious promise: “You will keep him in perfect peace, Whose mind is stayed on You, Because he trusts in You” (26:3). So the people are urged to trust the LORD forever, for He is everlasting strength. He brings the lofty city down, and the poor walk over its ruins.</p>
+<p>The song becomes a prayer of longing. God’s people wait for Him and desire His name; Isaiah seeks Him in the night and early in the morning. They confess that other masters once ruled them, but those masters are dead and gone. They also admit a painful truth. In their distress they were like a woman in labor, yet “We have, as it were, brought forth wind” (26:18). Their own efforts produced no deliverance.</p>
+<p>Then God answers with resurrection: “Your dead shall live” (26:19). Those who dwell in the dust will wake and sing. Meanwhile He tells His people to hide in their rooms for a little while as He comes out to judge the earth.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="isaiah-2616-a-strong-city-and-perfect-peace">Isaiah 26:1–6 — A Strong City and Perfect Peace</h2>
+<p>Judah sings of a strong city with salvation for its walls. The LORD keeps in perfect peace those whose minds are stayed on Him, and He brings the lofty city down for the poor to trample.</p>
+<h2 id="isaiah-26711-waiting-for-the-lords-judgments">Isaiah 26:7–11 — Waiting for the LORD’s Judgments</h2>
+<p>The LORD levels the path of the righteous, and His people wait for Him, longing for His name day and night. The world learns righteousness through His judgments, but the wicked refuse to learn even when shown grace.</p>
+<h2 id="isaiah-261215-other-masters-dead-the-nation-increased">Isaiah 26:12–15 — Other Masters Dead; the Nation Increased</h2>
+<p>The people confess that the LORD has done all their works and that other masters once ruled them. Those masters are dead and will not rise, while the LORD has increased the nation.</p>
+<h2 id="isaiah-261618-in-labor-yet-bringing-forth-wind">Isaiah 26:16–18 — In Labor, Yet Bringing Forth Wind</h2>
+<p>In distress the people prayed and writhed like a woman in labor, but they gave birth only to wind. Their own efforts brought no deliverance to the earth.</p>
+<h2 id="isaiah-261921-your-dead-shall-live-hide-until-the-indignation-passes">Isaiah 26:19–21 — Your Dead Shall Live; Hide Until the Indignation Passes</h2>
+<p>God promises that His dead will live and those in the dust will wake and sing. He calls His people to hide for a little while as He comes out to punish the earth for its iniquity.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Isaiah 26 points to the source of real peace: a mind steadily fixed on the LORD in trust. Circumstances may be hard and waiting may be long, but those who trust Him are kept by Him.</p>
+<p>The chapter also admits what human effort cannot do. God’s people could not bring about their own deliverance; they brought forth only wind. But God can do what they cannot: raise the dead. This promise of resurrection is secured by Christ, the firstfruits of those who will rise (1 Corinthians 15:20–23).</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Salvation as walls.</strong> God Himself is the city’s security (26:1).</p>
+<p><strong>Perfect peace.</strong> The LORD keeps those whose minds trust in Him (26:3–4).</p>
+<p><strong>Longing for God.</strong> His people desire His name by night and morning (26:8–9).</p>
+<p><strong>Human effort fails.</strong> The people’s labor brings forth only wind (26:17–18).</p>
+<p><strong>Resurrection hope.</strong> God promises that His dead will live (26:19).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Bulwarks (26:1).</strong> Defensive walls; here God’s salvation protects the city.</p>
+<p><strong>Perfect peace (26:3).</strong> Literally peace, peace, a complete and settled peace.</p>
+<p><strong>Stayed (26:3).</strong> Fixed or resting firmly, as a mind leaning on God.</p>
+<p><strong>Other masters (26:13).</strong> Foreign rulers who once dominated Judah.</p>
+<p><strong>Dew of herbs (26:19).</strong> Life-giving morning dew, a picture of God’s power to raise the dead.</p></div></article></div></details></div>
+</section>

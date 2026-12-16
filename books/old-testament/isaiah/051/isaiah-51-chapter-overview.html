@@ -1,0 +1,86 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 51</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD comforts fearful Zion, promises everlasting salvation, and takes away the cup of His anger.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Isaiah 51 speaks to exiles who feel few and powerless.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:1–3 — Look to the Rock From Which You Were Hewn</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:4–6 — My Salvation Will Be Forever</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:7–8 — Do Not Fear the Reproach of Men</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:9–11 — Awake, O Arm of the LORD</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:12–16 — I Am He Who Comforts You</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:17–20 — Jerusalem Has Drunk the Cup of His Fury</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Isaiah 51:21–23 — The Cup Taken From Her Hand</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“For the LORD will comfort Zion, He will comfort all her waste places; He will make her wilderness like Eden, And her desert like the garden of the LORD; Joy and gladness will be found in it, Thanksgiving and the voice of melody.” (Isaiah 51:3)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>Three times the LORD says, “Listen to Me.” First He points His people back to their beginnings: “Look to the rock from which you were hewn” (51:1), to Abraham and Sarah. He called one man and made him many. If He did that, He can surely restore a ruined Zion: “For the LORD will comfort Zion” (51:3), making her desert like Eden. His salvation will outlast the heavens and the earth. Those who carry His law in their hearts need not fear people’s insults, for their mockers will be eaten like wool by the moth.</p>
+<p>Then the people cry, “Awake, awake, put on strength, O arm of the LORD!” (51:9). They remember how He cut down Rahab and made a road through the sea. The LORD answers, “I, even I, am He who comforts you” (51:12). Why fear mortal men who wither like grass and forget the Maker who stretched out the heavens?</p>
+<p>Finally the LORD calls to Jerusalem, who has drunk the cup of His fury to the dregs and staggers with no son to guide her. He pleads her cause and takes the cup of trembling from her hand. Now He will give it to her tormentors.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="isaiah-5113-look-to-the-rock-from-which-you-were-hewn">Isaiah 51:1–3 — Look to the Rock From Which You Were Hewn</h2>
+<p>Those who seek the LORD are told to look to Abraham and Sarah, the rock from which they were cut. The LORD will comfort Zion and make her wilderness like Eden.</p>
+<h2 id="isaiah-5146-my-salvation-will-be-forever">Isaiah 51:4–6 — My Salvation Will Be Forever</h2>
+<p>The LORD’s justice will be a light to the peoples, and distant lands will trust His arm. The heavens and earth will wear out, but His salvation will last forever.</p>
+<h2 id="isaiah-5178-do-not-fear-the-reproach-of-men">Isaiah 51:7–8 — Do Not Fear the Reproach of Men</h2>
+<p>Those who carry God’s law in their hearts need not fear people’s insults. Their mockers will be eaten like wool, but God’s righteousness will endure.</p>
+<h2 id="isaiah-51911-awake-o-arm-of-the-lord">Isaiah 51:9–11 — Awake, O Arm of the LORD</h2>
+<p>The people cry for the arm of the LORD to awake as when He defeated Rahab and opened a road through the sea. The ransomed of the LORD will return to Zion with singing.</p>
+<h2 id="isaiah-511216-i-am-he-who-comforts-you">Isaiah 51:12–16 — I Am He Who Comforts You</h2>
+<p>The LORD declares that He is the One who comforts His people, so they need not fear mortal men. The captive exile will soon be released. The LORD has also put His words in His people’s mouth and says to Zion, “You are My people” (51:16).</p>
+<h2 id="isaiah-511720-jerusalem-has-drunk-the-cup-of-his-fury">Isaiah 51:17–20 — Jerusalem Has Drunk the Cup of His Fury</h2>
+<p>Jerusalem is called to wake and stand, for she has drunk the cup of the LORD’s fury to the dregs. None of her sons can guide her, and they lie fainting in the streets.</p>
+<h2 id="isaiah-512123-the-cup-taken-from-her-hand">Isaiah 51:21–23 — The Cup Taken From Her Hand</h2>
+<p>The Lord who pleads His people’s cause takes the cup of trembling from Jerusalem’s hand. He will give it instead to those who tormented her.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Isaiah 51 gives three reasons not to lose hope. Look back to Abraham, and see what God can do with one person. Look ahead to His salvation, which will outlast the universe. Look up to the Maker, and see how small the threats of mortal people really are.</p>
+<p>The chapter also shows God turning judgment into comfort. Jerusalem drank the cup of His fury, but He took it from her hand. In Christ, God has dealt with the cup of judgment for His people, and He pleads their cause.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Remember your origins.</strong> God made one man, Abraham, into a people (51:1–2).</p>
+<p><strong>Lasting salvation.</strong> Heaven and earth wear out, but His salvation endures (51:6, 8).</p>
+<p><strong>Fear God, not people.</strong> Mockers will fade like moth-eaten wool (51:7–8, 12–13).</p>
+<p><strong>The LORD’s arm.</strong> He defeated Rahab and opened a road through the sea (51:9–11).</p>
+<p><strong>The cup removed.</strong> God takes the cup of fury from Jerusalem’s hand (51:17–23).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Rock and pit (51:1).</strong> Images for Abraham and Sarah, from whom Israel came.</p>
+<p><strong>Eden (51:3).</strong> The garden of God, a picture of restored life and beauty.</p>
+<p><strong>Rahab (51:9).</strong> A poetic name for a sea monster, picturing Egypt defeated at the exodus.</p>
+<p><strong>Ransomed (51:11).</strong> Those set free by God, returning home with joy.</p>
+<p><strong>Cup of trembling (51:17).</strong> An image of God’s judgment that leaves a person staggering.</p></div></article></div></details></div>
+</section>

@@ -22,6 +22,7 @@
 
   var NAV = [
     ["Library", ROOT + "index.html#library"],
+    ["Ask MTB", ROOT + "ask-mtb/"],
     ["Word Studies", ROOT + "word-studies/"],
     ["The King’s Wisdom", ROOT + "wisdom.html"],
     ["The Life of Jesus", ROOT + "loc/life-of-jesus.html"],

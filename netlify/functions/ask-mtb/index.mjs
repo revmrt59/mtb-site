@@ -1,3 +1,4 @@
+import {tools,call} from "./search.mjs";
 import sources from "./sources.mjs";
 
 const protocolVersions = ["2025-11-25", "2025-06-18", "2025-03-26"];
@@ -96,7 +97,7 @@ function handleMessage(message) {
       result = {
         protocolVersion: protocolVersions.includes(requested) ? requested : protocolVersions[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "ask-mtb", version: "0.2.0" },
+        serverInfo: { name: "ask-mtb", version: "0.3.0" },
       };
       break;
     }
@@ -104,11 +105,13 @@ function handleMessage(message) {
       result = {};
       break;
     case "tools/list":
-      result = { tools: [tool] };
+      result = { tools: [tool,...tools] };
       break;
     case "tools/call":
-      if (params?.name !== tool.name) return rpcError(id, -32602, "Unknown tool");
-      result = readSource(params.arguments);
+      if (params?.name === tool.name) { result=readSource(params.arguments); break; }
+      const def=tools.find(t=>t.name===params?.name);
+      if (!def) return rpcError(id, -32602, "Unknown tool");
+      result = call(def,params.arguments);
       break;
     default:
       return rpcError(id, -32601, "Method not found");

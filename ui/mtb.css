@@ -75,7 +75,7 @@ button { font: inherit; }
 .mobile-nav a { display: block; padding: 14px var(--gutter); color: #fff; text-decoration: none; font-weight: 600; border-bottom: 1px solid #23415f; }
 .picker-btn .short { display: none; }
 @media (max-width: 420px) { .picker-btn .long { display: none; } .picker-btn .short { display: inline; } }
-@media (min-width: 860px) {
+@media (min-width: 1120px) {
   .topnav { display: flex; }
   .menu-btn, .mobile-nav, .mobile-nav.open { display: none; }
 }

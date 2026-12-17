@@ -1,8 +1,8 @@
-MTB site build - 2026-12-16 11:38
+MTB site build - 2026-12-16 19:47
 
-Ready: 277 chapters in 20 books (66 complete with all core layers).
+Ready: 277 chapters in 20 books (67 complete with all core layers).
 
-NEEDS ATTENTION (33)
+NEEDS ATTENTION (32)
   - Exodus 1–5, 17: missing study, hearing, reflections
   - Exodus 6, 13, 15–16, 22–23, 25, 28, 36, 40: missing hearing
   - Exodus 7–10, 12, 14, 18–19, 21, 24, 26–27, 29–30, 32–35, 37–39: missing hearing, reflections
@@ -12,11 +12,10 @@ NEEDS ATTENTION (33)
   - 1 Samuel 3: missing study, hearing, reflections
   - 1 Samuel 4–5: missing study
   - 1 Chronicles 1: missing study, hearing, reflections
-  - 1 Chronicles: has ready chapters but no Book Overview
   - Psalms 1–19, 21–22, 24–48, 58, 119: missing study, hearing, reflections
   - Psalms 20: missing hearing, reflections
-  - Psalms 23, 117: missing study
   - Psalms 52, 70: missing study, hearing
+  - Psalms 117: missing study
   - Psalms: has ready chapters but no Book Overview
   - Proverbs 1–14, 16–31: missing study, hearing, reflections
   - Proverbs 15: missing hearing, reflections
@@ -24,8 +23,8 @@ NEEDS ATTENTION (33)
   - Isaiah 48, 61: missing overview
   - Obadiah 1: missing hearing
   - Haggai 1–2: missing overview, hearing, reflections
-  - Matthew 1, 7, 9, 12, 14–19, 22–28: missing study, hearing, reflections
-  - Matthew 2–6, 8, 10–11, 13, 20–21: missing hearing, reflections
+  - Matthew 1–8, 10–14, 16–28: missing hearing, reflections
+  - Matthew 9, 15: missing study, hearing, reflections
   - Colossians 1–4: missing hearing, reflections
   - Philemon 1: missing hearing
   - 2 Timothy 1–4: missing hearing, reflections

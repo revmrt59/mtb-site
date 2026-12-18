@@ -88,22 +88,22 @@
   /* ---------- Reflections list ---------- */
   function reflList(items, key) {
     if (!items || !items.length) return "";
-    var f = reflFilter[key] || "All", cats = ["All"];
+    var f = reflFilter[key] || "Todas", cats = ["Todas"];
     items.forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
     var html = "";
     if (cats.length > 2 && items.length > 3) {
-      html += '<div class="filters" role="group" aria-label="Show reflections">' + cats.map(function (c) {
+      html += '<div class="filters" role="group" aria-label="Mostrar reflexiones">' + cats.map(function (c) {
         return '<button type="button" class="filt" data-filter="' + esc(key) + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c) + "</button>";
       }).join("") + "</div>";
     }
     items.forEach(function (r, i) {
-      if (f !== "All" && r.cat !== f) return;
+      if (f !== "Todas" && r.cat !== f) return;
       var id = key + "-" + i, o = !!reflOpen[id];
       html += '<div class="refl' + (o ? " open" : "") + '">' +
         '<button type="button" data-refl="' + esc(id) + '" aria-expanded="' + o + '"><span class="r-main"><span class="r-top">' +
         (r.cat ? '<span class="tag">' + esc(r.cat) + "</span>" : "") + '<span class="r-title">' + esc(r.title) + "</span></span>" +
         '<span class="r-q">' + esc(r.q || "") + "</span></span>" +
-        '<span class="r-cue">' + (o ? "Cerrar ▴" : "Read ▾") + "</span></button>" +
+        '<span class="r-cue">' + (o ? "Cerrar ▴" : "Leer ▾") + "</span></button>" +
         '<div class="r-body prose"' + (o ? "" : " hidden") + ">" + r.html + "</div></div>";
     });
     return html;
@@ -122,10 +122,10 @@
       var all = !!hearAll[n], shown = all ? v.hearing : v.hearing.slice(0, 1), more = v.hearing.length - 1;
       html += '<div class="lc hear"><h3>Escuchar la voz de Dios</h3>' + shown.map(function (p) {
         return '<div class="pair">' + (p.observe ? '<div class="obs">' + p.observe + "</div>" : "") + (p.hear ? '<div class="hr">' + p.hear + "</div>" : "") + "</div>";
-      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + (all ? "Show less" : "Keep listening (" + more + " more)") + "</button>" : "") + "</div>";
+      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + (all ? "Mostrar menos" : "Seguir escuchando (" + more + " más)") + "</button>" : "") + "</div>";
     }
     if (settings.refl && v.reflections && v.reflections.length) {
-      html += '<div class="lc"><h3>Reflections · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
+      html += '<div class="lc"><h3>Reflexiones · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
     }
     if (settings.notes && v.notes) html += '<div class="lc notes"><h3>Notas de estudio</h3><div class="prose">' + v.notes + "</div></div>";
     if (!html) {
@@ -137,6 +137,7 @@
 
   /* ---------- Page ---------- */
   function renderHead(lib) {
+    document.getElementById("english-edition").href = "/chapter.html?book="+encodeURIComponent(SLUG)+"&c="+CH;
     var title = bookTitle(D.book) + " " + CH;
     document.title = title + " · Mastering the Bible";
     var flat = [];
@@ -149,14 +150,14 @@
     var html = '<nav class="crumbs" aria-label="Navegación"><a href="index.html#library">Biblioteca</a><span aria-hidden="true">›</span>' +
       '<a href="' + MTB.bookUrl(SLUG) + '">' + esc(D.book) + '</a><span aria-hidden="true">›</span><span>Capítulo ' + CH + "</span></nav>" +
       '<div class="ch-titlebar"><h1 id="ch-title">' + esc(title) + '</h1><div class="ch-step">' +
-      (prev ? '<a href="' + MTB.chapterUrl(prev.slug, prev.n) + '" aria-label="Anterior: ' + esc(bookTitle(prev.name) + " " + prev.n) + '">‹ Anterior</a>' : "<span>‹ Anterior</span>") +
-      (next ? '<a href="' + MTB.chapterUrl(next.slug, next.n) + '" aria-label="Siguiente: ' + esc(bookTitle(next.name) + " " + next.n) + '">Siguiente ›</a>' : "<span>Siguiente ›</span>") +
+      (prev ? '<a href="' + MTB.chapterUrl(prev.slug, prev.n) + '" aria-label="Anterior: ' + esc(bookTitle(prev.name) + " " + prev.n) + '">‹ Anterior</a>' : "") +
+      (next ? '<a href="' + MTB.chapterUrl(next.slug, next.n) + '" aria-label="Siguiente: ' + esc(bookTitle(next.name) + " " + next.n) + '">Siguiente ›</a>' : "") +
       "</div></div>";
     if (D.focus) html += '<div class="ch-main-idea">'+esc(D.focus)+'</div>';
     if (g["main idea"]) html += '<div class="ch-main-idea">' + g["main idea"].replace(/<\/?p>/g, "") + "</div>";
     var glance = "";
-    if (g["setting"]) glance += "<div><b>Setting</b><div>" + g["setting"] + "</div></div>";
-    if (g["key verse"]) glance += '<div class="key"><b>Key verse</b>' + g["key verse"] + "</div>";
+    if (g["setting"]) glance += "<div><b>Contexto</b><div>" + g["setting"] + "</div></div>";
+    if (g["key verse"]) glance += '<div class="key"><b>Versículo clave</b>' + g["key verse"] + "</div>";
     if (glance) html += '<div class="ch-glance">' + glance + "</div>";
     if (D.sections.length > 1) {
       html += '<nav class="outline" aria-label="Bosquejo del capítulo">' + D.sections.map(function (s) {
@@ -204,15 +205,13 @@
         '<span>Capas</span><span class="rb-count" title="' + on + " de las " + avail.length + ' capas de estudio disponibles. Seleccione las que desea ver.">' + on + " activas</span></button>" +
       '<label class="sr-only" for="tr-sel">Versión</label><select class="rb-sel" id="tr-sel">' +
         TRANSLATIONS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === settings.tr ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select>" +
-      '<button type="button" class="rb-btn rb-ws" data-layer="ws" aria-pressed="' + (!!settings.ws && nk) + '"' + (nk ? "" : ' disabled title="Word-study underlines are available in the NKJV"') +
-        ' aria-label="Word-study underlines"><span class="rb-u" aria-hidden="true">ab</span><span class="rb-long">Word studies</span></button>' +
       '<span class="rb-grow"></span>' +
       '<button type="button" class="rb-btn" id="open-all">' + (allOpen() ? "Cerrar todo" : "Abrir todo") + "</button>" +
       "</div>" +
       '<div class="rb-panel" id="rb-panel" role="group" aria-label="Capas"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
         '<p class="rb-panel-title">Al abrir un versículo, mostrar</p>' +
         LAYERS.map(function (l) {
-          if (avail.indexOf(l) < 0) return '<button type="button" class="tog tog-none" disabled title="Aún no disponible en este capítulo">' + l[1] + '<span class="sr-only"> (aún no disponible en este capítulo)</span></button>';
+          if (avail.indexOf(l) < 0) return "";
           return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + l[1] + "</button>";
         }).join("") +
         '<button type="button" class="rb-done" id="rb-done">Listo</button>' +
@@ -243,8 +242,8 @@
           (s.groups || []).forEach(function (gr, gi) {
             var gk = "s" + s.start + "-" + gi, go = !!groupOpen[gk];
             html += '<div class="sec-refl' + (go ? " open" : "") + '"><button type="button" class="grp-btn" data-group="' + gk + '" aria-expanded="' + go + '">' +
-              '<span class="grp-title">Reflect on ' + esc(bookTitle(D.book)) + " " + CH + ":" + esc(gr.range) + '</span> <span class="grp-count">· ' + gr.items.length + (gr.items.length === 1 ? " reflection" : " reflections") + "</span> " +
-              '<span class="grp-cue">' + (go ? "Cerrar ▴" : "Open ▾") + "</span></button>" +
+              '<span class="grp-title">Reflexiones sobre ' + esc(bookTitle(D.book)) + " " + CH + ":" + esc(gr.range) + '</span> <span class="grp-count">· ' + gr.items.length + (gr.items.length === 1 ? " reflexión" : " reflexiones") + "</span> " +
+              '<span class="grp-cue">' + (go ? "Cerrar ▴" : "Abrir ▾") + "</span></button>" +
               (go ? '<div class="grp-body">' + reflList(gr.items, gk) + "</div>" : "") + "</div>";
           });
         }
@@ -253,8 +252,8 @@
       if (settings.refl && D.whole && D.whole.length) {
         var wo = !!groupOpen.whole;
         html += '<section class="whole' + (wo ? " open" : "") + '" aria-labelledby="whole-h"><button type="button" class="grp-btn" data-group="whole" aria-expanded="' + wo + '">' +
-          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":1–" + D.verseCount + " · " + D.whole.length + ' reflections</span><span class="grp-h2" id="whole-h">' + (D.book === "Psalms" ? "Reflect on the Whole Psalm" : "Reflect on the Whole Chapter") + "</span></span>" +
-          '<span class="grp-cue">' + (wo ? "Cerrar ▴" : "Open ▾") + "</span></button>" +
+          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":1–" + D.verseCount + " · " + D.whole.length + ' reflexiones</span><span class="grp-h2" id="whole-h">' + (D.book === "Salmos" ? "Reflexiones sobre todo el salmo" : "Reflexiones sobre todo el capítulo") + "</span></span>" +
+          '<span class="grp-cue">' + (wo ? "Cerrar ▴" : "Abrir ▾") + "</span></button>" +
           (wo ? '<div class="grp-body">' + reflList(D.whole, "whole") + "</div>" : "") + "</section>";
       }
       if (settings.culture && D.culture && D.culture.length) {
@@ -266,7 +265,8 @@
       }
       html += copyNotice();
       var nav = PAGE.nav;
-      html += '<nav class="ch-foot" aria-label="Chapters">' +
+      if (D.closing && settings.refl) html += '<section class="prose">'+D.closing+'</section>';
+      html += '<nav class="ch-foot" aria-label="Capítulos">' +
         (nav.prev ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.prev.slug, nav.prev.n) + '">‹ ' + esc(bookTitle(nav.prev.name) + " " + nav.prev.n) + "</a>" : "<span></span>") +
         (nav.next ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.next.slug, nav.next.n) + '">' + esc(bookTitle(nav.next.name) + " " + nav.next.n) + " ›</a>" : "") + "</nav>";
       var y = window.scrollY;

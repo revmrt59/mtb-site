@@ -110,6 +110,11 @@
       if (ready[ps].includes(23)) {
         $("#start-link").href = chapterUrl("psalms",23);
         $(".feature").hidden = false;
+        fetch("/es/assets/js/bibles-json/rvr60/psalms.json").then(r=>r.json()).then(data=>{
+          const verse=data.chapters["23"]["1"];
+          if (!verse) throw Error("missing");
+          $("#opening-verse").textContent=verse;
+        }).catch(()=>{$(".f-verse").hidden=true;});
       }
       setupPicker(ready);
     }

@@ -1,4 +1,4 @@
-// Spanish reviewer homepage. Only link translated chapters after publication.
+// Show only published entries from the Spanish inventory.
 (function () {
   "use strict";
   const books = [["Génesis","genesis",50],
@@ -76,86 +76,112 @@
   }
   menu.onclick = () => toggle(!mobile.classList.contains("open"));
   mobile.onclick = () => toggle(false);
-  const notice = $("#notice"), picker = $(".picker"), body = $(".pk-body"), back = $(".pk-back");
-  function original(title,href) {
-    $("#resource-title").textContent = title;
-    $("#original").href = href;
-    notice.showModal();
-  }
-  $("#notice button").onclick = () => notice.close();
-  document.querySelectorAll("[data-original]").forEach(a => {
-    a.onclick = e => {
-      e.preventDefault();
-      original(a.closest(".feature") ? "Salmo 23" : a.textContent.replace(" →",""),a.href);
-    };
-  });
-  for (const dialog of [notice,picker]) {
-    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-  }
+  const picker = $(".picker"), body = $(".pk-body"), back = $(".pk-back");
   $(".pk-icon").onclick = () => picker.close();
-  function list(nt) {
-    return groups.map(([start,title],i) => {
-      if ((start >= 39) !== nt) return "";
-      const rows = books.slice(start,groups[i+1]?.[0] ?? books.length).map(([name],j) =>
-        '<button type="button" class="pk-book" data-book="'+(start+j)+'">'+name+'</button>').join("");
-      return '<div class="pk-group"><h3>'+title+'</h3><div class="pk-books">'+rows+'</div></div>';
-    }).join("");
+  picker.onclick = e => { if (e.target === picker) picker.close(); };
+  const state = $("#edition-state");
+  const chapterUrl = (slug,n) => "/es/chapter.html?book="+slug+"&c="+n;
+  function published(lib) {
+    if (!Array.isArray(lib.books)) throw Error("Invalid inventory");
+    const ready = books.map(([,slug,count]) => {
+      const book = lib.books.find(b => b?.slug === slug);
+      if (!Array.isArray(book?.ready)) return [];
+      return [...new Set(book.ready.map(r => Number(r?.n))
+        .filter(n => Number.isInteger(n) && n >= 1 && n <= count))].sort((a,b) => a-b);
+    });
+    const pages = new Set(Array.isArray(lib.pages) ? lib.pages : []);
+    return {ready,pages};
   }
-  const tabs = [...document.querySelectorAll(".tab")];
-  function select(tab) {
-    tabs.forEach(t => t.setAttribute("aria-selected",String(t === tab)));
-    $("#lib-panel").setAttribute("aria-labelledby",tab.id);
-    $("#lib-panel").innerHTML = list(tab.id === "tab-nt");
-  }
-  tabs.forEach(tab => {
-    tab.onclick = () => select(tab);
-    tab.onkeydown = e => {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        const other = tabs.find(t => t !== tab);
-        other.focus(); select(other);
+  function render(lib) {
+    const {ready,pages} = published(lib);
+    // Only exact, known Spanish routes can become clickable.
+    document.querySelectorAll("[data-page]").forEach(a => {
+      if (!pages.has(a.dataset.page)) return;
+      a.href = a.dataset.page;
+      a.hidden = false;
+      const section = a.closest("section");
+      if (section) section.hidden = false;
+    });
+    const total = ready.flat().length;
+    if (total) {
+      document.querySelectorAll("[data-library],[data-open-picker],#library").forEach(el => el.hidden = false);
+      $("#lib-summary").textContent = total === 1 ? "1 capítulo disponible" : total+" capítulos disponibles";
+      const ps = books.findIndex(b => b[1] === "psalms");
+      if (ready[ps].includes(23)) {
+        $("#start-link").href = chapterUrl("psalms",23);
+        $(".feature").hidden = false;
       }
-    };
-  });
-  select(tabs[0]);
-  let inventory;
-  async function showBook(index) {
-    const [name,slug,count] = books[index];
-    $("#pk-title").textContent = name;
-    back.hidden = false;
-    body.textContent = "Consultando la biblioteca…";
-    if (!picker.open) picker.showModal();
-    body.scrollTop = picker.scrollTop = 0;
-    try {
-      inventory ||= fetch("/data/library.json",{cache:"no-cache"}).then(r => {
-        if (!r.ok) throw Error("library");
-        return r.json();
-      }).then(lib => lib.testaments.flatMap(t => t.groups.flatMap(g => g.books)));
-      const book = (await inventory).find(b => b.slug === slug);
-      if (!picker.open || back.hidden || $("#pk-title").textContent !== name) return;
-      const ready = book.ready.map(r => Number(r.n)).filter(n => Number.isInteger(n) && n >= 1 && n <= count);
-      body.innerHTML = ready.length ? '<p class="lede">Estos capítulos están disponibles por ahora solo en inglés.</p><div class="pk-chapters">'+
-        ready.map(n => '<a class="chip" hreflang="en" aria-label="'+name+' '+n+' en inglés" href="/chapter.html?book='+slug+'&amp;c='+n+'">'+n+'</a>').join("")+'</div>'
-        : '<p class="lede">Los estudios de este libro aún no están disponibles.</p>';
-      (body.querySelector(".chip") || back).focus({preventScroll:true});
-    } catch {
-      inventory = null;
-      if (!back.hidden) body.textContent = "No se pudo cargar la biblioteca. Vuelve a intentarlo.";
+      setupPicker(ready);
     }
+    menu.hidden = $(".topnav").hidden = !$(".topnav a:not([hidden])");
+    $("main").hidden = !$("main section:not([hidden])");
+    state.hidden = !!document.querySelector("[data-page]:not([hidden])") || total > 0;
+    state.textContent = "Estamos preparando los primeros estudios en español.";
+    if (total && location.hash === "#library") $("#library").scrollIntoView();
   }
-  function allBooks() {
-    back.hidden = true;
-    $("#pk-title").textContent = "Elegir un pasaje";
-    body.innerHTML = '<p class="lede">Elige un libro y luego un capítulo.</p><div class="pk-cols">'+
-      tabs.map((tab,i) => '<section><h3 class="pk-test">'+tab.textContent+'</h3>'+list(i===1)+'</section>').join("")+'</div>';
-    if (!picker.open) picker.showModal();
-    $(".pk-icon").focus();
-    body.scrollTop = picker.scrollTop = 0;
+  function setupPicker(ready) {
+    function list(nt) {
+      return groups.map(([start,title],i) => {
+        if ((start >= 39) !== nt) return "";
+        const rows = books.slice(start,groups[i+1]?.[0] ?? books.length).map(([name],j) => !ready[start+j].length ? "" :
+          '<button type="button" class="pk-book" data-book="'+(start+j)+'">'+name+'</button>').join("");
+        if (!rows) return "";
+        return '<div class="pk-group"><h3>'+title+'</h3><div class="pk-books">'+rows+'</div></div>';
+      }).join("");
+    }
+    const tabs = [...document.querySelectorAll(".tab")].filter(tab => {
+      tab.hidden = !list(tab.id === "tab-nt");
+      return !tab.hidden;
+    });
+    function select(tab) {
+      tabs.forEach(t => t.setAttribute("aria-selected",String(t === tab)));
+      $("#lib-panel").setAttribute("aria-labelledby",tab.id);
+      $("#lib-panel").innerHTML = list(tab.id === "tab-nt");
+    }
+    tabs.forEach(tab => {
+      tab.onclick = () => select(tab);
+      tab.onkeydown = e => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const other = tabs.find(t => t !== tab);
+          if (!other) return;
+          other.focus(); select(other);
+        }
+      };
+    });
+    select(tabs[0]);
+    function showBook(index) {
+      if (!ready[index]?.length) return;
+      const [name,slug] = books[index];
+      $("#pk-title").textContent = name;
+      back.hidden = false;
+      body.innerHTML = '<div class="pk-chapters">'+ready[index].map(n =>
+        '<a class="chip" aria-label="'+name+' '+n+'" href="'+chapterUrl(slug,n)+'">'+n+'</a>').join("")+'</div>';
+      if (!picker.open) picker.showModal();
+      body.querySelector(".chip").focus({preventScroll:true});
+      body.scrollTop = picker.scrollTop = 0;
+    }
+    function allBooks() {
+      back.hidden = true;
+      $("#pk-title").textContent = "Elegir un pasaje";
+      body.innerHTML = '<p class="lede">Elige un libro y luego un capítulo.</p><div class="pk-cols">'+
+        tabs.map((tab,i) => '<section><h3 class="pk-test">'+tab.textContent+'</h3>'+list(tab.id === "tab-nt")+'</section>').join("")+'</div>';
+      if (!picker.open) picker.showModal();
+      $(".pk-icon").focus();
+      body.scrollTop = picker.scrollTop = 0;
+    }
+    back.onclick = allBooks;
+    document.addEventListener("click",e => {
+      const book = e.target.closest("[data-book]");
+      if (book) showBook(Number(book.dataset.book));
+      if (e.target.closest("[data-open-picker]")) { toggle(false); allBooks(); }
+    });
   }
-  back.onclick = allBooks;
-  document.addEventListener("click",e => {
-    const book = e.target.closest("[data-book]");
-    if (book) showBook(Number(book.dataset.book));
-    if (e.target.closest("[data-open-picker]")) { toggle(false); allBooks(); }
+  fetch("/es/data/library.json",{cache:"no-cache"}).then(r => {
+    if (!r.ok) throw Error("library");
+    return r.json();
+  }).then(render).catch(() => {
+    state.hidden = false;
+    state.textContent = "No se pudo cargar la biblioteca. Vuelve a intentarlo.";
   });
 })();

@@ -3,32 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mtb-root" content="/es/">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Biblioteca en español | Mastering the Bible</title>
-<link rel="stylesheet" href="/ui/mtb.css">
-<link rel="stylesheet" href="/es/lectura.css">
+<title>Mastering the Bible en español</title>
+<meta name="description" content="Estudios bíblicos capítulo por capítulo para entender la Palabra de Dios y escuchar su voz.">
+<link rel="icon" href="/assets/images/favicon.ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/ui/mtb.css?v=20261216194722">
 <style>
 .mtb-editions { display:flex; justify-content:flex-end; align-items:center; padding:4px max(12px,calc((100% - 1120px)/2)); background:#f4f7fa; border-bottom:1px solid #d5dfe8; font:600 16px/1.25 "Source Sans 3",sans-serif }
 .mtb-editions a { padding:9px 16px; color:#173a5e; border-radius:5px; text-decoration:underline; text-underline-offset:3px }
 .mtb-editions a[aria-current] { background:#173a5e; color:white; text-decoration:none }
 .mtb-editions a:hover { text-decoration:underline }
 .mtb-editions a:focus-visible { outline:3px solid #ae6912; outline-offset:1px }
+.topbar .wrap {max-width:1240px}
+.topnav {gap:14px;align-items:center}
+.topnav a {line-height:1.25}
+#library {scroll-margin-top:84px}
+@media(max-width:520px){.picker-btn .long{display:none}.picker-btn .short{display:inline}.brand{font-size:17px}.picker-btn{padding:0 9px}}
+@media(max-width:365px){.picker-btn svg{display:none}.topbar .wrap{gap:6px}}
+#notice {margin:auto;max-width:min(480px,92vw);border:none;color:var(--ink);border-radius:16px;padding:24px}
+#notice::backdrop {background:rgb(10 29 49 / .6)}
+#notice h2 {font:700 26px/1.2 var(--serif);color:var(--navy)}
+#notice p {margin:1em 0}
+#notice .btn {margin:4px 0}
 </style>
 </head>
 <body>
-<header class="mast"><div class="inside"><a href="/es/">Mastering the Bible</a><span>Español · Edición de prueba</span></div></header>
+<header id="mtb-top" class="topbar">
+<div class="wrap">
+<a class="brand" href="/es/">Mastering the Bible</a>
+<nav class="topnav" aria-label="Principal"><a href="#library">Biblioteca</a>
+<a href="/ask-mtb/" data-original>Pregunta a MTB</a>
+<a href="/word-studies/" data-original>Estudios de palabras</a>
+<a href="/wisdom.html" data-original>La sabiduría del Rey</a>
+<a href="/loc/life-of-jesus.html" data-original>La vida de Jesús</a>
+<a href="/about.html" data-original>Acerca de MTB</a></nav>
+<button type="button" class="picker-btn" data-open-picker aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C2 4.7 2.7 4 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span class="long">Elegir un pasaje</span><span class="short">Libros</span></button>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="mtb-mobile-nav" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<nav class="mobile-nav" id="mtb-mobile-nav" aria-label="Principal"><a href="#library">Biblioteca</a>
+<a href="/ask-mtb/" data-original>Pregunta a MTB</a>
+<a href="/word-studies/" data-original>Estudios de palabras</a>
+<a href="/wisdom.html" data-original>La sabiduría del Rey</a>
+<a href="/loc/life-of-jesus.html" data-original>La vida de Jesús</a>
+<a href="/about.html" data-original>Acerca de MTB</a></nav>
+</header>
 <nav class="mtb-editions" aria-label="Idioma">
   <a href="/" lang="en" hreflang="en" rel="nofollow">English</a>
   <a href="/es/" lang="es" hreflang="es" rel="nofollow" aria-current="page">Español</a>
 </nav>
-<main id="biblioteca">
-<div class="banner"><small>Biblioteca de estudio</small><h1>Estudios bíblicos en español</h1></div>
-<section class="shelf" id="library"><h2>Salmos</h2>
-<!-- LIST -->
-<p>Estamos preparando los primeros materiales para su revisión.</p>
-<!-- END -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Mastering the Bible</h1>
+    <p class="tag">Ayudamos a las personas a escuchar la voz de Dios</p>
+    <p class="intro">Estudios capítulo por capítulo para ayudarte a entender con precisión el texto bíblico, descubrir lo que podrías pasar por alto y encontrar el Espíritu y la vida en la Palabra de Dios.</p>
+    <button type="button" class="btn btn-light btn-big" data-open-picker>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C2 4.7 2.7 4 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+      Elegir un libro y un capítulo
+    </button>
+  </div>
 </section>
+
+<main class="wrap home-main">
+
+  <section class="feature" aria-labelledby="start-h">
+    <div class="f-text">
+      <div class="eyebrow">Empieza aquí</div>
+      <h2 class="h2" id="start-h">Salmo 23</h2>
+      <p>David reconoce al SEÑOR como su Pastor, que provee para él, lo acompaña aun en el valle más oscuro y lo recibe como invitado de honor en su casa para toda la vida.</p>
+      <a class="btn" data-original href="/chapter.html?book=psalms&amp;c=23">Abrir el estudio →</a>
+    </div>
+    <div class="f-verse">
+      <span>El Señor me cuida como un pastor.</span>
+      <span>Con él tengo lo que necesito.</span>
+      <small>Salmo 23:1 · Paráfrasis</small>
+    </div>
+  </section>
+
+  <section id="library" tabindex="-1" aria-labelledby="lib-h">
+    <div class="lib-head">
+      <div>
+        <h2 class="h2" id="lib-h">La biblioteca</h2>
+        <p class="lede" id="lib-summary">Los primeros estudios en español están en preparación.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Testamento">
+      <button type="button" class="tab" role="tab" id="tab-ot" aria-selected="true" aria-controls="lib-panel" data-t="old-testament">Antiguo Testamento</button>
+      <button type="button" class="tab" role="tab" id="tab-nt" aria-selected="false" aria-controls="lib-panel" data-t="new-testament">Nuevo Testamento</button>
+    </div>
+    <div id="lib-panel" role="tabpanel" aria-labelledby="tab-ot"></div>
+  </section>
+
+  <section aria-labelledby="layers-h">
+    <h2 class="h2" id="layers-h">Qué encontrarás en cada capítulo</h2>
+    <p class="lede" style="margin-top:6px">No hace falta leer todas las secciones cada vez. Empieza por lo que necesites.</p>
+    <div class="layers">
+      <div class="layer"><b>1</b><strong>Escritura</strong><span>El capítulo en la traducción que elijas, con estudios de palabras al alcance de la mano.</span></div>
+      <div class="layer"><b>2</b><strong>Panorama</strong><span>La idea central, el contexto y el desarrollo del capítulo antes de leerlo.</span></div>
+      <div class="layer"><b>3</b><strong>Estudio</strong><span>Versículo por versículo, con su significado, una explicación detallada y notas de estudio.</span></div>
+      <div class="layer"><b>4</b><strong>Escuchar a Dios</strong><span>Qué observar en cada versículo y qué podría estar diciéndote Dios.</span></div>
+      <div class="layer"><b>5</b><strong>Reflexiones</strong><span>Verdades fundamentales, perspectivas, Cristo y la vida, y preguntas para meditar y compartir.</span></div>
+      <div class="layer"><b>6</b><strong>Cultura</strong><span>Cómo se relaciona el capítulo con la cultura de nuestra iglesia y cómo vivir esos valores.</span></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ws-h">
+    <div>
+      <h2 id="ws-h">Estudios de palabras</h2>
+      <p>Estudios de palabras hebreas y griegas. Busca por número de Strong, palabra en inglés, transliteración o versículo.</p>
+    </div>
+    <a class="btn btn-light" data-original href="/word-studies/">Explorar los estudios de palabras →</a>
+  </section>
+
+  <section aria-labelledby="about-h">
+    <div class="lib-head">
+      <h2 class="h2" id="about-h">Acerca de Mastering the Bible</h2>
+    </div>
+    <a class="btn btn-outline" data-original href="/doc.html?p=about%2Fabout-tenets-of-faith.html">Principios de fe</a>
+  </section>
 </main>
-<footer class="inside"><span>Mastering the Bible · Edición de prueba</span><a href="/" lang="en">English edition</a></footer>
+
+<footer id="mtb-foot" class="footer"><div class="wrap">
+<a href="/about.html#mtb" data-original>Acerca de Mastering the Bible</a>
+<a href="/about.html#bible" data-original>Acerca de la Biblia</a>
+<a href="/loc/life-of-jesus.html" data-original>La vida de Jesús</a>
+<a href="/resources/" data-original>Recursos</a>
+<a href="/ask-mtb/support.html" data-original>Ayuda de Pregunta a MTB</a>
+<a href="/ask-mtb/privacy.html" data-original>Privacidad de Pregunta a MTB</a>
+<a href="/ask-mtb/terms.html" data-original>Condiciones de Pregunta a MTB</a>
+<span class="copy">Mastering the Bible · Ayudamos a las personas a escuchar la voz de Dios</span>
+<span class="copy legal">© 2026 Mastering the Bible (mtb.bible). Todos los derechos reservados. Datos del hebreo y del griego de <a href="https://www.stepbible.org">STEPBible</a> (Tyndale House, Cambridge), bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+</div></footer>
+<dialog id="notice" aria-labelledby="resource-title">
+<h2 id="resource-title"></h2>
+<p>Este recurso aún no está disponible en español. Puedes consultar el original en inglés o seguir en la edición en español.</p>
+<a class="btn" hreflang="en" id="original">Abrir en inglés →</a>
+<button type="button" class="btn btn-outline" autofocus>Seguir en español</button>
+</dialog>
+<dialog class="picker" aria-labelledby="pk-title">
+<div class="pk-head"><button class="pk-back" hidden>‹ Libros</button><h2 class="pk-title" id="pk-title">Elegir un pasaje</h2><button class="pk-icon" aria-label="Cerrar">×</button></div>
+<div class="pk-body"></div>
+</dialog>
+<script src="/es/inicio.js?v=20261218"></script>
 </body></html>

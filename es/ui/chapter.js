@@ -1,0 +1,450 @@
+/* Chapter page: read the chapter by its outline sections; tap any verse to open its layers. */
+(function () {
+  "use strict";
+  var MTB = window.MTB, esc = MTB.esc;
+  var q = new URLSearchParams(location.search);
+  var SLUG = q.get("book") || "", CH = parseInt(q.get("c") || "0", 10);
+  var head = document.getElementById("ch-head"), main = document.getElementById("ch-main"), pop = document.getElementById("ws-pop");
+  var bar = document.getElementById("readbar");
+  var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  var TRANSLATIONS = [["rvr60","RVR1960"]];
+  var LAYERS = [
+    ["meaning", "Significado"], ["explain", "Explicación"], ["hear", "Escuchar la voz de Dios"],
+    ["refl", "Reflexiones"], ["notes", "Notas de estudio"], ["culture", "Cultura"]
+  ];
+  var DEFAULTS = { meaning: 1, explain: 0, hear: 1, refl: 1, notes: 0, culture: 1, ws: 1, tr: "rvr60" };
+
+  var settings = (function () {
+    var s = Object.assign({}, DEFAULTS);
+    try { Object.assign(s, JSON.parse(localStorage.getItem("mtb-es-settings") || "{}")); } catch (e) { /* ignore */ }
+    s.tr="rvr60";return s;
+  })();
+  function save() { try { localStorage.setItem("mtb-es-settings", JSON.stringify(settings)); } catch (e) { /* ignore */ } }
+
+  var D = null, BIBLE = {}, WORDS = null, WORD_LINKS = {}, DICTIONARY = null;
+  var open = {}, hearAll = {}, reflOpen = {}, reflFilter = {}, groupOpen = {}, refocus = null;
+
+  function bookTitle(name) { return name === "Salmos" ? "Salmo" : name; }
+  function ref(a, b) { return a === b ? String(a) : a + "–" + b; }
+
+  /* ---------- Scripture text ---------- */
+  // Translations served live from API.Bible (licensed). The others still come from the stored JSON files.
+  var API_TR = {};
+  var NOTICES = {rvr60:"Reina-Valera 1960® © Sociedades Bíblicas en América Latina, 1960. Derechos renovados © Sociedades Bíblicas Unidas, 1988. Reina-Valera 1960® es una marca registrada de las Sociedades Bíblicas Unidas."};
+  var COPY = {}, SOURCE = {};
+  function loadStored(tr) {
+    var textSlug = tr === "nkjv" && SLUG === "song-of-solomon" ? "song-of-songs" : SLUG;
+    return fetch(MTB.root + "assets/js/bibles-json/" + tr + "/" + textSlug + ".json").then(function (r) {
+      if (!r.ok) throw new Error(tr);
+      return r.json();
+    }).then(function (j) { COPY[tr] = NOTICES[tr] || ""; return (j.chapters || {})[String(CH)] || {}; });
+  }
+
+  function loadBible(tr) {
+    if (!BIBLE[tr]) BIBLE[tr]=loadStored(tr);
+    return BIBLE[tr];
+  }
+  function copyNotice() {
+    var t = COPY[settings.tr];
+    if (!t) return "";
+    var note = API_TR[settings.tr] && SOURCE[settings.tr] === "stored" ? " <span class=\"sc-warn\">(Live text unavailable; showing the stored copy.)</span>" : "";
+    return '<p class="sc-copy">' + esc(t) + note + "</p>";
+  }
+
+  function verseHtml(text, n) {
+    if (!text) return '<span class="ln">—</span>';
+    var t = String(text);
+    var words = settings.tr === "nkjv" ? (WORD_LINKS[n] || []) : [];
+    // Use verified positions in the exact NKJV verse text. A stale span fails closed.
+    if (words.length) {
+      var pos = 0, marked = "";
+      words.forEach(function (w) {
+        var start = w[0], end = w[1], strong = w[2], surface = w[3];
+        if (start < pos || end <= start || t.slice(start, end) !== surface || !/^[gh]\d{4,5}$/.test(strong)) return;
+        marked += t.slice(pos, start) + "\u0001" + strong + ":" + start + ":" + end + "\u0002" + surface + "\u0003";
+        pos = end;
+      });
+      t = marked + t.slice(pos);
+    }
+    var lines;
+    // The NKJV file marks poetry lines with double spaces, but it also has stray double spaces
+    // (after a verse's first word, and before a lowercase word mid-sentence). Those are not line breaks.
+    t = t.replace(/^([^\s\u0001]*(?:\u0001[^\u0002]*\u0002[^\u0003]*\u0003)?[^\s\u0001]*)\s{2,}/, "$1 ")
+         .replace(/\s{2,}(?=(?:\u0001[^\u0002]*\u0002)?[a-z])/g, " ");
+    if (/\S\s{2,}\S/.test(t)) lines = t.split(/\s{2,}/);
+    else if (/[;:,.!?”][A-Za-z“]/.test(t)) lines = t.split(/(?<=[;:,.!?”])(?=[A-Za-z“])/);
+    else lines = [t];
+    return lines.map(function (ln) {
+      var h = esc(ln.trim())
+        .replace(/\{([^}]*)\}/g, "<em>$1</em>")
+        .replace(/\u0001([a-z]\d+):(\d+:\d+)\u0002([^\u0003]*)\u0003/gi, function (_, s, span, w) {
+          return '<span class="ws" data-s="' + s.toLowerCase() + '" data-span="' + span + '">' + w + "</span>";
+        });
+      return '<span class="ln">' + h + "</span>";
+    }).join("");
+  }
+
+  /* ---------- Reflections list ---------- */
+  function reflList(items, key) {
+    if (!items || !items.length) return "";
+    var f = reflFilter[key] || "All", cats = ["All"];
+    items.forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
+    var html = "";
+    if (cats.length > 2 && items.length > 3) {
+      html += '<div class="filters" role="group" aria-label="Show reflections">' + cats.map(function (c) {
+        return '<button type="button" class="filt" data-filter="' + esc(key) + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c) + "</button>";
+      }).join("") + "</div>";
+    }
+    items.forEach(function (r, i) {
+      if (f !== "All" && r.cat !== f) return;
+      var id = key + "-" + i, o = !!reflOpen[id];
+      html += '<div class="refl' + (o ? " open" : "") + '">' +
+        '<button type="button" data-refl="' + esc(id) + '" aria-expanded="' + o + '"><span class="r-main"><span class="r-top">' +
+        (r.cat ? '<span class="tag">' + esc(r.cat) + "</span>" : "") + '<span class="r-title">' + esc(r.title) + "</span></span>" +
+        '<span class="r-q">' + esc(r.q || "") + "</span></span>" +
+        '<span class="r-cue">' + (o ? "Cerrar ▴" : "Read ▾") + "</span></button>" +
+        '<div class="r-body prose"' + (o ? "" : " hidden") + ">" + r.html + "</div></div>";
+    });
+    return html;
+  }
+
+  /* ---------- One verse's layers ---------- */
+  function layersCard(n) {
+    var v = D.verses[n] || {}, html = "";
+    if (D.outlineOnly) {
+      var sec=D.sections.find(function(x){return n>=x.start && n<=x.end;});
+      return '<div class="layers-card" id="lc-'+n+'"><div class="lc"><h3>'+esc(sec.title)+'</h3>'+sec.summary+'</div></div>';
+    }
+    if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>Explicación breve</h3><p>' + esc(v.brief) + "</p></div>";
+    if (settings.explain && v.explain) html += '<div class="lc"><h3>Explicación del versículo</h3><div class="prose">' + v.explain + "</div></div>";
+    if (settings.hear && v.hearing && v.hearing.length) {
+      var all = !!hearAll[n], shown = all ? v.hearing : v.hearing.slice(0, 1), more = v.hearing.length - 1;
+      html += '<div class="lc hear"><h3>Escuchar la voz de Dios</h3>' + shown.map(function (p) {
+        return '<div class="pair">' + (p.observe ? '<div class="obs">' + p.observe + "</div>" : "") + (p.hear ? '<div class="hr">' + p.hear + "</div>" : "") + "</div>";
+      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + (all ? "Show less" : "Keep listening (" + more + " more)") + "</button>" : "") + "</div>";
+    }
+    if (settings.refl && v.reflections && v.reflections.length) {
+      html += '<div class="lc"><h3>Reflections · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
+    }
+    if (settings.notes && v.notes) html += '<div class="lc notes"><h3>Notas de estudio</h3><div class="prose">' + v.notes + "</div></div>";
+    if (!html) {
+      var any = v.brief || v.explain || (v.hearing && v.hearing.length) || (v.reflections && v.reflections.length) || v.notes;
+      html = '<div class="lc"><p class="set-hint">' + (any ? "Active alguna opción de lectura para ver el estudio de este versículo." : "Aún no hay notas para este versículo.") + "</p></div>";
+    }
+    return '<div class="layers-card" id="lc-' + n + '">' + html + "</div>";
+  }
+
+  /* ---------- Page ---------- */
+  function renderHead(lib) {
+    var title = bookTitle(D.book) + " " + CH;
+    document.title = title + " · Mastering the Bible";
+    var flat = [];
+    MTB.books(lib).forEach(function (b) { b.ready.forEach(function (r) { flat.push({ slug: b.slug, name: b.name, n: r.n }); }); });
+    var idx = -1;
+    flat.forEach(function (x, i) { if (x.slug === SLUG && x.n === CH) idx = i; });
+    var prev = flat[idx - 1], next = flat[idx + 1];
+    var ov = D.overview || { glance: [], cards: [] }, g = {};
+    ov.glance.forEach(function (x) { g[x.label.toLowerCase()] = x.html; });
+    var html = '<nav class="crumbs" aria-label="Navegación"><a href="index.html#library">Biblioteca</a><span aria-hidden="true">›</span>' +
+      '<a href="' + MTB.bookUrl(SLUG) + '">' + esc(D.book) + '</a><span aria-hidden="true">›</span><span>Capítulo ' + CH + "</span></nav>" +
+      '<div class="ch-titlebar"><h1 id="ch-title">' + esc(title) + '</h1><div class="ch-step">' +
+      (prev ? '<a href="' + MTB.chapterUrl(prev.slug, prev.n) + '" aria-label="Anterior: ' + esc(bookTitle(prev.name) + " " + prev.n) + '">‹ Anterior</a>' : "<span>‹ Anterior</span>") +
+      (next ? '<a href="' + MTB.chapterUrl(next.slug, next.n) + '" aria-label="Siguiente: ' + esc(bookTitle(next.name) + " " + next.n) + '">Siguiente ›</a>' : "<span>Siguiente ›</span>") +
+      "</div></div>";
+    if (D.focus) html += '<div class="ch-main-idea">'+esc(D.focus)+'</div>';
+    if (g["main idea"]) html += '<div class="ch-main-idea">' + g["main idea"].replace(/<\/?p>/g, "") + "</div>";
+    var glance = "";
+    if (g["setting"]) glance += "<div><b>Setting</b><div>" + g["setting"] + "</div></div>";
+    if (g["key verse"]) glance += '<div class="key"><b>Key verse</b>' + g["key verse"] + "</div>";
+    if (glance) html += '<div class="ch-glance">' + glance + "</div>";
+    if (D.sections.length > 1) {
+      html += '<nav class="outline" aria-label="Bosquejo del capítulo">' + D.sections.map(function (s) {
+        return '<a href="#s' + s.start + '"><span>' + ref(s.start, s.end) + "</span>" + esc(s.title) + "</a>";
+      }).join("") + "</nav>";
+    }
+    var bk = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
+    var kq = bk && bk.keyq_ch && bk.keyq_ch[String(CH)];
+    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">Key Decisions on ' + esc(title) + " (" + kq.n + ") →</a>";
+    var cards = ov.cards.filter(function (c) { return c.title !== "Chapter Sections"; });
+    if (cards.length) {
+      html += '<button type="button" class="deeper-btn" aria-expanded="false" aria-controls="deeper">Más sobre ' + esc(title) + " ▾</button>" +
+        '<div class="deeper" id="deeper" hidden>' + cards.map(function (c) {
+          return '<article><h2>' + esc(c.title) + '</h2><div class="prose">' + c.html + "</div></article>";
+        }).join("") + "</div>";
+    }
+    if (D.article) html += '<a class="ch-kq" href="'+esc(D.article)+'">Leer el documento completo →</a>';
+    head.innerHTML = html;
+    var db = head.querySelector(".deeper-btn");
+    if (db) db.addEventListener("click", function () {
+      var d = document.getElementById("deeper"), o = d.hidden;
+      d.hidden = !o;
+      db.setAttribute("aria-expanded", String(o));
+      db.textContent = (o ? "Ocultar detalles de " : "Más sobre ") + title + (o ? " ▴" : " ▾");
+    });
+    return { prev: prev, next: next };
+  }
+
+  function has(layer) {
+    if (layer === "culture") return !!(D.culture && D.culture.length);
+    var key = { meaning: "brief", explain: "explain", hear: "hearing", refl: "reflections", notes: "notes" }[layer];
+    for (var k in D.verses) { var v = D.verses[k][key]; if (v && (!Array.isArray(v) || v.length)) return true; }
+    return false;
+  }
+
+  var ICON_LAYERS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 16 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>';
+
+  function renderBar() {
+    var avail = LAYERS.filter(function (l) { return has(l[0]); });
+    var on = avail.filter(function (l) { return settings[l[0]]; }).length;  // shown as "on / all six layers"
+    var nk = settings.tr === "nkjv", panelOpen = !!(bar.querySelector(".rb-panel") && !bar.querySelector(".rb-panel").hidden);
+    bar.hidden = false;
+    bar.innerHTML = '<div class="wrap rb-inner">' +
+      '<button type="button" class="rb-btn" id="rb-layers" aria-expanded="' + panelOpen + '" aria-controls="rb-panel">' + ICON_LAYERS +
+        '<span>Capas</span><span class="rb-count" title="' + on + " de las " + avail.length + ' capas de estudio disponibles. Seleccione las que desea ver.">' + on + " activas</span></button>" +
+      '<label class="sr-only" for="tr-sel">Versión</label><select class="rb-sel" id="tr-sel">' +
+        TRANSLATIONS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === settings.tr ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select>" +
+      '<button type="button" class="rb-btn rb-ws" data-layer="ws" aria-pressed="' + (!!settings.ws && nk) + '"' + (nk ? "" : ' disabled title="Word-study underlines are available in the NKJV"') +
+        ' aria-label="Word-study underlines"><span class="rb-u" aria-hidden="true">ab</span><span class="rb-long">Word studies</span></button>' +
+      '<span class="rb-grow"></span>' +
+      '<button type="button" class="rb-btn" id="open-all">' + (allOpen() ? "Cerrar todo" : "Abrir todo") + "</button>" +
+      "</div>" +
+      '<div class="rb-panel" id="rb-panel" role="group" aria-label="Capas"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
+        '<p class="rb-panel-title">Al abrir un versículo, mostrar</p>' +
+        LAYERS.map(function (l) {
+          if (avail.indexOf(l) < 0) return '<button type="button" class="tog tog-none" disabled title="Aún no disponible en este capítulo">' + l[1] + '<span class="sr-only"> (aún no disponible en este capítulo)</span></button>';
+          return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + l[1] + "</button>";
+        }).join("") +
+        '<button type="button" class="rb-done" id="rb-done">Listo</button>' +
+      "</div></div>";
+  }
+
+  function render() {
+    loadBible(settings.tr).catch(function () { return {}; }).then(function (text) {
+      var html = "";
+      D.sections.forEach(function (s) {
+        html += '<section class="sec" id="s' + s.start + '" aria-labelledby="sh' + s.start + '">';
+        if (s.title || D.sections.length > 1) {
+          html += '<div class="sec-head"><div class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":" + ref(s.start, s.end) + "</div>" +
+            (s.title ? '<h2 id="sh' + s.start + '">' + esc(s.title) + "</h2>" : '<h2 id="sh' + s.start + '" class="sr-only">Versículos</h2>') +
+            (s.summary ? '<details class="sec-sum"><summary>Resumen de la sección</summary><div class="prose">' + s.summary + "</div></details>" : "") + "</div>";
+        } else {
+          html += '<h2 id="sh' + s.start + '" class="sr-only">' + esc(bookTitle(D.book) + " " + CH) + "</h2>";
+        }
+        for (var n = s.start; n <= s.end; n++) {
+          var o = !!open[n];
+          html += '<div class="verse' + (o ? " open" : "") + '" id="v' + n + '">' +
+            '<button type="button" class="v-row" data-v="' + n + '" aria-expanded="' + o + '" aria-controls="lc-' + n + '">' +
+            '<span class="v-num">' + n + '</span><span class="v-text">' + verseHtml(text[String(n)], String(n)) + "</span>" +
+            '<span class="v-cue">' + (o ? "Cerrar ▴" : "Estudiar ▾") + "</span></button>" +
+            (o ? layersCard(String(n)) : "") + "</div>";
+        }
+        if (settings.refl) {
+          (s.groups || []).forEach(function (gr, gi) {
+            var gk = "s" + s.start + "-" + gi, go = !!groupOpen[gk];
+            html += '<div class="sec-refl' + (go ? " open" : "") + '"><button type="button" class="grp-btn" data-group="' + gk + '" aria-expanded="' + go + '">' +
+              '<span class="grp-title">Reflect on ' + esc(bookTitle(D.book)) + " " + CH + ":" + esc(gr.range) + '</span> <span class="grp-count">· ' + gr.items.length + (gr.items.length === 1 ? " reflection" : " reflections") + "</span> " +
+              '<span class="grp-cue">' + (go ? "Cerrar ▴" : "Open ▾") + "</span></button>" +
+              (go ? '<div class="grp-body">' + reflList(gr.items, gk) + "</div>" : "") + "</div>";
+          });
+        }
+        html += "</section>";
+      });
+      if (settings.refl && D.whole && D.whole.length) {
+        var wo = !!groupOpen.whole;
+        html += '<section class="whole' + (wo ? " open" : "") + '" aria-labelledby="whole-h"><button type="button" class="grp-btn" data-group="whole" aria-expanded="' + wo + '">' +
+          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":1–" + D.verseCount + " · " + D.whole.length + ' reflections</span><span class="grp-h2" id="whole-h">' + (D.book === "Psalms" ? "Reflect on the Whole Psalm" : "Reflect on the Whole Chapter") + "</span></span>" +
+          '<span class="grp-cue">' + (wo ? "Cerrar ▴" : "Open ▾") + "</span></button>" +
+          (wo ? '<div class="grp-body">' + reflList(D.whole, "whole") + "</div>" : "") + "</section>";
+      }
+      if (settings.culture && D.culture && D.culture.length) {
+        html += '<section aria-labelledby="cult-h" class="culture"><div><div class="eyebrow">Culture</div><h2 class="h2" id="cult-h">Living ' + esc(bookTitle(D.book) + " " + CH) + "</h2></div>" +
+          D.culture.map(function (c) {
+            return '<article class="culture-card"><h3>' + esc(c.title) + "</h3>" + (c.statement ? '<div class="stmt prose">' + c.statement + "</div>" : "") +
+              (c.label ? "<h4>" + esc(c.label) + "</h4>" : "") + '<div class="prose">' + c.html + "</div></article>";
+          }).join("") + "</section>";
+      }
+      html += copyNotice();
+      var nav = PAGE.nav;
+      html += '<nav class="ch-foot" aria-label="Chapters">' +
+        (nav.prev ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.prev.slug, nav.prev.n) + '">‹ ' + esc(bookTitle(nav.prev.name) + " " + nav.prev.n) + "</a>" : "<span></span>") +
+        (nav.next ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.next.slug, nav.next.n) + '">' + esc(bookTitle(nav.next.name) + " " + nav.next.n) + " ›</a>" : "") + "</nav>";
+      var y = window.scrollY;
+      main.innerHTML = html;
+      main.classList.toggle("ws-on", !!settings.ws && settings.tr === "nkjv");
+      renderBar(); if (D.outlineOnly) {bar.querySelector("#rb-layers").hidden=true;}
+      if (refocus) { var f = bar.querySelector(refocus); if (f) f.focus(); refocus = null; }
+      window.scrollTo(0, y);
+    });
+  }
+
+  function allOpen() {
+    for (var n = 1; n <= D.verseCount; n++) if (!open[n]) return false;
+    return true;
+  }
+
+  var PAGE = { nav: {} };
+
+  /* ---------- Events ---------- */
+  main.addEventListener("click", function (e) {
+    var t = e.target;
+    var ws = t.closest(".ws");
+    if (ws && main.classList.contains("ws-on")) { e.stopPropagation(); e.preventDefault(); onWordClick(ws); return; }
+    var b = t.closest("button");
+    if (!b) return;
+    if (b.dataset.v) {
+      var n = b.dataset.v;
+      open[n] = !open[n];
+      if (history.replaceState) history.replaceState(null, "", open[n] ? "#v" + n : location.pathname + location.search);
+      render();
+    } else if (b.dataset.hear) {
+      hearAll[b.dataset.hear] = !hearAll[b.dataset.hear]; render();
+    } else if (b.dataset.refl) {
+      reflOpen[b.dataset.refl] = !reflOpen[b.dataset.refl]; render();
+    } else if (b.dataset.filter) {
+      reflFilter[b.dataset.filter] = b.dataset.cat; render();
+    } else if (b.dataset.group) {
+      groupOpen[b.dataset.group] = !groupOpen[b.dataset.group]; render();
+    }
+  });
+
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var panel = bar.querySelector(".rb-panel");
+    if (b.id === "rb-layers") {
+      panel.hidden = !panel.hidden;
+      b.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) panel.querySelector(".tog").focus();
+    } else if (b.id === "rb-done") {
+      panel.hidden = true; bar.querySelector("#rb-layers").setAttribute("aria-expanded", "false"); bar.querySelector("#rb-layers").focus();
+    } else if (b.dataset.layer) {
+      settings[b.dataset.layer] = settings[b.dataset.layer] ? 0 : 1; save();
+      refocus = '[data-layer="' + b.dataset.layer + '"]';
+      render();
+    } else if (b.id === "open-all") {
+      var to = !allOpen();
+      for (var i = 1; i <= D.verseCount; i++) open[i] = to;
+      render();
+    }
+  });
+  bar.addEventListener("change", function (e) {
+    if (e.target.id === "tr-sel") { settings.tr = e.target.value; save(); render(); }
+  });
+  document.addEventListener("click", function (e) {
+    var panel = bar.querySelector(".rb-panel");
+    if (panel && !panel.hidden && e.composedPath().indexOf(bar) < 0) { panel.hidden = true; bar.querySelector("#rb-layers").setAttribute("aria-expanded", "false"); }
+  });
+
+  /* ---------- Word-study pop-up ----------
+     Computer with a mouse: hover a dotted word for the summary, click it for the full study.
+     Phone or tablet: tap a dotted word for the summary card, then tap through for the full study. */
+  var hoverT = null, hideT = null, popFor = null;
+  function words() { return WORDS || (WORDS = fetch("data/words.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })); }
+  function dictionary() {
+    return DICTIONARY || (DICTIONARY = fetch(MTB.root + "assets/data/step-dictionary.json").then(function (r) {
+      if (!r.ok) throw new Error("dictionary");
+      return r.json();
+    }).catch(function () { DICTIONARY = null; return { entries: {} }; }));
+  }
+  function wordUrl(s) { return "word.html?s=" + encodeURIComponent(s); }
+  var wordRequest = 0;
+  async function showWord(el, byHover) {
+    var s = el.dataset.s;
+    var request = ++wordRequest;
+    var studies = await words();
+    // The chapter links use padded IDs. Some published files still use unpadded IDs.
+    var studyKey = studies[s] && studies[s].p === true ? s : s.replace(/^([gh])0+(?=\d)/, "$1");
+    var info = studies[studyKey];
+    if (info && info.study_spans) {
+      var verse = el.closest("[data-v]").dataset.v;
+      var spanKey = [SLUG, CH, verse, el.dataset.span, el.textContent].join(":");
+      if (info.study_spans.indexOf(spanKey) === -1) info = null;
+    }
+    if (request !== wordRequest || !el.isConnected || (byHover && !el.matches(":hover"))) return;
+    if (info && info.p === true && !byHover && FINE) {
+      location.href = wordUrl(studyKey);
+      return;
+    }
+    if (!info || info.p !== true) {
+      var data = await dictionary(), entry = data.entries[s];
+      if (request !== wordRequest || !el.isConnected || (byHover && !el.matches(":hover"))) return;
+      var basis = s.charAt(0) === "g" ? "the Greek Textus Receptus" : "the Leningrad text (Qere)";
+      var count = entry ? entry.count.toLocaleString("en-US") + (entry.count === 1 ? " occurrence" : " occurrences") : "";
+      pop.innerHTML = (byHover ? "" : '<button type="button" class="wp-x" aria-label="Close">×</button>') +
+        '<div class="wp-top"><span class="wp-word">' + esc(entry ? entry.word : el.textContent) +
+        '</span><span class="wp-strong">' + esc(s.toUpperCase()) + '</span></div>' +
+        (entry ? '<div class="wp-tr">' + esc(entry.transliteration) + '</div><p class="wp-gloss">' + esc(entry.meaning) +
+          '</p><p class="wp-sum">' + esc(entry.definition) + '</p><p class="wp-sum">' + esc(count + " in " + basis) + '</p>' : '') +
+        '<p class="wp-sum">MTB study not yet available.</p>' +
+        (entry ? '<a href="' + esc(data.credit_url) + '">' + esc(data.credit) + '</a>' : '');
+    } else {
+      pop.innerHTML = (byHover ? "" : '<button type="button" class="wp-x" aria-label="Close">×</button>') +
+        '<div class="wp-top"><span class="wp-word">' + esc(info.w || el.textContent) + '</span><span class="wp-strong">' + esc(s.toUpperCase()) + "</span></div>" +
+        '<div class="wp-tr">' + esc(info.t || "") + (info.l ? " · " + esc(info.l) : "") + "</div>" +
+        (info.sum ? '<p class="wp-sum">' + esc(trim(info.sum, byHover ? 240 : 420)) + "</p>" : (info.g ? '<p class="wp-sum">Translated: ' + esc(shortGloss(info.g)) + "</p>" : "")) +
+        '<a href="' + wordUrl(studyKey) + '">' + (byHover ? "Click the word for the full study" : "Read the full word study →") + "</a>";
+    }
+    popFor = el;
+    pop.classList.toggle("hovering", !!byHover);
+    pop.hidden = false;
+    var r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left + r.width / 2 - pw / 2));
+    var top = r.bottom + 8 + ph < window.innerHeight ? r.bottom + 8 : Math.max(12, r.top - ph - 8);
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+    var x = pop.querySelector(".wp-x");
+    if (x) { x.addEventListener("click", hideWord); var a = pop.querySelector("a"); (a || x).focus(); }
+  }
+  function trim(t, n) { if (t.length <= n) return t; var c = t.slice(0, n); return c.slice(0, c.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…"; }
+  function shortGloss(g) {
+    var seen = {}, out = [];
+    String(g).split(/,\s*/).forEach(function (w) { var k = w.toLowerCase().replace(/[’']s$/, ""); if (!seen[k]) { seen[k] = 1; out.push(w); } });
+    return out.slice(0, 8).join(", ") + (out.length > 8 ? ", …" : "");
+  }
+  function hideWord() { wordRequest++; pop.hidden = true; popFor = null; }
+  function onWordClick(ws) {
+    clearTimeout(hoverT);
+    clearTimeout(hideT);
+    if (popFor === ws && !pop.hidden && !pop.classList.contains("hovering")) { hideWord(); return; }
+    pop.classList.remove("hovering");
+    showWord(ws, false);
+  }
+  if (FINE) {
+    main.addEventListener("mouseover", function (e) {
+      var ws = e.target.closest && e.target.closest(".ws");
+      if (!ws || !main.classList.contains("ws-on")) return;
+      clearTimeout(hideT); clearTimeout(hoverT);
+      hoverT = setTimeout(function () { showWord(ws, true); }, 220);
+    });
+    main.addEventListener("mouseout", function (e) {
+      var ws = e.target.closest && e.target.closest(".ws");
+      if (!ws) return;
+      clearTimeout(hoverT);
+      hideT = setTimeout(function () { if (pop.classList.contains("hovering")) hideWord(); }, 200);
+    });
+  }
+  document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest(".ws")) hideWord(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { hideWord(); var p = bar.querySelector(".rb-panel"); if (p && !p.hidden) { p.hidden = true; bar.querySelector("#rb-layers").focus(); } }
+  });
+  window.addEventListener("scroll", function () { if (!pop.hidden) hideWord(); }, { passive: true });
+
+  /* ---------- Start ---------- */
+  if (SLUG!=="psalms" || ![23,130].includes(CH)) { main.innerHTML = '<p class="notice">Elija un salmo en la biblioteca.</p>'; head.innerHTML = '<h1 id="ch-title">Elija un pasaje</h1>'; return; }
+  Promise.all([
+    MTB.library(),
+    fetch("data/chapters/" + SLUG + "-" + CH + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); }),
+    Promise.resolve({})
+  ]).then(function (res) {
+    D = res[1];
+    WORD_LINKS = res[2][CH] || {};
+    PAGE.nav = renderHead(res[0]);
+    var m = /^#v(\d+)$/.exec(location.hash);
+    if (m) open[m[1]] = true;
+    render();
+    if (m) setTimeout(function () { var el = document.getElementById("v" + m[1]); if (el) el.scrollIntoView(); }, 150);
+  }).catch(function () {
+    head.innerHTML = '<h1 id="ch-title">Aún no disponible</h1>';
+    main.innerHTML = '<p class="notice">Este capítulo todavía no está disponible. <a href="index.html#library">Volver a la biblioteca</a>.</p>';
+  });
+})();

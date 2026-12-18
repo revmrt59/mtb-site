@@ -8,9 +8,20 @@
 <title>Biblioteca en español | Mastering the Bible</title>
 <link rel="stylesheet" href="/ui/mtb.css">
 <link rel="stylesheet" href="/es/lectura.css">
+<style>
+.mtb-editions { display:flex; justify-content:flex-end; align-items:center; padding:4px max(12px,calc((100% - 1120px)/2)); background:#f4f7fa; border-bottom:1px solid #d5dfe8; font:600 16px/1.25 "Source Sans 3",sans-serif }
+.mtb-editions a { padding:9px 16px; color:#173a5e; border-radius:5px; text-decoration:underline; text-underline-offset:3px }
+.mtb-editions a[aria-current] { background:#173a5e; color:white; text-decoration:none }
+.mtb-editions a:hover { text-decoration:underline }
+.mtb-editions a:focus-visible { outline:3px solid #ae6912; outline-offset:1px }
+</style>
 </head>
 <body>
 <header class="mast"><div class="inside"><a href="/es/">Mastering the Bible</a><span>Español · Edición de prueba</span></div></header>
+<nav class="mtb-editions" aria-label="Idioma">
+  <a href="/" lang="en" hreflang="en" rel="nofollow">English</a>
+  <a href="/es/" lang="es" hreflang="es" rel="nofollow" aria-current="page">Español</a>
+</nav>
 <main id="biblioteca">
 <div class="banner"><small>Biblioteca de estudio</small><h1>Estudios bíblicos en español</h1></div>
 <section class="shelf" id="library"><h2>Salmos</h2>

@@ -164,7 +164,19 @@
   }
 
   /* ---------- Page ---------- */
-  function renderHead(lib) {
+  function renderInsights(entries) {
+    if (!entries.length) return "";
+    return '<details class="ch-insights" id="expository-insights">' +
+      '<summary>Expository Insights</summary><div class="ch-insights-list">' +
+      entries.map(function (entry) {
+        return '<details class="ch-insight"><summary><span class="ch-insight-ref">' + esc(entry.reference) +
+          '</span><span>' + esc(entry.title) + '</span></summary><div class="prose">' +
+          entry.paragraphs.map(function (paragraph) { return "<p>" + esc(paragraph) + "</p>"; }).join("") +
+          "</div></details>";
+      }).join("") + "</div></details>";
+  }
+
+  function renderHead(lib, insights) {
     var title = bookTitle(D.book) + " " + CH;
     document.title = title + " · Mastering the Bible";
     var flat = [];
@@ -200,7 +212,7 @@
           return '<article><h2>' + esc(c.title) + '</h2><div class="prose">' + c.html + "</div></article>";
         }).join("") + "</div>";
     }
-    head.innerHTML = html;
+    head.innerHTML = html + renderInsights(insights);
     var db = head.querySelector(".deeper-btn");
     if (db) db.addEventListener("click", function () {
       var d = document.getElementById("deeper"), o = d.hidden;
@@ -463,11 +475,17 @@
     fetch(MTB.root + "data/word-links/" + encodeURIComponent(SLUG) + ".json").then(function (r) {
       if (!r.ok) throw new Error("word links");
       return r.json();
-    }).catch(function () { return {}; })
+    }).catch(function () { return {}; }),
+    SLUG === "psalms" && CH === 23
+      ? fetch("data/chapter-insights/psalms-23.json").then(function (r) {
+        if (!r.ok) return [];
+        return r.json().then(function (entries) { return Array.isArray(entries) ? entries : []; });
+      }).catch(function () { return []; })
+      : []
   ]).then(function (res) {
     D = res[1];
     WORD_LINKS = res[2][CH] || {};
-    PAGE.nav = renderHead(res[0]);
+    PAGE.nav = renderHead(res[0], res[3]);
     var m = /^#v(\d+)$/.exec(location.hash);
     if (m) open[m[1]] = true;
     render();

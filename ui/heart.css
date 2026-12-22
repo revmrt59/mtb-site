@@ -1,8 +1,8 @@
 #heart-dialog {
   box-sizing: border-box;
-  width: min(56rem, 94vw);
-  height: min(39rem, 89vh);
-  height: min(39rem, 89dvh);
+  width: min(78rem, 97vw);
+  height: min(49rem, 94vh);
+  height: min(49rem, 94dvh);
   max-height: 95vh;
   margin: auto;
   padding: 0;
@@ -12,7 +12,7 @@
   background: #711907 url("../assets/images/heart-of-mtb.webp") center / cover no-repeat;
   box-shadow: 0 1.5rem 6rem #18060080;
 }
-#heart-dialog[open] { display: grid; place-items: center; }
+#heart-dialog[open] { display: flex; flex-direction: column; justify-content: flex-end; }
 #heart-dialog::backdrop { background: rgb(20 9 5 / 78%); }
 body:has(#heart-dialog[open]) { overflow: hidden; }
 #heart-dialog form { position: absolute; top: .65rem; right: .7rem; margin: 0; }
@@ -22,16 +22,24 @@ body:has(#heart-dialog[open]) { overflow: hidden; }
 }
 #heart-dialog :focus-visible { outline: 3px solid #fff0a3; outline-offset: 2px; }
 .heart-reading {
-  box-sizing: border-box; width: 66%; height: 72%; overflow-y: auto;
-  overscroll-behavior: contain; scrollbar-color: #dd9a73 #562018;
-  padding: clamp(1rem, 3vw, 2.2rem); border-radius: 1rem;
-  background: rgb(53 10 6 / 91%); color: #fff9eb;
-  font: 1.1rem/1.55 "Source Serif 4", Georgia, serif;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 clamp(1rem, 4vw, 4rem) clamp(1rem, 3vh, 2rem);
+  color: white;
+  font: 600 19px/1.3 "Source Serif 4", Georgia, serif;
+  text-shadow: -1px -1px 1px #341006, 1px -1px 1px #341006,
+               -1px 1px 1px #341006, 1px 1px 1px #341006, 0 2px 3px #240800;
 }
-#heart-title { margin: 0 0 1rem; text-align: center; color: #fff2ca; font: 600 clamp(1.5rem, 3vw, 2.15rem)/1.15 "Source Serif 4", Georgia, serif; }
-#heart-copy p { margin: 0 0 .9em; }
-#heart-copy p:last-child { margin-bottom: 0; }
-#heart-copy a { color: white; }
-@media (max-width: 600px), (max-height: 500px) {
-  .heart-reading { width: 90%; height: calc(100% - 5.5rem); margin-top: 2rem; }
+#heart-title {
+  margin: 0 0 .45em; text-align: center; color: inherit;
+  font: 700 1.65em/1.1 "Source Serif 4", Georgia, serif;
 }
+#heart-copy { column-count: 2; column-gap: 2em; }
+#heart-copy p { margin: 0 0 .55em; break-inside: avoid; }
+#heart-copy p:last-child { column-span: all; margin: .35em auto 0; text-align: center; }
+#heart-copy a { color: inherit; }
+@media (max-width: 620px) and (orientation: portrait) {
+  .heart-reading { padding: 0 .85rem .85rem; line-height: 1.23; }
+  #heart-copy { column-count: 1; }
+}
+.heart-reading { flex: none; }

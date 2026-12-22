@@ -5,6 +5,22 @@
   const copy = document.getElementById("heart-copy");
   const reading = dialog.querySelector(".heart-reading");
   link.setAttribute("aria-haspopup", "dialog");
+  // Keep the whole statement above the lower edge and reserve room for Close.
+  function fitStatement() {
+    if (!dialog.open) return;
+    const available = dialog.clientHeight - dialog.querySelector("form").offsetHeight - 18;
+    const max = dialog.clientWidth < 620 ? 17 : 21;
+    let low = 1, high = max;
+    while (high - low > 0.25) {
+      const size = (low + high) / 2;
+      reading.style.fontSize = size + "px";
+      if (reading.offsetHeight <= available) low = size;
+      else high = size;
+    }
+    reading.style.fontSize = low + "px";
+  }
+  new ResizeObserver(fitStatement).observe(dialog);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fitStatement);
   let pending;
   async function loadArticle() {
     copy.textContent = "Loading…";
@@ -15,6 +31,7 @@
       const paragraphs = doc.querySelectorAll(".mtb-doc > p");
       if (!paragraphs.length) throw new Error("Missing article");
       copy.replaceChildren(...paragraphs);
+      fitStatement();
     } catch {
       const fallback = document.createElement("a");
       fallback.href = link.href;
@@ -27,7 +44,7 @@
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     dialog.showModal();
-    reading.scrollTop = 0;
+    fitStatement();
     if (!pending) pending = loadArticle();
   });
   dialog.addEventListener("click", function (event) {

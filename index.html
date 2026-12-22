@@ -22,6 +22,7 @@
 .mtb-editions a:hover { text-decoration:underline }
 .mtb-editions a:focus-visible { outline:3px solid #ae6912; outline-offset:1px }
 </style>
+<link rel="stylesheet" href="ui/heart.css">
 </head>
 <body data-count-visit>
 <header id="mtb-top"></header>
@@ -39,9 +40,17 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C2 4.7 2.7 4 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
       Choose a book and chapter
     </button>
-    <a class="btn btn-light btn-big" href="doc.html?p=about%2Fabout-the-heart-of-mtb.html"><span aria-hidden="true">♡</span> The Heart of MTB</a>
+    <a class="btn btn-light btn-big" id="heart-open" href="doc.html?p=about%2Fabout-the-heart-of-mtb.html"><span aria-hidden="true">♡</span> The Heart of MTB</a>
   </div>
 </section>
+
+<dialog id="heart-dialog" aria-labelledby="heart-title">
+  <form method="dialog"><button aria-label="Close The Heart of MTB" autofocus>Close ×</button></form>
+  <div class="heart-reading" role="region" aria-labelledby="heart-title" tabindex="0">
+    <h2 id="heart-title">The Heart Behind Mastering the Bible</h2>
+    <div id="heart-copy" aria-live="polite"></div>
+  </div>
+</dialog>
 
 <main class="wrap home-main">
 
@@ -106,5 +115,6 @@
 
 <script src="ui/mtb.js?v=20261221153434"></script>
 <script src="ui/home.js?v=20261221153434"></script>
+<script src="ui/heart.js"></script>
 </body>
 </html>

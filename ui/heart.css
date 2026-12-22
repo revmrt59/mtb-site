@@ -1,0 +1,37 @@
+#heart-dialog {
+  box-sizing: border-box;
+  width: min(56rem, 94vw);
+  height: min(39rem, 89vh);
+  height: min(39rem, 89dvh);
+  max-height: 95vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #b87642;
+  border-radius: 1rem;
+  color: #fff9eb;
+  background: #711907 url("../assets/images/heart-of-mtb.webp") center / cover no-repeat;
+  box-shadow: 0 1.5rem 6rem #18060080;
+}
+#heart-dialog[open] { display: grid; place-items: center; }
+#heart-dialog::backdrop { background: rgb(20 9 5 / 78%); }
+body:has(#heart-dialog[open]) { overflow: hidden; }
+#heart-dialog form { position: absolute; top: .65rem; right: .7rem; margin: 0; }
+#heart-dialog button {
+  min-height: 44px; padding: 0 1rem; border-radius: 2rem; border: 1px solid #ffe3b9;
+  background: #45150d; color: white; font: inherit; cursor: pointer;
+}
+#heart-dialog :focus-visible { outline: 3px solid #fff0a3; outline-offset: 2px; }
+.heart-reading {
+  box-sizing: border-box; width: 66%; height: 72%; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-color: #dd9a73 #562018;
+  padding: clamp(1rem, 3vw, 2.2rem); border-radius: 1rem;
+  background: rgb(53 10 6 / 91%); color: #fff9eb;
+  font: 1.1rem/1.55 "Source Serif 4", Georgia, serif;
+}
+#heart-title { margin: 0 0 1rem; text-align: center; color: #fff2ca; font: 600 clamp(1.5rem, 3vw, 2.15rem)/1.15 "Source Serif 4", Georgia, serif; }
+#heart-copy p { margin: 0 0 .9em; }
+#heart-copy p:last-child { margin-bottom: 0; }
+#heart-copy a { color: white; }
+@media (max-width: 600px), (max-height: 500px) {
+  .heart-reading { width: 90%; height: calc(100% - 5.5rem); margin-top: 2rem; }
+}

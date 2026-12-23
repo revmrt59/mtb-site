@@ -2,6 +2,7 @@
   const link = document.getElementById("heart-open");
   const dialog = document.getElementById("heart-dialog");
   if (!link || !dialog || !dialog.showModal) return;
+  const T = window.MTB && MTB.T || (text => text);
   const copy = document.getElementById("heart-copy");
   const reading = dialog.querySelector(".heart-reading");
   link.setAttribute("aria-haspopup", "dialog");
@@ -23,7 +24,7 @@
   if (document.fonts) document.fonts.addEventListener("loadingdone", fitStatement);
   let pending;
   async function loadArticle() {
-    copy.textContent = "Loading…";
+    copy.textContent = T("Loading…");
     try {
       const response = await fetch("about/about-the-heart-of-mtb.html");
       if (!response.ok) throw new Error("Article unavailable");
@@ -35,7 +36,7 @@
     } catch {
       const fallback = document.createElement("a");
       fallback.href = link.href;
-      fallback.textContent = "Open the full About article";
+      fallback.textContent = T("Open the full About article");
       copy.replaceChildren(fallback);
       pending = null;
     }

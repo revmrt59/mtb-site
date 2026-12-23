@@ -1,13 +1,13 @@
 /* doc.html shows one page piece (?p=path); about.html lists the About pages. */
 (function () {
   "use strict";
-  var MTB = window.MTB, esc = MTB.esc;
+  var MTB = window.MTB, esc = MTB.esc, T = MTB.T;
   var head = document.getElementById("dc-head"), main = document.getElementById("dc-main");
   var isAbout = /about\.html$/.test(location.pathname);
 
   if (isAbout) {
-    document.title = "About · Mastering the Bible";
-    head.innerHTML = '<h1 id="ch-title">About</h1><p class="ch-main-idea">About Mastering the Bible, our interpretive guidelines, and the Bible itself.</p>';
+    document.title = T("About") + " · Mastering the Bible";
+    head.innerHTML = '<h1 id="ch-title">' + esc(T("About")) + "</h1>" + (MTB.locale.lang === "en" ? '<p class="ch-main-idea">About Mastering the Bible, our interpretive guidelines, and the Bible itself.</p>' : "");
     fetch("data/pages.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (pages) {
       function list(title, id, items) {
         if (!items || !items.length) return "";
@@ -15,9 +15,9 @@
           items.map(function (p) { return '<a href="' + MTB.docUrl(p.path) + '"><strong>' + esc(p.title) + "</strong>" + (p.note ? "<span>" + esc(p.note) + "</span>" : "") + "</a>"; }).join("") +
           "</div></section>";
       }
-      main.innerHTML = '<div class="about-cols">' + list("About Mastering the Bible", "mtb", pages.about) + list("Interpretive Guidelines", "guide", pages.guide) + list("About the Bible", "bible", pages.bible) + "</div>";
+      main.innerHTML = '<div class="about-cols">' + list(T("About Mastering the Bible"), "mtb", pages.about) + list(T("Interpretive Guidelines"), "guide", pages.guide) + list(T("About the Bible"), "bible", pages.bible) + "</div>";
       if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
-    }).catch(function () { main.innerHTML = '<p class="notice">The About pages could not be loaded.</p>'; });
+    }).catch(function () { main.innerHTML = '<p class="notice">' + esc(T("The About pages could not be loaded.")) + "</p>"; });
     return;
   }
 
@@ -90,12 +90,12 @@
     if (location.hash) { var t = box.querySelector(location.hash); if (t) { t.open = true; var g = t.closest(".sym-group"); if (g) g.open = true; } }
   }
   MTB.loadDoc(path).then(function (box) {
-    if (!box) { head.innerHTML = '<h1 id="ch-title">Page not found</h1>'; main.innerHTML = '<p class="notice">This page isn’t available.</p>'; return; }
+    if (!box) { head.innerHTML = '<h1 id="ch-title">' + esc(T("Page not found")) + "</h1>"; main.innerHTML = '<p class="notice">' + esc(T("This page isn’t available.")) + "</p>"; return; }
     var title = MTB.docTitle(box) || path.replace(/^.*\//, "").replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\bMtb\b/, "MTB").replace(/\bOf\b/, "of");
     var isTenets = path === "about/about-tenets-of-faith.html";
     if (isTenets) title = "Tenets of Faith";
     document.title = title + " · Mastering the Bible";
-    var back = /^about|^aboutthebible/.test(path) ? '<a class="wd-back" href="about.html">← About</a>' : '<a class="wd-back" href="javascript:history.back()">← Back</a>';
+    var back = /^about|^aboutthebible/.test(path) ? '<a class="wd-back" href="about.html">← ' + esc(T("About")) + "</a>" : '<a class="wd-back" href="javascript:history.back()">← ' + esc(T("Back")) + "</a>";
     head.innerHTML = back + '<h1 id="ch-title">' + esc(title) + "</h1>";
     box.className = "doc hide-h1";
     if (/^about(?:thebible)?\//.test(path)) box.classList.add("about-article");

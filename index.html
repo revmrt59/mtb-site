@@ -20,16 +20,18 @@
 .mtb-editions a { padding:9px 16px; color:#173a5e; border-radius:5px; text-decoration:underline; text-underline-offset:3px }
 .mtb-editions a[aria-current] { background:#173a5e; color:white; text-decoration:none }
 .mtb-editions a:hover { text-decoration:underline }
+.mtb-missing { margin:0; padding:14px max(16px,calc((100% - 1120px)/2)); background:#fdf3e1; border-bottom:1px solid #e8cf9f; color:#4a3410; font:600 16px/1.4 "Source Sans 3",sans-serif }
 .mtb-editions a:focus-visible { outline:3px solid #ae6912; outline-offset:1px }
 </style>
 <link rel="stylesheet" href="ui/heart.css?v=2">
 </head>
 <body data-count-visit>
 <header id="mtb-top"></header>
-<nav class="mtb-editions" aria-label="Language">
+<nav class="mtb-editions" id="mtb-languages" aria-label="Language">
   <a href="/" lang="en" hreflang="en" rel="nofollow" aria-current="page">English</a>
   <a href="/es/" lang="es" hreflang="es" rel="nofollow">Español</a>
 </nav>
+<p class="mtb-missing" id="mtb-missing" role="status" hidden></p>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
@@ -40,11 +42,11 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C2 4.7 2.7 4 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
       Choose a book and chapter
     </button>
-    <a class="btn btn-light btn-big" id="heart-open" href="doc.html?p=about%2Fabout-the-heart-of-mtb.html"><span aria-hidden="true">♡</span> The Heart of MTB</a>
+    <a class="btn btn-light btn-big" id="heart-open" data-needs="heart" href="doc.html?p=about%2Fabout-the-heart-of-mtb.html"><span aria-hidden="true">♡</span> The Heart of MTB</a>
   </div>
 </section>
 
-<dialog id="heart-dialog" aria-labelledby="heart-title">
+<dialog id="heart-dialog" data-needs="heart" aria-labelledby="heart-title">
   <form method="dialog"><button aria-label="Close The Heart of MTB" autofocus>Close ×</button></form>
   <div class="heart-reading" role="region" aria-labelledby="heart-title">
     <h2 id="heart-title">The Heart Behind Mastering the Bible</h2>
@@ -54,7 +56,7 @@
 
 <main class="wrap home-main">
 
-  <section class="feature" aria-labelledby="start-h">
+  <section class="feature" data-needs="psalms-23" aria-labelledby="start-h">
     <div class="f-text">
       <div class="eyebrow">Start here</div>
       <h2 class="h2" id="start-h">Psalm 23</h2>
@@ -95,7 +97,7 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="ws-h">
+  <section class="band" data-needs="word-studies" aria-labelledby="ws-h">
     <div>
       <h2 id="ws-h">Word Studies</h2>
       <p>Hebrew and Greek word studies. Search by Strong’s number, English word, transliteration, or verse.</p>
@@ -103,7 +105,7 @@
     <a class="btn btn-light" href="word-studies/">Browse word studies →</a>
   </section>
 
-  <section aria-labelledby="about-h">
+  <section data-needs="about" aria-labelledby="about-h">
     <div class="lib-head">
       <h2 class="h2" id="about-h">About Mastering the Bible</h2>
     </div>
@@ -113,6 +115,7 @@
 
 <footer id="mtb-foot"></footer>
 
+<script src="ui/config.js"></script>
 <script src="ui/mtb.js?v=20261221153434"></script>
 <script src="ui/home.js?v=20261221153434"></script>
 <script src="ui/heart.js?v=2"></script>

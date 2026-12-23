@@ -1,7 +1,7 @@
 /* Chapter page: read the chapter by its outline sections; tap any verse to open its layers. */
 (function () {
   "use strict";
-  var MTB = window.MTB, esc = MTB.esc;
+  var MTB = window.MTB, esc = MTB.esc, T = MTB.T, N = MTB.N, LOC = MTB.locale, EN = LOC.lang === "en";
   var q = new URLSearchParams(location.search);
   var SLUG = q.get("book") || "", CH = parseInt(q.get("c") || "0", 10);
   var head = document.getElementById("ch-head"), main = document.getElementById("ch-main"), pop = document.getElementById("ws-pop");
@@ -9,6 +9,8 @@
   var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   var TRANSLATIONS = [["nkjv", "NKJV"], ["nlt", "NLT"], ["esv", "ESV"], ["niv", "NIV"], ["nasb", "NASB"], ["amp", "AMP"], ["kjv", "KJV"], ["tlv", "TLV"], ["ylt", "YLT"]];
+  if (!EN) TRANSLATIONS = [[LOC.bible.key, LOC.bible.abbreviation]];   // each language has one approved Bible
+  var STORE = EN ? "mtb-settings" : "mtb-" + LOC.lang + "-settings";
   var LAYERS = [
     ["meaning", "Meaning"], ["explain", "Explanation"], ["hear", "Hearing God’s Voice"],
     ["refl", "Reflections"], ["notes", "Study Notes"], ["culture", "Culture"]
@@ -17,16 +19,20 @@
 
   var settings = (function () {
     var s = Object.assign({}, DEFAULTS);
-    try { Object.assign(s, JSON.parse(localStorage.getItem("mtb-settings") || "{}")); } catch (e) { /* ignore */ }
+    try { Object.assign(s, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) { /* ignore */ }
+    if (!EN) s.tr = LOC.bible.key;
     return s;
   })();
-  function save() { try { localStorage.setItem("mtb-settings", JSON.stringify(settings)); } catch (e) { /* ignore */ } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* ignore */ } }
 
   var D = null, BIBLE = {}, WORDS = null, WORD_LINKS = {}, DICTIONARY = null;
   var open = {}, hearAll = {}, reflOpen = {}, reflFilter = {}, groupOpen = {}, refocus = null;
 
-  function bookTitle(name) { return name === "Psalms" ? "Psalm" : name; }
-  function ref(a, b) { return a === b ? String(a) : a + "–" + b; }
+  function bookTitle(name) { return EN ? (name === "Psalms" ? "Psalm" : name) : MTB.bookTitle(SLUG, name); }
+  /* MTB files use English (NKJV) numbers. Where another Bible numbers differently, D.numbers holds what its readers see. */
+  function chapterNo() { return D && D.numbers ? D.numbers.chapter : CH; }
+  function verseNo(n) { return D && D.numbers && D.numbers.verses[n] || String(n); }
+  function ref(a, b) { a = verseNo(a); b = verseNo(b); return a === b ? a : a.split("–")[0] + "–" + b.split("–").pop(); }
 
   /* ---------- Scripture text ---------- */
   // Translations served live from API.Bible (licensed). The others still come from the stored JSON files.
@@ -43,11 +49,19 @@
     kjv: "King James Version (public domain).",
     ylt: "Young’s Literal Translation (public domain)."
   };
+  if (!EN) NOTICES[LOC.bible.key] = LOC.bible.notice;
   var COPY = {}, SOURCE = {};
 
   function loadStored(tr) {
+    // One small file per chapter for the newer languages: the reader never downloads a whole Bible.
+    if (!EN && LOC.bible.layout === "chapter") {
+      return fetch(MTB.at("bibles", MTB.root + "data/bible/" + SLUG + "-" + CH + ".json")).then(function (r) {
+        if (!r.ok) throw new Error(tr);
+        return r.json();
+      }).then(function (j) { COPY[tr] = NOTICES[tr] || ""; return j.verses; });
+    }
     var textSlug = tr === "nkjv" && SLUG === "song-of-solomon" ? "song-of-songs" : SLUG;
-    return fetch(MTB.root + "assets/js/bibles-json/" + tr + "/" + textSlug + ".json").then(function (r) {
+    return fetch(MTB.at("bibles", MTB.root + "assets/js/bibles-json/" + tr + "/" + textSlug + ".json")).then(function (r) {
       if (!r.ok) throw new Error(tr);
       return r.json();
     }).then(function (j) { COPY[tr] = NOTICES[tr] || ""; return (j.chapters || {})[String(CH)] || {}; });
@@ -66,7 +80,7 @@
 
   function loadBible(tr) {
     if (!BIBLE[tr]) {
-      BIBLE[tr] = API_TR[tr]
+      BIBLE[tr] = EN && API_TR[tr]
         ? loadApi(tr).catch(function (e) {
             if (window.console) console.warn("API.Bible:", e.message, "- using stored copy");
             SOURCE[tr] = "stored";
@@ -80,7 +94,7 @@
   function copyNotice() {
     var t = COPY[settings.tr];
     if (!t) return "";
-    var note = API_TR[settings.tr] && SOURCE[settings.tr] === "stored" ? " <span class=\"sc-warn\">(Live text unavailable; showing the stored copy.)</span>" : "";
+    var note = EN && API_TR[settings.tr] && SOURCE[settings.tr] === "stored" ? " <span class=\"sc-warn\">(Live text unavailable; showing the stored copy.)</span>" : "";
     return '<p class="sc-copy">' + esc(t) + note + "</p>";
   }
 
@@ -124,8 +138,8 @@
     items.forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
     var html = "";
     if (cats.length > 2 && items.length > 3) {
-      html += '<div class="filters" role="group" aria-label="Show reflections">' + cats.map(function (c) {
-        return '<button type="button" class="filt" data-filter="' + esc(key) + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c) + "</button>";
+      html += '<div class="filters" role="group" aria-label="' + esc(T("Show reflections")) + '">' + cats.map(function (c) {
+        return '<button type="button" class="filt" data-filter="' + esc(key) + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c === "All" ? T("All") : c) + "</button>";
       }).join("") + "</div>";
     }
     items.forEach(function (r, i) {
@@ -135,7 +149,7 @@
         '<button type="button" data-refl="' + esc(id) + '" aria-expanded="' + o + '"><span class="r-main"><span class="r-top">' +
         (r.cat ? '<span class="tag">' + esc(r.cat) + "</span>" : "") + '<span class="r-title">' + esc(r.title) + "</span></span>" +
         '<span class="r-q">' + esc(r.q || "") + "</span></span>" +
-        '<span class="r-cue">' + (o ? "Close ▴" : "Read ▾") + "</span></button>" +
+        '<span class="r-cue">' + T(o ? "Close" : "Read") + (o ? " ▴" : " ▾") + "</span></button>" +
         '<div class="r-body prose"' + (o ? "" : " hidden") + ">" + r.html + "</div></div>";
     });
     return html;
@@ -144,30 +158,31 @@
   /* ---------- One verse's layers ---------- */
   function layersCard(n) {
     var v = D.verses[n] || {}, html = "";
-    if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>The Meaning</h3><p>' + esc(v.brief) + "</p></div>";
-    if (settings.explain && v.explain) html += '<div class="lc"><h3>Verse Explanation</h3><div class="prose">' + v.explain + "</div></div>";
+    if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>' + esc(T("The Meaning")) + '</h3><p>' + esc(v.brief) + "</p></div>";
+    if (settings.explain && v.explain) html += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
     if (settings.hear && v.hearing && v.hearing.length) {
       var all = !!hearAll[n], shown = all ? v.hearing : v.hearing.slice(0, 1), more = v.hearing.length - 1;
-      html += '<div class="lc hear"><h3>Hearing God’s Voice</h3>' + shown.map(function (p) {
+      html += '<div class="lc hear"><h3>' + esc(T("Hearing God’s Voice")) + '</h3>' + shown.map(function (p) {
         return '<div class="pair">' + (p.observe ? '<div class="obs">' + p.observe + "</div>" : "") + (p.hear ? '<div class="hr">' + p.hear + "</div>" : "") + "</div>";
-      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + (all ? "Show less" : "Keep listening (" + more + " more)") + "</button>" : "") + "</div>";
+      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + esc(all ? T("Show less") : T("Keep listening ({0} more)", more)) + "</button>" : "") + "</div>";
     }
     if (settings.refl && v.reflections && v.reflections.length) {
-      html += '<div class="lc"><h3>Reflections · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
+      html += '<div class="lc"><h3>' + esc(T("Reflections")) + ' · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
     }
-    if (settings.notes && v.notes) html += '<div class="lc notes"><h3>Study Notes</h3><div class="prose">' + v.notes + "</div></div>";
+    if (settings.notes && v.notes) html += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     if (!html) {
       var any = v.brief || v.explain || (v.hearing && v.hearing.length) || (v.reflections && v.reflections.length) || v.notes;
-      html = '<div class="lc"><p class="set-hint">' + (any ? "All the layers for this verse are turned off. Turn some on in Reading settings above." : "No study notes for this verse yet.") + "</p></div>";
+      html = '<div class="lc"><p class="set-hint">' + esc(T(any ? "All the layers for this verse are turned off. Turn some on in Reading settings above." : "No study notes for this verse yet.")) + "</p></div>";
     }
     return '<div class="layers-card" id="lc-' + n + '">' + html + "</div>";
   }
 
   /* ---------- Page ---------- */
+  function nameOf(x) { return MTB.bookTitle(x.slug, x.name) + " " + x.d; }
   function renderInsights(entries) {
     if (!entries.length) return "";
     return '<details class="ch-insights" id="expository-insights">' +
-      '<summary>Expository Insights</summary><div class="ch-insights-list">' +
+      '<summary>' + esc(T("Expository Insights")) + '</summary><div class="ch-insights-list">' +
       entries.map(function (entry) {
         return '<details class="ch-insight"><summary><span class="ch-insight-ref">' + esc(entry.reference) +
           '</span><span>' + esc(entry.title) + '</span></summary><div class="prose">' +
@@ -177,37 +192,38 @@
   }
 
   function renderHead(lib, insights) {
-    var title = bookTitle(D.book) + " " + CH;
+    var title = bookTitle(D.book) + " " + chapterNo();
     document.title = title + " · Mastering the Bible";
     var flat = [];
-    MTB.books(lib).forEach(function (b) { b.ready.forEach(function (r) { flat.push({ slug: b.slug, name: b.name, n: r.n }); }); });
+    MTB.books(lib).forEach(function (b) { b.ready.forEach(function (r) { flat.push({ slug: b.slug, name: b.name, n: r.n, d: r.d || r.n }); }); });
     var idx = -1;
     flat.forEach(function (x, i) { if (x.slug === SLUG && x.n === CH) idx = i; });
     var prev = flat[idx - 1], next = flat[idx + 1];
     var ov = D.overview || { glance: [], cards: [] }, g = {};
     ov.glance.forEach(function (x) { g[x.label.toLowerCase()] = x.html; });
-    var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#library">Library</a><span aria-hidden="true">›</span>' +
-      '<a href="' + MTB.bookUrl(SLUG) + '">' + esc(D.book) + '</a><span aria-hidden="true">›</span><span>Chapter ' + CH + "</span></nav>" +
+    var html = '<nav class="crumbs" aria-label="' + esc(T("Breadcrumb")) + '"><a href="index.html#library">' + esc(T("Library")) + '</a><span aria-hidden="true">›</span>' +
+      (EN || (LOC.pages || []).indexOf("book") >= 0 ? '<a href="' + MTB.bookUrl(SLUG) + '">' + esc(D.book) + "</a>" : "<span>" + esc(D.book) + "</span>") + '<span aria-hidden="true">›</span><span>' + esc(T("Chapter {0}", chapterNo())) + "</span></nav>" +
       '<div class="ch-titlebar"><h1 id="ch-title">' + esc(title) + '</h1><div class="ch-step">' +
-      (prev ? '<a href="' + MTB.chapterUrl(prev.slug, prev.n) + '" aria-label="Previous: ' + esc(bookTitle(prev.name) + " " + prev.n) + '">‹ Prev</a>' : "<span>‹ Prev</span>") +
-      (next ? '<a href="' + MTB.chapterUrl(next.slug, next.n) + '" aria-label="Next: ' + esc(bookTitle(next.name) + " " + next.n) + '">Next ›</a>' : "<span>Next ›</span>") +
+      (prev ? '<a href="' + MTB.chapterUrl(prev.slug, prev.n) + '" aria-label="' + esc(T("Previous") + ": " + nameOf(prev)) + '">‹ ' + esc(T("Prev")) + "</a>" : "<span>‹ " + esc(T("Prev")) + "</span>") +
+      (next ? '<a href="' + MTB.chapterUrl(next.slug, next.n) + '" aria-label="' + esc(T("Next") + ": " + nameOf(next)) + '">' + esc(T("Next")) + " ›</a>" : "<span>" + esc(T("Next")) + " ›</span>") +
       "</div></div>";
+    if (D.numbers && String(D.numbers.chapter) !== String(CH)) html += '<p class="ch-numbering">' + esc(T("{0} {1} in English Bibles", bookTitle(D.book), CH)) + "</p>";
     if (g["main idea"]) html += '<div class="ch-main-idea">' + g["main idea"].replace(/<\/?p>/g, "") + "</div>";
     var glance = "";
-    if (g["setting"]) glance += "<div><b>Setting</b><div>" + g["setting"] + "</div></div>";
-    if (g["key verse"]) glance += '<div class="key"><b>Key verse</b>' + g["key verse"] + "</div>";
+    if (g["setting"]) glance += "<div><b>" + esc(T("Setting")) + "</b><div>" + g["setting"] + "</div></div>";
+    if (g["key verse"]) glance += '<div class="key"><b>' + esc(T("Key verse")) + '</b>' + g["key verse"] + "</div>";
     if (glance) html += '<div class="ch-glance">' + glance + "</div>";
     if (D.sections.length > 1) {
-      html += '<nav class="outline" aria-label="Chapter outline">' + D.sections.map(function (s) {
+      html += '<nav class="outline" aria-label="' + esc(T("Chapter outline")) + '">' + D.sections.map(function (s) {
         return '<a href="#s' + s.start + '"><span>' + ref(s.start, s.end) + "</span>" + esc(s.title) + "</a>";
       }).join("") + "</nav>";
     }
     var bk = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
     var kq = bk && bk.keyq_ch && bk.keyq_ch[String(CH)];
-    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">Key Decisions on ' + esc(title) + " (" + kq.n + ") →</a>";
-    var cards = ov.cards.filter(function (c) { return c.title !== "Chapter Sections"; });
+    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">' + esc(T("Key Decisions on {0}", title)) + " (" + kq.n + ") →</a>";
+    var cards = ov.cards.filter(function (c) { return (c.key || c.title) !== "Chapter Sections"; });
     if (cards.length) {
-      html += '<button type="button" class="deeper-btn" aria-expanded="false" aria-controls="deeper">Go deeper into ' + esc(title) + " ▾</button>" +
+      html += '<button type="button" class="deeper-btn" aria-expanded="false" aria-controls="deeper">' + esc(T("Go deeper into {0}", title)) + " ▾</button>" +
         '<div class="deeper" id="deeper" hidden>' + cards.map(function (c) {
           return '<article><h2>' + esc(c.title) + '</h2><div class="prose">' + c.html + "</div></article>";
         }).join("") + "</div>";
@@ -218,7 +234,7 @@
       var d = document.getElementById("deeper"), o = d.hidden;
       d.hidden = !o;
       db.setAttribute("aria-expanded", String(o));
-      db.textContent = (o ? "Hide details for " : "Go deeper into ") + title + (o ? " ▴" : " ▾");
+      db.textContent = T(o ? "Hide details for {0}" : "Go deeper into {0}", title) + (o ? " ▴" : " ▾");
     });
     return { prev: prev, next: next };
   }
@@ -239,21 +255,21 @@
     bar.hidden = false;
     bar.innerHTML = '<div class="wrap rb-inner">' +
       '<button type="button" class="rb-btn" id="rb-layers" aria-expanded="' + panelOpen + '" aria-controls="rb-panel">' + ICON_LAYERS +
-        '<span>Layers</span><span class="rb-count" title="' + on + " of the " + avail.length + ' study layers written for this chapter show when you open a verse. Click to choose.">' + on + " on</span></button>" +
-      '<label class="sr-only" for="tr-sel">Translation</label><select class="rb-sel" id="tr-sel">' +
+        '<span>' + esc(T("Layers")) + '</span><span class="rb-count" title="' + esc(T("{0} of the {1} study layers written for this chapter show when you open a verse. Click to choose.", on, avail.length)) + '">' + esc(T("{0} on", on)) + "</span></button>" +
+      '<label class="sr-only" for="tr-sel">' + esc(T("Translation")) + '</label><select class="rb-sel" id="tr-sel">' +
         TRANSLATIONS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === settings.tr ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select>" +
-      '<button type="button" class="rb-btn rb-ws" data-layer="ws" aria-pressed="' + (!!settings.ws && nk) + '"' + (nk ? "" : ' disabled title="Word-study underlines are available in the NKJV"') +
-        ' aria-label="Word-study underlines"><span class="rb-u" aria-hidden="true">ab</span><span class="rb-long">Word studies</span></button>' +
+      (!EN ? "" : '<button type="button" class="rb-btn rb-ws" data-layer="ws" aria-pressed="' + (!!settings.ws && nk) + '"' + (nk ? "" : ' disabled title="Word-study underlines are available in the NKJV"') +
+        ' aria-label="Word-study underlines"><span class="rb-u" aria-hidden="true">ab</span><span class="rb-long">Word studies</span></button>') +
       '<span class="rb-grow"></span>' +
-      '<button type="button" class="rb-btn" id="open-all">' + (allOpen() ? "Close all" : "Open all") + "</button>" +
+      '<button type="button" class="rb-btn" id="open-all">' + esc(T(allOpen() ? "Close all" : "Open all")) + "</button>" +
       "</div>" +
-      '<div class="rb-panel" id="rb-panel" role="group" aria-label="Layers"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
-        '<p class="rb-panel-title">When I open a verse, show</p>' +
+      '<div class="rb-panel" id="rb-panel" role="group" aria-label="' + esc(T("Layers")) + '"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
+        '<p class="rb-panel-title">' + esc(T("When I open a verse, show")) + '</p>' +
         LAYERS.map(function (l) {
-          if (avail.indexOf(l) < 0) return '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
-          return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + l[1] + "</button>";
+          if (avail.indexOf(l) < 0) return !EN ? "" : '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
+          return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + esc(T(l[1])) + "</button>";
         }).join("") +
-        '<button type="button" class="rb-done" id="rb-done">Done</button>' +
+        '<button type="button" class="rb-done" id="rb-done">' + esc(T("Done")) + '</button>' +
       "</div></div>";
   }
 
@@ -263,26 +279,26 @@
       D.sections.forEach(function (s) {
         html += '<section class="sec" id="s' + s.start + '" aria-labelledby="sh' + s.start + '">';
         if (s.title || D.sections.length > 1) {
-          html += '<div class="sec-head"><div class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":" + ref(s.start, s.end) + "</div>" +
-            (s.title ? '<h2 id="sh' + s.start + '">' + esc(s.title) + "</h2>" : '<h2 id="sh' + s.start + '" class="sr-only">Verses</h2>') +
-            (s.summary ? '<details class="sec-sum"><summary>Section summary</summary><div class="prose">' + s.summary + "</div></details>" : "") + "</div>";
+          html += '<div class="sec-head"><div class="eyebrow">' + esc(bookTitle(D.book)) + " " + chapterNo() + ":" + ref(s.start, s.end) + "</div>" +
+            (s.title ? '<h2 id="sh' + s.start + '">' + esc(s.title) + "</h2>" : '<h2 id="sh' + s.start + '" class="sr-only">' + esc(T("Verses")) + '</h2>') +
+            (s.summary ? '<details class="sec-sum"><summary>' + esc(T("Section summary")) + '</summary><div class="prose">' + s.summary + "</div></details>" : "") + "</div>";
         } else {
-          html += '<h2 id="sh' + s.start + '" class="sr-only">' + esc(bookTitle(D.book) + " " + CH) + "</h2>";
+          html += '<h2 id="sh' + s.start + '" class="sr-only">' + esc(bookTitle(D.book) + " " + chapterNo()) + "</h2>";
         }
         for (var n = s.start; n <= s.end; n++) {
           var o = !!open[n];
           html += '<div class="verse' + (o ? " open" : "") + '" id="v' + n + '">' +
             '<button type="button" class="v-row" data-v="' + n + '" aria-expanded="' + o + '" aria-controls="lc-' + n + '">' +
-            '<span class="v-num">' + n + '</span><span class="v-text">' + verseHtml(text[String(n)], String(n)) + "</span>" +
-            '<span class="v-cue">' + (o ? "Close ▴" : "Study ▾") + "</span></button>" +
+            '<span class="v-num">' + verseNo(n) + '</span><span class="v-text">' + verseHtml(text[String(n)], String(n)) + "</span>" +
+            '<span class="v-cue">' + T(o ? "Close" : "Study") + (o ? " ▴" : " ▾") + "</span></button>" +
             (o ? layersCard(String(n)) : "") + "</div>";
         }
         if (settings.refl) {
           (s.groups || []).forEach(function (gr, gi) {
             var gk = "s" + s.start + "-" + gi, go = !!groupOpen[gk];
             html += '<div class="sec-refl' + (go ? " open" : "") + '"><button type="button" class="grp-btn" data-group="' + gk + '" aria-expanded="' + go + '">' +
-              '<span class="grp-title">Reflect on ' + esc(bookTitle(D.book)) + " " + CH + ":" + esc(gr.range) + '</span> <span class="grp-count">· ' + gr.items.length + (gr.items.length === 1 ? " reflection" : " reflections") + "</span> " +
-              '<span class="grp-cue">' + (go ? "Close ▴" : "Open ▾") + "</span></button>" +
+              '<span class="grp-title">' + esc(T("Reflect on {0}", bookTitle(D.book) + " " + chapterNo() + ":" + gr.range)) + '</span> <span class="grp-count">· ' + N(gr.items.length, "reflection", "reflections") + "</span> " +
+              '<span class="grp-cue">' + T(go ? "Close" : "Open") + (go ? " ▴" : " ▾") + "</span></button>" +
               (go ? '<div class="grp-body">' + reflList(gr.items, gk) + "</div>" : "") + "</div>";
           });
         }
@@ -291,22 +307,23 @@
       if (settings.refl && D.whole && D.whole.length) {
         var wo = !!groupOpen.whole;
         html += '<section class="whole' + (wo ? " open" : "") + '" aria-labelledby="whole-h"><button type="button" class="grp-btn" data-group="whole" aria-expanded="' + wo + '">' +
-          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + CH + ":1–" + D.verseCount + " · " + D.whole.length + ' reflections</span><span class="grp-h2" id="whole-h">' + (D.book === "Psalms" ? "Reflect on the Whole Psalm" : "Reflect on the Whole Chapter") + "</span></span>" +
-          '<span class="grp-cue">' + (wo ? "Close ▴" : "Open ▾") + "</span></button>" +
+          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + chapterNo() + ":" + ref(1, D.verseCount) + " · " + N(D.whole.length, "reflection", "reflections") + '</span><span class="grp-h2" id="whole-h">' + esc(T(SLUG === "psalms" ? "Reflect on the Whole Psalm" : "Reflect on the Whole Chapter")) + "</span></span>" +
+          '<span class="grp-cue">' + T(wo ? "Close" : "Open") + (wo ? " ▴" : " ▾") + "</span></button>" +
           (wo ? '<div class="grp-body">' + reflList(D.whole, "whole") + "</div>" : "") + "</section>";
       }
       if (settings.culture && D.culture && D.culture.length) {
-        html += '<section aria-labelledby="cult-h" class="culture"><div><div class="eyebrow">Culture</div><h2 class="h2" id="cult-h">Living ' + esc(bookTitle(D.book) + " " + CH) + "</h2></div>" +
+        html += '<section aria-labelledby="cult-h" class="culture"><div><div class="eyebrow">' + esc(T("Culture")) + '</div><h2 class="h2" id="cult-h">' + esc(T("Living {0}", bookTitle(D.book) + " " + chapterNo())) + "</h2></div>" +
           D.culture.map(function (c) {
             return '<article class="culture-card"><h3>' + esc(c.title) + "</h3>" + (c.statement ? '<div class="stmt prose">' + c.statement + "</div>" : "") +
               (c.label ? "<h4>" + esc(c.label) + "</h4>" : "") + '<div class="prose">' + c.html + "</div></article>";
           }).join("") + "</section>";
       }
+      if (D.closing && settings.refl) html += '<section class="prose">' + D.closing + "</section>";
       html += copyNotice();
       var nav = PAGE.nav;
-      html += '<nav class="ch-foot" aria-label="Chapters">' +
-        (nav.prev ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.prev.slug, nav.prev.n) + '">‹ ' + esc(bookTitle(nav.prev.name) + " " + nav.prev.n) + "</a>" : "<span></span>") +
-        (nav.next ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.next.slug, nav.next.n) + '">' + esc(bookTitle(nav.next.name) + " " + nav.next.n) + " ›</a>" : "") + "</nav>";
+      html += '<nav class="ch-foot" aria-label="' + esc(T("Chapters")) + '">' +
+        (nav.prev ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.prev.slug, nav.prev.n) + '">‹ ' + esc(nameOf(nav.prev)) + "</a>" : "<span></span>") +
+        (nav.next ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.next.slug, nav.next.n) + '">' + esc(nameOf(nav.next)) + " ›</a>" : "") + "</nav>";
       var y = window.scrollY;
       main.innerHTML = html;
       main.classList.toggle("ws-on", !!settings.ws && settings.tr === "nkjv");
@@ -353,7 +370,7 @@
     if (b.id === "rb-layers") {
       panel.hidden = !panel.hidden;
       b.setAttribute("aria-expanded", String(!panel.hidden));
-      if (!panel.hidden) panel.querySelector(".tog").focus();
+      if (!panel.hidden) { var firstTog = panel.querySelector(".tog"); if (firstTog) firstTog.focus(); }
     } else if (b.id === "rb-done") {
       panel.hidden = true; bar.querySelector("#rb-layers").setAttribute("aria-expanded", "false"); bar.querySelector("#rb-layers").focus();
     } else if (b.dataset.layer) {
@@ -378,7 +395,7 @@
      Computer with a mouse: hover a dotted word for the summary, click it for the full study.
      Phone or tablet: tap a dotted word for the summary card, then tap through for the full study. */
   var hoverT = null, hideT = null, popFor = null;
-  function words() { return WORDS || (WORDS = fetch("data/words.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })); }
+  function words() { return WORDS || (WORDS = fetch(MTB.at("words", "data/words.json"), { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })); }
   function dictionary() {
     return DICTIONARY || (DICTIONARY = fetch(MTB.root + "assets/data/step-dictionary.json").then(function (r) {
       if (!r.ok) throw new Error("dictionary");
@@ -468,15 +485,15 @@
   window.addEventListener("scroll", function () { if (!pop.hidden) hideWord(); }, { passive: true });
 
   /* ---------- Start ---------- */
-  if (!SLUG || !CH) { main.innerHTML = '<p class="notice">Choose a book and chapter to begin.</p>'; head.innerHTML = '<h1 id="ch-title">Choose a passage</h1>'; return; }
+  if (!SLUG || !CH) { main.innerHTML = '<p class="notice">' + esc(T("Choose a book and chapter to begin.")) + '</p>'; head.innerHTML = '<h1 id="ch-title">' + esc(T("Choose a passage")) + '</h1>'; return; }
   Promise.all([
     MTB.library(),
-    fetch("data/chapters/" + SLUG + "-" + CH + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); }),
-    fetch(MTB.root + "data/word-links/" + encodeURIComponent(SLUG) + ".json").then(function (r) {
+    fetch(MTB.at("chapters", "data/chapters/" + SLUG + "-" + CH + ".json"), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); }),
+    !EN ? {} : fetch(MTB.at("words", MTB.root + "data/word-links/" + encodeURIComponent(SLUG) + ".json")).then(function (r) {
       if (!r.ok) throw new Error("word links");
       return r.json();
     }).catch(function () { return {}; }),
-    SLUG === "psalms" && CH === 23
+    EN && SLUG === "psalms" && CH === 23   // other languages carry their insights in the chapter file
       ? fetch("data/chapter-insights/psalms-23.json").then(function (r) {
         if (!r.ok) return [];
         return r.json().then(function (entries) { return Array.isArray(entries) ? entries : []; });
@@ -485,13 +502,13 @@
   ]).then(function (res) {
     D = res[1];
     WORD_LINKS = res[2][CH] || {};
-    PAGE.nav = renderHead(res[0], res[3]);
+    PAGE.nav = renderHead(res[0], EN ? res[3] : D.insights || []);
     var m = /^#v(\d+)$/.exec(location.hash);
     if (m) open[m[1]] = true;
     render();
     if (m) setTimeout(function () { var el = document.getElementById("v" + m[1]); if (el) el.scrollIntoView(); }, 150);
   }).catch(function () {
-    head.innerHTML = '<h1 id="ch-title">Not available yet</h1>';
-    main.innerHTML = '<p class="notice">This chapter’s study isn’t on the site yet. <a href="index.html#library">Back to the Library</a> or <button type="button" class="btn btn-outline" data-open-picker>choose another passage</button>.</p>';
+    head.innerHTML = '<h1 id="ch-title">' + esc(T("Not available yet")) + '</h1>';
+    main.innerHTML = '<p class="notice">' + esc(T("This chapter’s study isn’t on the site yet.")) + ' <a href="index.html#library">' + esc(T("Back to the Library")) + '</a> ' + (EN ? "or " : "") + '<button type="button" class="btn btn-outline" data-open-picker>' + esc(T("choose another passage")) + '</button>.</p>';
   });
 })();

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mtb-root" content="/pt/">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Mastering the Bible</title>
+<meta name="description" content="Estudos bíblicos capítulo por capítulo para ajudar você a entender o texto, ver o que poderia passar despercebido e ouvir a voz de Deus.">
+<link rel="icon" href="/assets/images/favicon.ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/ui/mtb.css?v=20261221153434">
+<style>
+.mtb-editions { display:flex; justify-content:flex-end; align-items:center; padding:4px max(12px,calc((100% - 1120px)/2)); background:#f4f7fa; border-bottom:1px solid #d5dfe8; font:600 16px/1.25 "Source Sans 3",sans-serif }
+.mtb-editions a { padding:9px 16px; color:#173a5e; border-radius:5px; text-decoration:underline; text-underline-offset:3px }
+.mtb-editions a[aria-current] { background:#173a5e; color:white; text-decoration:none }
+.mtb-editions a:hover { text-decoration:underline }
+.mtb-missing { margin:0; padding:14px max(16px,calc((100% - 1120px)/2)); background:#fdf3e1; border-bottom:1px solid #e8cf9f; color:#4a3410; font:600 16px/1.4 "Source Sans 3",sans-serif }
+.mtb-editions a:focus-visible { outline:3px solid #ae6912; outline-offset:1px }
+</style>
+<link rel="stylesheet" href="/ui/heart.css?v=2">
+<style>:root{--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}</style>
+</head>
+<body>
+<header id="mtb-top"></header>
+<p role="note" style="margin:0;padding:10px 16px;background:#fdf3e1;border-bottom:1px solid #e8cf9f;color:#4a3410;font:600 15px/1.4 sans-serif;text-align:center">Tradução provisória, para teste. Ainda não foi revisada por um falante nativo. <span lang="en">Draft for testing. Not reviewed by a native speaker.</span></p>
+<nav id="mtb-languages" hidden></nav>
+<p class="mtb-missing" id="mtb-missing" role="status" hidden></p>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Mastering the Bible</h1>
+    <p class="tag">Ajudando pessoas a ouvir a voz de Deus</p>
+    <p class="intro">Queremos que as pessoas aprendam a viver nas Escrituras, a amar as Escrituras, a ouvir Deus por meio das Escrituras e, por fim, a conhecer e amar o Deus das Escrituras.</p>
+    <button type="button" class="btn btn-light btn-big" data-open-picker>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C2 4.7 2.7 4 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+      Escolher um livro e um capítulo
+    </button>
+    <a class="btn btn-light btn-big" id="heart-open" data-needs="heart" href="doc.html?p=about%2Fabout-the-heart-of-mtb.html"><span aria-hidden="true">♡</span> O coração do MTB</a>
+  </div>
+</section>
+
+<dialog id="heart-dialog" data-needs="heart" aria-labelledby="heart-title">
+  <form method="dialog"><button aria-label="Fechar O coração do MTB" autofocus>Fechar ×</button></form>
+  <div class="heart-reading" role="region" aria-labelledby="heart-title">
+    <h2 id="heart-title">O coração do Mastering the Bible</h2>
+    <div id="heart-copy" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<main class="wrap home-main">
+
+  <section class="feature" data-needs="psalms-23" aria-labelledby="start-h">
+    <div class="f-text">
+      <div class="eyebrow">Comece aqui</div>
+      <h2 class="h2" id="start-h">Salmo 23</h2>
+      <p>Davi confessa o SENHOR como seu Pastor, que o supre, permanece com ele no vale mais escuro e o recebe como hóspede de honra para uma vida inteira em Sua casa.</p>
+      <a class="btn" href="chapter.html?book=psalms&amp;c=23">Abrir o estudo →</a>
+    </div>
+    <div class="f-verse">
+      <span>O SENHOR é meu pastor, nada me faltará.</span>
+      <small>Salmo 23:1, BLIVRE</small>
+    </div>
+  </section>
+
+  <section id="library" aria-labelledby="lib-h">
+    <div class="lib-head">
+      <div>
+        <h2 class="h2" id="lib-h">A biblioteca</h2>
+        <p class="lede" id="lib-summary">Carregando a biblioteca…</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Testamento">
+      <button type="button" class="tab" role="tab" id="tab-ot" aria-selected="true" aria-controls="lib-panel" data-t="old-testament">Antigo Testamento</button>
+      <button type="button" class="tab" role="tab" id="tab-nt" aria-selected="false" aria-controls="lib-panel" data-t="new-testament">Novo Testamento</button>
+    </div>
+    <div id="lib-panel" role="tabpanel" aria-labelledby="tab-ot"></div>
+  </section>
+
+  <section aria-labelledby="layers-h">
+    <h2 class="h2" id="layers-h">O que há em cada capítulo</h2>
+    <p class="lede" style="margin-top:6px">Você não precisa usar todas as seções sempre que ler. Comece pelo que precisar.</p>
+    <div class="layers">
+      <div class="layer"><b>1</b><strong>Escritura</strong><span>O capítulo na Bíblia Livre.</span></div>
+      <div class="layer"><b>2</b><strong>Visão geral</strong><span>A ideia central, o contexto e o desenvolvimento do capítulo antes da leitura.</span></div>
+      <div class="layer"><b>3</b><strong>Estudo</strong><span>Versículo por versículo: o significado, uma explicação completa e notas de estudo.</span></div>
+      <div class="layer"><b>4</b><strong>Ouvindo a voz de Deus</strong><span>Algo para observar em cada versículo e o que Deus pode estar dizendo a você.</span></div>
+      <div class="layer"><b>5</b><strong>Reflexões</strong><span>Verdades fundamentais, percepções, Cristo e a vida, e perguntas para levar e compartilhar.</span></div>
+      <div class="layer"><b>6</b><strong>Cultura da igreja</strong><span>Relaciona o capítulo com a cultura da nossa igreja e mostra como é viver esses valores.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer id="mtb-foot"></footer>
+
+<script src="data/locale.js"></script>
+<script src="/ui/config.js"></script>
+<script src="/ui/mtb.js?v=20261221153434"></script>
+<script src="/ui/home.js?v=20261221153434"></script>
+<script src="/ui/heart.js?v=2"></script>
+</body>
+</html>

@@ -15,6 +15,8 @@
     ["meaning", "Meaning"], ["explain", "Explanation"],
     ["refl", "Spirit & Life"], ["notes", "Study Notes"], ["culture", "Culture"]
   ];
+  var SHOW_CULTURE = false;   // Culture is being revised (Dec 24, 2026). Set to true to show its button and section again.
+  if (!SHOW_CULTURE) LAYERS = LAYERS.filter(function (l) { return l[0] !== "culture"; });
   var DEFAULTS = { meaning: 1, explain: 0, refl: 1, notes: 0, culture: 1, ws: 1, tr: "nkjv" };
 
   var settings = (function () {
@@ -306,7 +308,7 @@
           '<span class="grp-cue">' + T(wo ? "Close" : "Open") + (wo ? " ▴" : " ▾") + "</span></button>" +
           (wo ? '<div class="grp-body">' + reflList(D.whole, "whole") + "</div>" : "") + "</section>";
       }
-      if (settings.culture && D.culture && D.culture.length) {
+      if (SHOW_CULTURE && settings.culture && D.culture && D.culture.length) {
         html += '<section aria-labelledby="cult-h" class="culture"><div><div class="eyebrow">' + esc(T("Culture")) + '</div><h2 class="h2" id="cult-h">' + esc(T("Living {0}", bookTitle(D.book) + " " + chapterNo())) + "</h2></div>" +
           D.culture.map(function (c) {
             return '<article class="culture-card"><h3>' + esc(c.title) + "</h3>" + (c.statement ? '<div class="stmt prose">' + c.statement + "</div>" : "") +

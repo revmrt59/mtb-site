@@ -23,6 +23,11 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mtb_convert  # noqa: E402
+try:  # Spirit & Life release list (MTB/Scripts/spirit_life.py). Without it, no Spirit & Life page is published.
+    sys.path.append(str(Path(__file__).resolve().parents[3] / "Scripts"))
+    import spirit_life  # noqa: E402
+except (ImportError, IndexError):
+    spirit_life = None
 
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS_DIR = os.path.join(SITE_ROOT, "books")
@@ -81,8 +86,8 @@ LAYER_KINDS = {
     "orientation": "overview",      # older duplicate of overview
     "explanation": "study",
     "study": "study",
-    "hearing": "hearing",
-    "reflections": "reflections",
+    "hearing": "retired",          # Chapter Hearing left the site in December 2026; never shown
+    "reflections": "reflections",  # Spirit & Life: released files only (see released_spirit_life)
     "eg-culture": "culture",
     "culture": "culture",
     "scripture": "scripture",
@@ -91,8 +96,21 @@ LAYER_KINDS = {
     "outline": "outline",          # published Chapter Outline: the authoritative section list
 }
 # The layers that make a chapter "complete" (Scripture comes from the Bible files).
-CORE_LAYERS = ["overview", "study", "hearing", "reflections"]
-LAYER_ORDER = ["scripture", "overview", "study", "hearing", "reflections", "culture"]
+CORE_LAYERS = ["overview", "study"]
+LAYER_ORDER = ["scripture", "overview", "study", "reflections", "culture"]
+
+
+def released_spirit_life(path, slug, n):
+    """Only a complete page made from a released file, with nothing but Spirit & Life badges, is published."""
+    try:
+        row = spirit_life and spirit_life.released_page(path, slug, n)
+        if not row:
+            return False
+        r = mtb_convert.read_reflections(path, n, 999)
+        cards = r["whole"] + [c for s in r["sections"] for c in s["items"]] + [c for v in r["verses"].values() for c in v]
+        return len(cards) == row["cards"] > 0 and all(c["cat"] in spirit_life.CATEGORIES and c["title"] and c["html"] for c in cards)
+    except Exception:
+        return False
 
 
 def chapter_layers(book_dir, slug, n):
@@ -116,6 +134,9 @@ def chapter_layers(book_dir, slug, n):
             stray.append(name)
             continue
         path = os.path.join(folder, name)
+        if layer == "retired" or (layer == "reflections" and not released_spirit_life(path, slug, n)):
+            stray.append(name + (" (Chapter Hearing is retired)" if layer == "retired" else " (not released for Spirit & Life, or its cards did not all convert)"))
+            continue
         # Skip empty placeholders.
         if os.path.getsize(path) < 400 and layer != "scripture":
             continue
@@ -303,7 +324,7 @@ def build_wisdom(problems, notes):
                  % (shown, len(out["chapters"]), approved, ", drafts included for the pilot" if WISDOM_INCLUDE_DRAFTS else ""))
 
 
-OLD_PAGE_SCRIPTS = ["mtb-word-studies-nav", "mtb-master-word-links"]
+OLD_PAGE_SCRIPTS = ["mtb-word-studies-nav", "mtb-master-word-links", "mtb-hearing-voice", "mtb-reflection-verse"]
 
 
 def stamp_versions():

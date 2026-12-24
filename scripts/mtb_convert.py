@@ -292,31 +292,6 @@ def read_study(path, chapter=None):
     return verses, out
 
 
-def read_hearing(path):
-    root = parse(path)
-    verses = {}
-    for v in root.all("mtb-hearing-verse"):
-        n = verse_num(v)
-        if n is None:
-            continue
-        pairs, cur = [], None
-        for panel in v.all("mtb-hearing-panel"):
-            content = panel.first("mtb-hearing-panel-content") or panel
-            body = clean_html(content)
-            if panel.has("mtb-hearing-notice"):
-                cur = {"observe": body, "hear": ""}
-                pairs.append(cur)
-            elif panel.has("mtb-hearing-hear"):
-                if cur is None or cur["hear"]:
-                    cur = {"observe": "", "hear": body}
-                    pairs.append(cur)
-                else:
-                    cur["hear"] = body
-        if pairs:
-            verses[n] = pairs
-    return verses
-
-
 def read_reflection_level(level):
     items = []
     for el in level.kids():
@@ -356,7 +331,10 @@ def read_reflections(path, chapter, nverses):
     for label, cont in containers:
         rng = parse_range(label, chapter) if label else None
         sec_items = []
-        for level in cont.all("mtb-reflection-level"):
+        levels = cont.all("mtb-reflection-level")
+        if not levels:  # a chapter-wide group is written as one plain card body
+            levels = cont.all("mtb-reflections-card-body")
+        for level in levels:
             h = level.first(tag="h3")
             ht = h.get_text() if h else ""
             items = read_reflection_level(level)
@@ -438,7 +416,7 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
     """files: dict layer -> filename inside books/<t>/<slug>/<###>/"""
     folder = os.path.join(site_root, "books", testament, slug, "%03d" % n)
     data = {"book": name, "slug": slug, "chapter": n, "testament": testament, "verseCount": nverses,
-            "layers": sorted(k for k in files if k in ("overview", "study", "hearing", "reflections", "culture"))}
+            "layers": sorted(k for k in files if k in ("overview", "study", "reflections", "culture"))}
     warn = []
 
     def p(layer):
@@ -450,7 +428,6 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
         except Exception as e:
             warn.append("overview could not be read (%s)" % e)
     study, study_heads = read_study(p("study"), n) if "study" in files else ({}, [])
-    hearing = read_hearing(p("hearing")) if "hearing" in files else {}
     refl = read_reflections(p("reflections"), n, nverses) if "reflections" in files else {"verses": {}, "sections": [], "whole": []}
     if "culture" in files:
         data["culture"] = read_culture(p("culture"))
@@ -517,8 +494,6 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
     verses = {}
     for v in range(1, nverses + 1):
         d = dict(study.get(v, {}))
-        if v in hearing:
-            d["hearing"] = hearing[v]
         if v in refl["verses"]:
             d["reflections"] = refl["verses"][v]
         if d:

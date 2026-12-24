@@ -12,10 +12,10 @@
   if (!EN) TRANSLATIONS = [[LOC.bible.key, LOC.bible.abbreviation]];   // each language has one approved Bible
   var STORE = EN ? "mtb-settings" : "mtb-" + LOC.lang + "-settings";
   var LAYERS = [
-    ["meaning", "Meaning"], ["explain", "Explanation"], ["hear", "Hearing God’s Voice"],
-    ["refl", "Reflections"], ["notes", "Study Notes"], ["culture", "Culture"]
+    ["meaning", "Meaning"], ["explain", "Explanation"],
+    ["refl", "Spirit & Life"], ["notes", "Study Notes"], ["culture", "Culture"]
   ];
-  var DEFAULTS = { meaning: 1, explain: 0, hear: 1, refl: 1, notes: 0, culture: 1, ws: 1, tr: "nkjv" };
+  var DEFAULTS = { meaning: 1, explain: 0, refl: 1, notes: 0, culture: 1, ws: 1, tr: "nkjv" };
 
   var settings = (function () {
     var s = Object.assign({}, DEFAULTS);
@@ -26,7 +26,7 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* ignore */ } }
 
   var D = null, BIBLE = {}, WORDS = null, WORD_LINKS = {}, DICTIONARY = null;
-  var open = {}, hearAll = {}, reflOpen = {}, reflFilter = {}, groupOpen = {}, refocus = null;
+  var open = {}, reflOpen = {}, reflFilter = {}, groupOpen = {}, refocus = null;
 
   function bookTitle(name) { return EN ? (name === "Psalms" ? "Psalm" : name) : MTB.bookTitle(SLUG, name); }
   /* MTB files use English (NKJV) numbers. Where another Bible numbers differently, D.numbers holds what its readers see. */
@@ -131,14 +131,14 @@
     }).join("");
   }
 
-  /* ---------- Reflections list ---------- */
+  /* ---------- Spirit & Life cards (stored as "reflections") ---------- */
   function reflList(items, key) {
     if (!items || !items.length) return "";
     var f = reflFilter[key] || "All", cats = ["All"];
     items.forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
     var html = "";
     if (cats.length > 2 && items.length > 3) {
-      html += '<div class="filters" role="group" aria-label="' + esc(T("Show reflections")) + '">' + cats.map(function (c) {
+      html += '<div class="filters" role="group" aria-label="' + esc(T("Filter Spirit & Life")) + '">' + cats.map(function (c) {
         return '<button type="button" class="filt" data-filter="' + esc(key) + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === f) + '">' + esc(c === "All" ? T("All") : c) + "</button>";
       }).join("") + "</div>";
     }
@@ -160,18 +160,12 @@
     var v = D.verses[n] || {}, html = "";
     if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>' + esc(T("The Meaning")) + '</h3><p>' + esc(v.brief) + "</p></div>";
     if (settings.explain && v.explain) html += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
-    if (settings.hear && v.hearing && v.hearing.length) {
-      var all = !!hearAll[n], shown = all ? v.hearing : v.hearing.slice(0, 1), more = v.hearing.length - 1;
-      html += '<div class="lc hear"><h3>' + esc(T("Hearing God’s Voice")) + '</h3>' + shown.map(function (p) {
-        return '<div class="pair">' + (p.observe ? '<div class="obs">' + p.observe + "</div>" : "") + (p.hear ? '<div class="hr">' + p.hear + "</div>" : "") + "</div>";
-      }).join("") + (more > 0 ? '<button type="button" class="more" data-hear="' + n + '">' + esc(all ? T("Show less") : T("Keep listening ({0} more)", more)) + "</button>" : "") + "</div>";
-    }
     if (settings.refl && v.reflections && v.reflections.length) {
-      html += '<div class="lc"><h3>' + esc(T("Reflections")) + ' · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
+      html += '<div class="lc"><h3>' + esc(T("Spirit & Life")) + ' · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
     }
     if (settings.notes && v.notes) html += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     if (!html) {
-      var any = v.brief || v.explain || (v.hearing && v.hearing.length) || (v.reflections && v.reflections.length) || v.notes;
+      var any = v.brief || v.explain || (v.reflections && v.reflections.length) || v.notes;
       html = '<div class="lc"><p class="set-hint">' + esc(T(any ? "All the layers for this verse are turned off. Turn some on in Reading settings above." : "No study notes for this verse yet.")) + "</p></div>";
     }
     return '<div class="layers-card" id="lc-' + n + '">' + html + "</div>";
@@ -241,7 +235,8 @@
 
   function has(layer) {
     if (layer === "culture") return !!(D.culture && D.culture.length);
-    var key = { meaning: "brief", explain: "explain", hear: "hearing", refl: "reflections", notes: "notes" }[layer];
+    var key = { meaning: "brief", explain: "explain", refl: "reflections", notes: "notes" }[layer];
+    if (layer === "refl" && ((D.whole && D.whole.length) || D.sections.some(function (s) { return s.groups && s.groups.length; }))) return true;
     for (var k in D.verses) { var v = D.verses[k][key]; if (v && (!Array.isArray(v) || v.length)) return true; }
     return false;
   }
@@ -266,7 +261,7 @@
       '<div class="rb-panel" id="rb-panel" role="group" aria-label="' + esc(T("Layers")) + '"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
         '<p class="rb-panel-title">' + esc(T("When I open a verse, show")) + '</p>' +
         LAYERS.map(function (l) {
-          if (avail.indexOf(l) < 0) return !EN ? "" : '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
+          if (avail.indexOf(l) < 0) return !EN || l[0] === "refl" ? "" : '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
           return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + esc(T(l[1])) + "</button>";
         }).join("") +
         '<button type="button" class="rb-done" id="rb-done">' + esc(T("Done")) + '</button>' +
@@ -297,7 +292,7 @@
           (s.groups || []).forEach(function (gr, gi) {
             var gk = "s" + s.start + "-" + gi, go = !!groupOpen[gk];
             html += '<div class="sec-refl' + (go ? " open" : "") + '"><button type="button" class="grp-btn" data-group="' + gk + '" aria-expanded="' + go + '">' +
-              '<span class="grp-title">' + esc(T("Reflect on {0}", bookTitle(D.book) + " " + chapterNo() + ":" + gr.range)) + '</span> <span class="grp-count">· ' + N(gr.items.length, "reflection", "reflections") + "</span> " +
+              '<span class="grp-title">' + esc(T("Spirit & Life") + " · " + bookTitle(D.book) + " " + chapterNo() + ":" + gr.range) + '</span> <span class="grp-count">· ' + gr.items.length + "</span> " +
               '<span class="grp-cue">' + T(go ? "Close" : "Open") + (go ? " ▴" : " ▾") + "</span></button>" +
               (go ? '<div class="grp-body">' + reflList(gr.items, gk) + "</div>" : "") + "</div>";
           });
@@ -307,7 +302,7 @@
       if (settings.refl && D.whole && D.whole.length) {
         var wo = !!groupOpen.whole;
         html += '<section class="whole' + (wo ? " open" : "") + '" aria-labelledby="whole-h"><button type="button" class="grp-btn" data-group="whole" aria-expanded="' + wo + '">' +
-          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + chapterNo() + ":" + ref(1, D.verseCount) + " · " + N(D.whole.length, "reflection", "reflections") + '</span><span class="grp-h2" id="whole-h">' + esc(T(SLUG === "psalms" ? "Reflect on the Whole Psalm" : "Reflect on the Whole Chapter")) + "</span></span>" +
+          '<span class="grp-main"><span class="eyebrow">' + esc(bookTitle(D.book)) + " " + chapterNo() + ":" + ref(1, D.verseCount) + " · " + D.whole.length + '</span><span class="grp-h2" id="whole-h">' + esc(T("Spirit & Life") + ": " + T(SLUG === "psalms" ? "The Whole Psalm" : "The Whole Chapter")) + "</span></span>" +
           '<span class="grp-cue">' + T(wo ? "Close" : "Open") + (wo ? " ▴" : " ▾") + "</span></button>" +
           (wo ? '<div class="grp-body">' + reflList(D.whole, "whole") + "</div>" : "") + "</section>";
       }
@@ -352,8 +347,6 @@
       open[n] = !open[n];
       if (history.replaceState) history.replaceState(null, "", open[n] ? "#v" + n : location.pathname + location.search);
       render();
-    } else if (b.dataset.hear) {
-      hearAll[b.dataset.hear] = !hearAll[b.dataset.hear]; render();
     } else if (b.dataset.refl) {
       reflOpen[b.dataset.refl] = !reflOpen[b.dataset.refl]; render();
     } else if (b.dataset.filter) {

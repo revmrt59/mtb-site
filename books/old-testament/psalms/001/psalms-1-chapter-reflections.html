@@ -1,0 +1,152 @@
+<section data-mtb-source-sha256="0a17cfc2cc032170f9e70762599348230e6d65d2c395eb1d07ead3a4a66765fa" class="mtb-doc mtb-doc--read" data-doc-type="chapter-reflections" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-reflections{--navy:#173a5e;--blue:#2b587f;--gold:#b7832f;--line:#d7e0e8;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 32px;font-family:Arial,Helvetica,sans-serif;color:#1d2935}
+.mtb-chapter-reflections *{box-sizing:border-box}
+.mtb-reflections-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 18px;padding:22px 26px;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc,#e8f0f7)}
+.mtb-reflections-eyebrow{margin:0 0 5px;color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.mtb-reflections-title{margin:0;color:var(--navy);font-size:clamp(1.55rem,3vw,2.25rem)}
+.mtb-reflections-badge{padding:10px 16px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--navy);font-weight:800}
+.mtb-reflections-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px}
+.mtb-reflections-control{border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:8px 12px;color:var(--navy);font-weight:700;cursor:pointer}
+.mtb-reflection-sections{padding:0 4px}
+.mtb-reflection-section{margin:0 0 14px;border:1px solid #cfdae3;border-radius:11px;background:#fff;overflow:hidden}
+.mtb-reflection-section>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;cursor:pointer;background:#f3f7fa;color:var(--navy);font-weight:800;list-style:none}
+.mtb-reflection-section>summary::-webkit-details-marker{display:none}
+.mtb-reflection-section>summary:after{content:'+';font-size:1.3rem;line-height:1}
+.mtb-reflection-section[open]>summary:after{content:'−'}
+.mtb-reflection-section[open]>summary{border-bottom:1px solid #dbe3ea;background:#eaf2f8}
+.mtb-reflection-section-body{padding:16px}
+.mtb-reflection-cards{display:flex;flex-direction:column;gap:16px;width:100%;align-items:stretch}
+.mtb-reflections-card{width:100%;height:auto;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(28,48,66,.045)}
+.mtb-reflections-card-insights{border-top:4px solid var(--blue)}
+.mtb-reflections-card-dwelling{border-top:4px solid var(--gold)}
+.mtb-reflections-card>h2{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e2e8ed;background:#f2f6f9;color:var(--navy);font-size:.98rem}
+.mtb-reflections-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.58;overflow-wrap:anywhere}
+.mtb-reflections-card-body p{margin:0 0 .8em}.mtb-reflections-card-body p:last-child{margin-bottom:0}.mtb-spirit-life-category{color:#7a4b12}
+.mtb-reflections-legacy-subhead{margin:1.05em 0 .45em;color:var(--navy);font-size:1rem}.mtb-reflections-legacy-subhead:first-child{margin-top:0}
+.mtb-reflection-level{padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid #e2e8ed}.mtb-reflection-level:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}.mtb-reflection-level h3{margin:0 0 10px;color:var(--navy);font-size:.95rem}.mtb-reflection-level-section{padding:13px 14px;margin-bottom:16px;border:1px solid #e3d4b7;border-left:4px solid var(--gold);border-radius:8px;background:#fffaf1}.mtb-reflections-card-body ul,.mtb-reflections-card-body ol{margin:.15em 0 .8em;padding-left:1.35em}.mtb-reflections-card-body li{margin:0 0 .42em}
+.mtb-reflections-empty{color:#77818a;font-style:italic}
+@media(max-width:760px){.mtb-reflections-hero{align-items:flex-start;flex-direction:column;padding:19px}.mtb-reflections-controls{display:grid;grid-template-columns:1fr 1fr}.mtb-reflections-control{width:100%}.mtb-reflection-section-body{padding:12px}.mtb-reflections-card-body{padding:14px 15px 16px}}
+</style><div class="mtb-chapter-reflections"><header class="mtb-reflections-hero"><div><p class="mtb-reflections-eyebrow">Spirit &amp; Life</p><h1 class="mtb-reflections-title">Psalms 1</h1></div></header><div class="mtb-reflections-controls"><button type="button" class="mtb-reflections-control" onclick="this.closest(&quot;.mtb-chapter-reflections&quot;).querySelectorAll(&quot;details.mtb-reflection-section&quot;).forEach(function(panel){panel.open=true;});">Expand All</button><button type="button" class="mtb-reflections-control" onclick="this.closest(&quot;.mtb-chapter-reflections&quot;).querySelectorAll(&quot;details.mtb-reflection-section&quot;).forEach(function(panel){panel.open=false;});">Collapse All</button></div><div class="mtb-reflection-sections"><details class="mtb-reflection-section"><summary><span>Psalm 1:1-3 - The Blessed Man Who Delights in the LORD’s Law</span></summary><div class="mtb-reflection-section-body"><div class="mtb-reflection-cards"><article class="mtb-reflections-card mtb-reflections-card-insights"><h2>Spirit &amp; Life</h2><div class="mtb-reflections-card-body"><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:1</h3><p><strong><span class="mtb-spirit-life-category">[Insight]</span> The Danger of the Scorner’s Chair</strong></p>
+<p><em>How settled scorn can keep us from hearing a word of correction.</em></p>
+<p>Notice who occupies the final chair at the end of the drift. When scorn settles in, we can shield ourselves from conviction by making holiness itself the joke.</p>
+<p>Proverbs explains why that seat is so perilous: “A wise son hears his father’s instruction, But a scoffer does not listen to rebuke” (Proverbs 13:1), and “A scoffer seeks wisdom and does not find it” (Proverbs 14:6). Cynicism feels sophisticated from the inside, yet it quietly locks the door against the very correction that could bring us home.</p>
+<p><strong><span class="mtb-spirit-life-category">[Discovery]</span> Answering Eden’s First Temptation</strong></p>
+<p><em>Read Psalm 1 alongside Eden and Jesus’ temptation, and notice whose counsel each person receives.</em></p>
+<p>The first sin in Scripture began not with an outward crime, but with counsel. In Genesis 3:1, the serpent offered a question that reframed God’s word—“Has God indeed said...?”—and Eve listened and took the fruit. After Adam and Eve disobeyed, they lost access to the tree of life.</p>
+<p>Set Adam and Eve’s story beside the opening of Psalm 1. The person who refuses ungodly counsel (v. 1) and delights in God’s instruction (v. 2) flourishes like a tree beside flowing waters (v. 3). Where Adam fell by listening, Jesus met the tempter’s counsel in the wilderness with “It is written” (Matthew 4:4), opening the way back to life for all who belong to Him.</p>
+<p><strong><span class="mtb-spirit-life-category">[Christ &amp; Life]</span> Eating With Sinners Without Their Counsel</strong></p>
+<p><em>The One who lived Psalm 1 without flaw was famous for sitting at tax collectors’ tables.</em></p>
+<p>Verse 1 blesses the person who refuses to stand with sinners or sit with mockers—yet when Jesus came, critics complained to His disciples, “Why does your Teacher eat with tax collectors and sinners?” (Matthew 9:11). What separated Levi’s banquet table from the seat of the scornful?</p>
+<p>Direction of influence. Jesus entered that room as a Physician carrying His Father’s mercy, without once letting the table’s values steer His thinking. United to Him, holiness is not anxious isolation from lost neighbors; it is standing so rooted in the Father’s heart that we can draw near to broken people in love while remaining free from their counsel.</p>
+<p><strong><span class="mtb-spirit-life-category">[Listen]</span> When Ungodly Counsel Sounds Loyal</strong></p>
+<p><em>Advice that leaves God out rarely arrives sounding wicked; it usually sounds sensible and self-protective.</em></p>
+<p>When Jesus told His disciples He was going to the cross, it was loyal Peter who pulled Him aside and urged Him to spare Himself: “Far be it from You, Lord; this shall not happen to You!” (Matthew 16:22). Jesus heard right through the warmth of a friend’s voice to a mindset governed by human interests rather than God’s will.</p>
+<p>What reasonable-sounding advice—from friends, culture, or my own self-protection—has been nudging me away from costly obedience?</p></div><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:2</h3><p><strong><span class="mtb-spirit-life-category">[Discovery]</span> The Lion, the Dove, and Midnight</strong></p>
+<p><em>Isaiah uses the Hebrew verb for “meditates” for two unforgettable sounds that illuminate our night hours.</em></p>
+<p>Elsewhere in the Old Testament, Isaiah uses this same Hebrew verb for “meditates” (hagah, to murmur or utter low sounds) in two striking scenes: a young lion standing low over its prey, refusing to be frightened off by shouting shepherds (Isaiah 31:4), and a dove mourning softly in Hezekiah’s sickness (Isaiah 38:14).</p>
+<p>Both sounds belong to meditating “day and night.” In the wakeful night watches, when anxious thoughts repeat themselves in the dark (Psalm 119:148), biblical meditation is sometimes a lion’s grip that refuses to let go of God’s promise, and sometimes a bruised heart whispering His words through tears.</p>
+<p><strong><span class="mtb-spirit-life-category">[Listen]</span> When Delight in Scripture Feels Thin</strong></p>
+<p><em>Delight in God’s Word is not a test we pass before coming, but an appetite we can ask Him to awaken.</em></p>
+<p>Reading “his delight is in the law of the LORD” can sting on mornings when the Bible feels heavy and lesser appetites pull harder.</p>
+<p>Later in this same book, a worshiper who loved God’s truth still prayed with disarming honesty: “Incline my heart to Your testimonies, And not to covetousness” (Psalm 119:36). Instead of waiting until my heart feels hungry for Scripture, will I bring my divided appetite straight to the Lord and ask Him to bend my desires toward His voice?</p>
+<p><strong><span class="mtb-spirit-life-category">[Seeds]</span> The King’s Secret Handed to Everyone</strong></p>
+<p><em>A compact preaching seed on how Psalm 1 places a royal mandate into ordinary hands.</em></p>
+<p>Under Moses, lifelong daily reading in the Book of the Law was commanded for Israel’s king (Deuteronomy 17:18–19), and day-and-night meditation was charged to Joshua as Israel’s commander (Joshua 1:8). Psalm 1 drops every title and crown—“Blessed is the man”—handing the secret of kings and commanders to every ordinary believer.</p></div><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:3</h3><p><strong><span class="mtb-spirit-life-category">[Foundational Truth]</span> Prospering Inside Joseph’s Prison</strong></p>
+<p><em>Genesis 39 uses this exact Hebrew verb twice for a faithful man in slavery and chains.</em></p>
+<p>Readers can stumble over “whatever he does shall prosper” when two pages later David is running for his life in Psalm 3. Trace that Hebrew verb (tsalach, to prosper or carry through) back to Genesis 39. First while Joseph served as a bought slave, and again while he was locked in Egypt’s prison, Scripture repeats: “the LORD was with him; and whatever he did, the LORD made it to prosper” (Genesis 39:23; compare 39:2–3).</p>
+<p>Joseph’s story encourages us to trust that the Lord can make faithful service fruitful even in an unchosen place. Psalm 1 gives the tree its season, and by the end of the psalm the Lord’s verdict shows which way endures.</p>
+<p><strong><span class="mtb-spirit-life-category">[Christ &amp; Life]</span> A Tree Bears Fruit for Others</strong></p>
+<p><em>Hidden communion with Christ quietly turns a believer’s life into shade, food, and medicine for neighbors.</em></p>
+<p>An orchard tree does not grow fruit to feed itself. Its branches offer shade to tired travelers, its harvest feeds the hungry, and in Scripture’s closing vision of the river of life—carrying verse 3’s unwithering foliage into the new creation—“The leaves of the tree were for the healing of the nations” (Revelation 22:2; compare Ezekiel 47:12).</p>
+<p>As we abide in Christ and drink deeply of the Spirit’s living water (John 7:38–39; 15:5), private hours in God’s Word become public mercy: patience at the dinner table, steadiness under pressure, and quiet shelter for hurting people around us.</p>
+<p><strong><span class="mtb-spirit-life-category">[Listen]</span> Green Leaves Before Harvest Season</strong></p>
+<p><em>Verse 3 separates seasonal fruit from unwithering leaves for believers walking through waiting months.</em></p>
+<p>An orchard tree in Israel does not hang heavy with harvest twelve months a year, yet its green leaves quietly testify that its roots are still reaching water underneath baked soil.</p>
+<p>When visible results are slow in coming, am I straining to force an out-of-season harvest, or staying faithfully rooted where the Lord has planted me?</p></div><div class="mtb-reflection-level mtb-reflection-level-section"><h3>Section Reflections</h3><p><strong><span class="mtb-spirit-life-category">[Insight]</span> Shutting Doors by Loving Something Better</strong></p>
+<p><em>Why verse 1’s refusals cannot survive long without verse 2’s affection.</em></p>
+<p>Read verses 1 through 3 together and watch how God forms a life. Verse 1 closes three doors against ungodly influence, yet an empty room rarely stays empty for long. Verse 2 opens with “But his delight” (chephets, pleasure or strong desire)—the true opposite of verse 1’s cold scorn.</p>
+<p>Willpower alone soon grows weary of saying no to the world’s counsel. Lasting holiness happens by displacement: when the Father’s voice becomes sweeter to us than rival voices, old invitations lose their pull, and verse 3’s fruitfulness grows from within rather than being forced from without.</p>
+<p><strong><span class="mtb-spirit-life-category">[Discovery]</span> Walking and Sitting on Different Ground</strong></p>
+<p><em>Deuteronomy 6 uses the very postures of verse 1 to show how God’s Word fills an ordinary home.</em></p>
+<p>Two of the everyday postures in verse 1—“walks” and “sits”—paired together centuries earlier in Moses’ great charge to families: “And these words which I command you today shall be in your heart. You shall teach them diligently to your children, and shall talk of them when you sit in your house, when you walk by the way, when you lie down, and when you rise up” (Deuteronomy 6:6–7).</p>
+<p>Everyone talks about something while walking down the road and sitting around the table, and everyone carries thoughts into night and morning. The exact ordinary spaces where ungodly counsel recruits a drifting heart are the spaces God designed for His Word to shape a household.</p>
+<p><strong><span class="mtb-spirit-life-category">[Seeds]</span> Straining for Verse-Three Fruit</strong></p>
+<p><em>A single preaching sentence on the root cause of spiritual exhaustion.</em></p>
+<p>Spiritual burnout often sets in when we strain to produce verse-three fruit for God while quietly skipping the verse-two streams where the tree actually drinks.</p></div></div></article></div></div></details><details class="mtb-reflection-section"><summary><span>Psalm 1:4-6 - The Ungodly Like Chaff and the LORD’s Verdict</span></summary><div class="mtb-reflection-section-body"><div class="mtb-reflection-cards"><article class="mtb-reflections-card mtb-reflections-card-insights"><h2>Spirit &amp; Life</h2><div class="mtb-reflections-card-body"><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:4</h3><p><strong><span class="mtb-spirit-life-category">[Insight]</span> Empty Husks From the Same Field</strong></p>
+<p><em>Before the threshing floor, chaff is not a distant weed—it grows right around the grain.</em></p>
+<p>It is easy to picture chaff as something altogether foreign to the harvest. On an ancient farm, chaff was the outer husk attached to the very same stalk as the wheat. All spring long it stood in the same field, soaked up the same rain, and looked part of the crop—until threshing and wind exposed what carried living weight and what was only an empty shell.</p>
+<p>Jesus’ parable pictures wheat and tares, two different plants left growing together until harvest (Matthew 13:30). Psalm 1 pictures chaff blowing away. Both images search us: being near godly things can look much like belonging until God reveals what is there.</p>
+<p><strong><span class="mtb-spirit-life-category">[Listen]</span> Envying Success Before the Wind Rises</strong></p>
+<p><em>In calm weather, life without God rarely looks weightless to the naked eye.</em></p>
+<p>Later in the Psalms, Asaph confesses how nearly his feet slipped: “For I was envious of the boastful, When I saw the prosperity of the wicked” (Psalm 73:3). Verse 4 places heaven’s scales in our hands ahead of time, showing how light ungodly triumph really is once God’s wind blows.</p>
+<p>Whose impressive status or easy shortcuts have stirred quiet envy in me simply because the evening breeze has not yet risen?</p></div><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:5</h3><p><strong><span class="mtb-spirit-life-category">[Insight]</span> Standing Alone, Gathered at Last</strong></p>
+<p><em>Follow the shift from singular to plural across the Hebrew grammar of Psalm 1.</em></p>
+<p>Through the first three verses, the faithful person in Hebrew is strictly singular—“the man” (ha’ish)—standing alone while rebellion travels in plural crowds: “the ungodly,” “sinners,” “the scornful.” Refusing the crowd’s counsel can feel lonely in this present world.</p>
+<p>Watch the numbers turn in verse 5. When judgment arrives, the ungodly scatter like dry husks, and for the first time in the psalm the godly become plural: “the congregation of the righteous” (adat tsaddiqim). The believer willing to walk alone for God’s sake here is not left solitary at the end.</p>
+<p><strong><span class="mtb-spirit-life-category">[Christ &amp; Life]</span> Who Is Able to Stand?</strong></p>
+<p><em>A haunting question running from Psalm 130 to Revelation 6 finds its answer before the Lamb.</em></p>
+<p>Verse 5 warns that the ungodly “shall not stand in the judgment,” pressing an honest question onto every human heart. Psalm 130:3 voices it directly—“If You, LORD, should mark iniquities, O Lord, who could stand?”—and Revelation 6:17 echoes that cry as kings and great men hide from the wrath of the Lamb: “who is able to stand?”</p>
+<p>Turn to the next chapter, Revelation 7:9, 14, and behold heaven’s answer: a multitude no one can count is “standing before the throne and before the Lamb,” clothed in robes made white in His blood. None of us stands on a spotless personal record; we stand forever inside “this grace in which we stand” (Romans 5:2).</p></div><div class="mtb-reflection-level mtb-reflection-level-verse"><h3>Psalm 1:6</h3><p><strong><span class="mtb-spirit-life-category">[Discovery]</span> Known and Kept From Perishing</strong></p>
+<p><em>Psalm 1’s closing words gain depth when read beside the promise of the Good Shepherd.</em></p>
+<p>When Israel groaned under Egypt’s brick kilns, Scripture says, “God looked upon the children of Israel, and God acknowledged them” (Exodus 2:25)—translating the exact Hebrew verb rendered “knows” (yada) here in verse 6. It is the attentive, covenantal knowing of a Deliverer who claims His people in their hardship.</p>
+<p>Set the psalm’s words “knows” and “perish” beside the Good Shepherd’s promise to His sheep: “My sheep hear My voice, and I know them, and they follow Me. And I give them eternal life, and they shall never perish; neither shall anyone snatch them out of My hand” (John 10:27–28).</p>
+<p><strong><span class="mtb-spirit-life-category">[Foundational Truth]</span> Learning to Know the One Who Knows Us</strong></p>
+<p><em>The psalm opens with our attention on God’s Word and closes with God’s attention on us.</em></p>
+<p>Notice the quiet reassurance in how Psalm 1 ends. In verse 2 the believer gives day and night to the LORD’s instruction. In verse 6 the LORD knows the believer’s way. We come to Scripture with the freedom of people already known by the One who speaks.</p>
+<p>Paul makes the same humbling turn when he writes, “after you have known God, or rather are known by God” (Galatians 4:9). Let that shape the way you open His Word tomorrow. You are learning to know the One who already knows you.</p>
+<p><strong><span class="mtb-spirit-life-category">[Christ &amp; Life]</span> When the Way Is a Person</strong></p>
+<p><em>Why the ungodly road itself vanishes while the righteous path endures into eternity.</em></p>
+<p>Verse 6 says subtly that “the way (derek) of the ungodly shall perish”—not merely that travelers stumble, but that the road itself runs out into nothing, with no future in God. Set that disappearing track beside Moses’ parting call to choose life—“for He is your life” (Deuteronomy 30:19–20)—and Jesus’ words to His disciples: “I am the way, the truth, and the life” (John 14:6).</p>
+<p>Fittingly, the earliest Christians simply called following Jesus “the Way” (Acts 9:2; 24:14). When your daily path is union with the living Christ, the road beneath your feet does not run out into sand.</p>
+<p><strong><span class="mtb-spirit-life-category">[Listen]</span> Resting on an Unfamiliar Stretch</strong></p>
+<p><em>Verse 6 promises that the LORD knows our way, even when we cannot make sense of this turn.</em></p>
+<p>Lord, You see the road ahead when all I can see is this turn.</p>
+<p>Where the path feels steep or hidden right now, can I take the next faithful step knowing my Father already sees the whole way home?</p></div><div class="mtb-reflection-level mtb-reflection-level-section"><h3>Section Reflections</h3><p><strong><span class="mtb-spirit-life-category">[Foundational Truth]</span> Showing the End While Time Remains</strong></p>
+<p><em>Why a book full of mercy places the word “perish” right at its front door.</em></p>
+<p>Ending Israel’s first psalm on the stark word “perish” is neither coldness nor gloating. For believers suffering wrong that earthly courts ignore, verses 5 and 6 bring deep steadiness: evil does not get away with anything, and we can leave our case in the Judge’s hands.</p>
+<p>At the same time, naming the cliff’s edge before the journey goes any further is an act of divine mercy. Through Ezekiel, the Lord pleaded, “I have no pleasure in the death of the wicked, but that the wicked turn from his way and live. Turn, turn from your evil ways!” (Ezekiel 33:11). God shows where the road ends while there is still time to change roads.</p>
+<p><strong><span class="mtb-spirit-life-category">[Seeds]</span> Three Clocks Ticking in Psalm 1</strong></p>
+<p><em>A three-movement teaching progression across the psalm’s three distinct measures of time.</em></p>
+<p>Psalm 1 steadies impatient hearts by keeping three different clocks in their proper order:</p>
+<p>• Day and night (v. 2) — Today’s faithfulness: God’s Word belongs in our mouth across ordinary work and rest right now.</p>
+<p>• In its season (v. 3) — God’s patient timing: Fruit ripens on the Gardener’s calendar, freeing us from panic during hidden winter months.</p>
+<p>• In the judgment (v. 5) — Eternity’s verdict: Midday snapshots can deceive; only the Judge’s courtroom reveals what truly had weight.</p></div></div></article></div></div></details><details class="mtb-reflection-section"><summary><span>Chapter-Wide Reflections</span></summary><div class="mtb-reflection-section-body"><div class="mtb-reflection-cards"><article class="mtb-reflections-card mtb-reflections-card-insights"><h2>Spirit &amp; Life</h2><div class="mtb-reflections-card-body"><p><strong><span class="mtb-spirit-life-category">[Insight]</span> From Aleph to Tav</strong></p>
+<p><em>The first and last letters of the Hebrew alphabet frame a memorable detail in the Psalter’s opening song.</em></p>
+<p>Look at the first and last words of Psalm 1 in Hebrew. Its opening word, “Blessed” (ashrei), starts with Aleph, the first letter of the Hebrew alphabet; its closing word, “shall perish” (toved), starts with Tav, the final letter. Those letters make a memorable picture for the full sweep of the psalm, from blessing at the start to the end of the ungodly way.</p>
+<p>And notice how this untitled doorway prepares us for all 150 psalms. A collection that crescendos in Psalm 150:6 with “Let everything that has breath praise the LORD!” begins without a single musical cue or sung chorus—setting a quiet listener before God’s Word first, because true worship starts by letting God speak to us before we sing to Him.</p>
+<p><strong><span class="mtb-spirit-life-category">[Discovery]</span> Two Psalms, Two Kinds of Murmuring</strong></p>
+<p><em>One unexpected Hebrew verb binds Psalm 1’s quiet reader and Psalm 2’s raging nations into a single gateway.</em></p>
+<p>Psalms 1 and 2 both stand without titles, bracketed by a shared blessing—“Blessed is the man” (1:1) and “Blessed are all those who put their trust in Him” (2:12). Look just beneath the English surface and an even sharper link appears. The exact Hebrew verb translated “meditates” in Psalm 1:2 (hagah) returns immediately in Psalm 2:1, where the rebellious peoples “plot” (hagah, mutter or rehearse) a vain thing against the LORD and His Anointed.</p>
+<p>Every human heart is murmuring over something: either turning God’s instruction over in delight, or rehearsing resistance to His rule. And for anyone whom Psalm 1 convicts of standing on the wrong road, Psalm 2 opens the arms of grace: “Kiss the Son, lest He be angry, And you perish in the way... Blessed are all those who put their trust in Him” (Psalm 2:12).</p>
+<p><strong><span class="mtb-spirit-life-category">[Christ &amp; Life]</span> The Blessed Man on the Cursed Tree</strong></p>
+<p><em>At Calvary, the only sinless Man of Psalm 1 exchanged places with windblown chaff.</em></p>
+<p>Read honestly before God, Psalm 1 exposes every one of us: we have all lent an ear to ungodly counsel and known seasons when delight in God’s law grew cold. Only Jesus Christ walked this portrait without a single flaw—refusing every dark counsel, delighting to do the Father’s will with God’s law within His heart (Psalm 40:8; Hebrews 10:7), and standing as the living Tree whose leaf never withered.</p>
+<p>Yet to rescue sinners who could not stand in verse 5’s judgment, the truly Blessed Man allowed Himself to be hung on a dead wooden tree, “having become a curse for us” (Galatians 3:13; 1 Peter 2:24). Bearing the storm of judgment in our place, Christ now transplants all who trust Him beside the Spirit’s living streams—making former chaff into “trees of righteousness, The planting of the LORD, that He may be glorified” (Isaiah 61:3).</p></div></article></div></div></details></div></div>
+</section>

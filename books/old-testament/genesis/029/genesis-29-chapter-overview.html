@@ -1,0 +1,71 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 29</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>Jacob reaches Haran, meets and loves Rachel, and serves Laban seven years for her, but Laban deceives him with Leah, and while Jacob loves Rachel more, the LORD sees unloved Leah and gives her sons, including Judah.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Genesis 29 follows God’s promise at Bethel in Genesis 28 to keep Jacob wherever he goes. Jacob arrives among his mother’s family in Haran, where he will build his household.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 29:1–8 — The Well in the East</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 29:9–14 — Jacob Meets Rachel</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 29:15–30 — Leah Given in Place of Rachel</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 29:31–35 — The LORD Sees Leah</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“And she conceived again and bore a son, and said, ‘Now I will praise the LORD.’ Therefore she called his name Judah. Then she stopped bearing.” (Genesis 29:35)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>God’s promise to keep Jacob proves true at once. He reaches a well near Haran just as Rachel arrives with her father’s sheep. Jacob waters the flock, kisses Rachel, and weeps. Laban welcomes him as his own flesh and bone.</p>
+<p>Then Jacob, the deceiver, is deceived. He serves seven years for Rachel, “and they seemed only a few days to him because of the love he had for her” (29:20). But on the wedding night Laban gives him Leah instead. When Jacob protests, Laban explains that the firstborn must marry before the younger. The account echoes Genesis 27. There the younger son passed himself off as the firstborn, and here the firstborn daughter is passed off as the younger. After Leah’s wedding week Laban gives Rachel to Jacob as well, and then Jacob serves another seven years for her.</p>
+<p>The chapter ends with grace. Jacob loves Rachel more, but “the LORD saw that Leah was unloved” (29:31) and opened her womb. Leah hopes each son will win her husband’s love. With her fourth son, her words change: “Now I will praise the LORD” (29:35). She names him Judah.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="genesis-2918-the-well-in-the-east">Genesis 29:1–8 — The Well in the East</h2>
+<p>Jacob comes to a well in the land of the East, where shepherds from Haran tell him they know Laban and that Rachel is coming with the sheep.</p>
+<h2 id="genesis-29914-jacob-meets-rachel">Genesis 29:9–14 — Jacob Meets Rachel</h2>
+<p>Jacob rolls the stone from the well, waters Rachel’s flock, kisses her, and weeps. Laban runs to welcome him as his relative.</p>
+<h2 id="genesis-291530-leah-given-in-place-of-rachel">Genesis 29:15–30 — Leah Given in Place of Rachel</h2>
+<p>Jacob serves seven years for Rachel, but Laban gives him Leah and says that the firstborn must marry first. After Leah’s wedding week Jacob receives Rachel also, and then he serves another seven years for her.</p>
+<h2 id="genesis-293135-the-lord-sees-leah">Genesis 29:31–35 — The LORD Sees Leah</h2>
+<p>The LORD sees that Leah is unloved and opens her womb. She bears Reuben, Simeon, Levi, and Judah, and with Judah she turns to praise the LORD.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Genesis 29 shows how painful deceit is to the one who suffers it. The man who deceived his father is now deceived by his uncle. The narrator lets readers see the likeness, but he does not say that God caused Laban’s deceit to punish Jacob. What the chapter does show is that God did not abandon Jacob, and that through this painful household the tribes of Israel began.</p>
+<p>Leah’s story shows that God sees the overlooked. She was unloved by her husband but not by the LORD. Her son Judah became the tribe of David’s kings, and from Judah came Jesus, the Lion of the tribe of Judah (Revelation 5:5). God’s greatest blessings often come through the people others pass by.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>God’s guiding hand.</strong> Jacob arrives just as Rachel comes to the well (29:1–9).</p>
+<p><strong>Love and service.</strong> Jacob’s years for Rachel seem like a few days (29:20).</p>
+<p><strong>The deceiver deceived.</strong> Laban gives Jacob the firstborn in place of Rachel (29:23–26).</p>
+<p><strong>God sees the unloved.</strong> The LORD opens Leah’s womb (29:31).</p>
+<p><strong>From longing to praise.</strong> Leah names Judah, saying she will praise the LORD (29:35).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>People of the East (29:1).</strong> The peoples living east of Canaan, here in the region of Haran.</p>
+<p><strong>Bone and my flesh (29:14).</strong> A way of saying close family.</p>
+<p><strong>Week (29:27).</strong> The seven-day wedding celebration for Leah.</p>
+<p><strong>Unloved (29:31).</strong> Loved less than Rachel; Leah felt rejected by her husband.</p>
+<p><strong>Judah (29:35).</strong> Leah’s fourth son, whose name sounds like the Hebrew for praise.</p></div></article></div></details></div>
+</section>

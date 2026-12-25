@@ -1,6 +1,6 @@
-MTB site build - 2026-12-24 18:32
+MTB site build - 2026-12-24 20:52
 
-Ready: 278 chapters in 21 books (182 complete with all core layers).
+Ready: 328 chapters in 22 books (232 complete with all core layers).
 
 NEEDS ATTENTION (12)
   - Exodus 1–5, 17: missing study
@@ -16,5 +16,7 @@ NEEDS ATTENTION (12)
   - 2 John 1: missing study
   - 3 John 1: missing study
 
-FYI, NOT SHOWN ON THE SITE (0)
-  none
+FYI, NOT SHOWN ON THE SITE (3)
+  - Proverbs Wisdom: 900 units from 31 chapters (31 approved chapters, drafts included for the pilot)
+  - Life of Jesus tag check: 7 probably wrong tags, 30 to look at (data/loc-tag-check.txt)
+  - Life of Jesus: 191 events listed; 182 approved, 9 draft written

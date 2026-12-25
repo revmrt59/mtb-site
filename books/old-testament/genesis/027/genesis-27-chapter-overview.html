@@ -1,0 +1,76 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 27</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>Isaac intends to bless Esau, but Rebekah and Jacob use deceit to obtain the blessing, which Isaac confirms, leaving Esau bitter and murderous and forcing Jacob to flee to Laban.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Genesis 27 comes after God’s word to Rebekah that the older would serve the younger (Genesis 25:23) and Esau’s sale of the birthright. It sends Jacob away from home in Genesis 28.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 27:1–4 — Isaac Plans to Bless Esau</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 27:5–17 — Rebekah’s Plan</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 27:18–29 — Jacob Receives the Blessing</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 27:30–40 — Esau’s Bitter Cry</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 27:41–46 — Jacob Must Flee</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“So Esau hated Jacob because of the blessing with which his father blessed him, and Esau said in his heart, ‘The days of mourning for my father are at hand; then I will kill my brother Jacob.’” (Genesis 27:41)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>God had already declared that the older would serve the younger. Yet everyone in this family acts as though the outcome depends on them. Isaac plans to bless Esau. Rebekah overhears and devises a plan, Jacob lies to his blind father, “I am Esau your firstborn” (27:19), and Esau weeps for what he had treated lightly.</p>
+<p>Isaac blesses Jacob with abundance, rule, and the promise that those who bless him will be blessed. When Esau arrives, Isaac trembles and says of Jacob, “indeed he shall be blessed” (27:33). The blessing stands. Esau cries out with an exceedingly great and bitter cry, but what was given cannot be taken back.</p>
+<p>The deceit wins the blessing but costs the family dearly. Esau hates Jacob and plans to kill him, and Rebekah must send her favorite son away. God’s purpose goes forward, but not because the family’s methods were right. Isaac himself says, “Your brother came with deceit” (27:35).</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="genesis-2714-isaac-plans-to-bless-esau">Genesis 27:1–4 — Isaac Plans to Bless Esau</h2>
+<p>Old and nearly blind, Isaac asks Esau to hunt game and prepare a meal so that he can bless him before he dies.</p>
+<h2 id="genesis-27517-rebekahs-plan">Genesis 27:5–17 — Rebekah’s Plan</h2>
+<p>Rebekah overhears and has Jacob bring young goats so she can prepare the meal. She dresses Jacob in Esau’s clothes and covers his hands with goatskins.</p>
+<h2 id="genesis-271829-jacob-receives-the-blessing">Genesis 27:18–29 — Jacob Receives the Blessing</h2>
+<p>Jacob tells his father he is Esau. Isaac is suspicious of the voice but eats, kisses him, and blesses him with plenty, rule, and blessing on those who bless him.</p>
+<h2 id="genesis-273040-esaus-bitter-cry">Genesis 27:30–40 — Esau’s Bitter Cry</h2>
+<p>Esau comes in, and Isaac trembles and confirms the blessing on Jacob. Esau cries bitterly, and Isaac gives him a lesser word about living by the sword.</p>
+<h2 id="genesis-274146-jacob-must-flee">Genesis 27:41–46 — Jacob Must Flee</h2>
+<p>Esau hates Jacob and plans to kill him. Rebekah urges Jacob to flee to Laban in Haran and tells Isaac she is weary of the Hittite women.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Genesis 27 shows that God’s purposes stand even when people pursue them in wrong ways. He did not need Rebekah’s scheme or Jacob’s lies, and those choices brought years of separation and fear. The chapter warns against thinking that a right goal excuses a wrong method.</p>
+<p>It also shows the weight of a father’s blessing. Isaac confirms the blessing he has spoken over Jacob (27:33), and Esau cannot recover it. Esau weeps over what he has lost, but his sorrow turns into a plan to kill his brother (27:41). Hebrews 12:16–17 uses his tears to warn against treating God’s gifts lightly. It does not teach that God turns away a sinner who truly repents. Hebrews 11:20 also says that by faith Isaac blessed Jacob and Esau concerning things to come, and in Genesis 28 Isaac blesses Jacob again, this time knowing who he is.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>God’s purpose and human scheming.</strong> The family schemes over a blessing God already promised (27:1–17).</p>
+<p><strong>Deception.</strong> Jacob lies to his father to gain the blessing (27:18–24).</p>
+<p><strong>The irrevocable blessing.</strong> Isaac says of Jacob, “indeed he shall be blessed” (27:33).</p>
+<p><strong>Bitter loss.</strong> Esau cries out for a blessing he cannot regain (27:34–38).</p>
+<p><strong>Consequences of sin.</strong> Esau’s hatred drives Jacob from home (27:41–45).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Savory food (27:4).</strong> A tasty meal of game that Isaac loved.</p>
+<p><strong>Blessing (27:4).</strong> A father’s solemn words conveying favor and future to his son.</p>
+<p><strong>Firstborn (27:19).</strong> The eldest son, who normally received the chief blessing.</p>
+<p><strong>Dew of heaven (27:28).</strong> A picture of God’s life-giving provision for crops.</p>
+<p><strong>Haran (27:43).</strong> The town in Mesopotamia where Laban lived.</p></div></article></div></details></div>
+</section>

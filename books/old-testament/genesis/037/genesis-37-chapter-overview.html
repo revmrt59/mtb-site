@@ -1,0 +1,81 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 37</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>Jacob’s favoritism and Joseph’s dreams stir his brothers to hatred, and they throw him into a pit and sell him into Egypt, deceiving their father, who mourns Joseph as dead.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Genesis 37 begins the history of Jacob’s family, focused on Joseph, which runs to the end of Genesis. It follows the record of Esau in Genesis 36 and brings Joseph to Egypt.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:1–4 — Israel Loves Joseph</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:5–11 — Joseph’s Dreams</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:12–17 — Joseph Seeks His Brothers</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:18–24 — Cast into the Pit</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:25–28 — Sold to the Traders</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 37:29–36 — Jacob Mourns Joseph</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“Now Israel loved Joseph more than all his children, because he was the son of his old age. Also he made him a tunic of many colors.” (Genesis 37:3)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The trouble begins at home. “Now Israel loved Joseph more than all his children” (37:3), and he gives Joseph a tunic of many colors. The brothers hate Joseph and cannot speak peaceably to him. Then Joseph tells two dreams in which his family bows down to him, and their hatred grows. Even Jacob rebukes him, though he keeps the matter in mind.</p>
+<p>When Joseph comes to check on them, the brothers see their chance. “We shall see what will become of his dreams!” (37:20), they say. Reuben persuades them not to kill him, hoping to rescue him, and Judah proposes selling him. They sell their brother for twenty shekels of silver, dip his tunic in goat’s blood, and let their father believe a wild beast has killed him.</p>
+<p>Jacob refuses to be comforted. The reader knows more than he does. Joseph is alive, and he is being carried to Egypt. The brothers meant to end Joseph’s dreams, but God will use their act to bring them true (50:20).</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="genesis-3714-israel-loves-joseph">Genesis 37:1–4 — Israel Loves Joseph</h2>
+<p>Jacob dwells in Canaan. Israel loves Joseph more than his other sons and gives him a tunic of many colors, and his brothers hate him.</p>
+<h2 id="genesis-37511-josephs-dreams">Genesis 37:5–11 — Joseph’s Dreams</h2>
+<p>Joseph dreams that his brothers’ sheaves bow to his, and then that the sun, moon, and eleven stars bow to him. His brothers hate him more, and his father rebukes him but keeps the matter in mind.</p>
+<h2 id="genesis-371217-joseph-seeks-his-brothers">Genesis 37:12–17 — Joseph Seeks His Brothers</h2>
+<p>Israel sends Joseph to see how his brothers are doing at Shechem, and a man directs him to Dothan.</p>
+<h2 id="genesis-371824-cast-into-the-pit">Genesis 37:18–24 — Cast into the Pit</h2>
+<p>The brothers plot to kill the dreamer, but Reuben persuades them to throw him into a pit instead, hoping to rescue him.</p>
+<h2 id="genesis-372528-sold-to-the-traders">Genesis 37:25–28 — Sold to the Traders</h2>
+<p>Judah proposes selling Joseph rather than killing him, and the brothers sell him for twenty shekels of silver to traders bound for Egypt.</p>
+<h2 id="genesis-372936-jacob-mourns-joseph">Genesis 37:29–36 — Jacob Mourns Joseph</h2>
+<p>The brothers dip Joseph’s tunic in goat’s blood and send it to Jacob, who mourns and refuses comfort. Joseph is sold in Egypt to Potiphar.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Genesis 37 shows how a father’s favoritism and his sons’ hatred and envy can tear a family apart (37:3–4, 11). Joseph’s telling of his dreams adds to the conflict, but Genesis does not say why he told them. James 3:16 warns that where envy and self-seeking exist, confusion and every evil thing are there. The brothers’ sin began in the heart before it reached the pit.</p>
+<p>The chapter also begins one of Scripture’s great pictures of Christ. Joseph, the beloved son, is hated by his brothers and sold for silver. Jesus was rejected by His own and betrayed for silver as well. The tunic first marks Jacob’s favor. It can also bring to mind the Father’s delight in His beloved Son (Matthew 3:17) and the garments the soldiers took from Jesus at the cross (John 19:23–24). Through Joseph God kept many people alive in a famine (50:20). Through Christ He does something greater and saves sinners.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Favoritism.</strong> Israel loves Joseph more than his brothers (37:3).</p>
+<p><strong>God-given dreams.</strong> Joseph’s dreams point to his future honor (37:5–11).</p>
+<p><strong>Envy and hatred.</strong> The brothers cannot speak peaceably to Joseph (37:4, 11).</p>
+<p><strong>Betrayal.</strong> The brothers sell Joseph for twenty shekels of silver (37:28).</p>
+<p><strong>Grief and deception.</strong> Jacob mourns a son he believes is dead (37:31–35).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Tunic of many colors (37:3).</strong> A special garment showing Jacob’s favor toward Joseph.</p>
+<p><strong>Sheaves (37:7).</strong> Bundles of cut grain in Joseph’s first dream.</p>
+<p><strong>Pit (37:24).</strong> An empty cistern into which the brothers threw Joseph.</p>
+<p><strong>Ishmaelites (37:25).</strong> A trading caravan; Genesis also calls the traders Midianites.</p>
+<p><strong>The grave (37:35).</strong> The realm of the dead, where Jacob expects to go down mourning for Joseph.</p></div></article></div></details></div>
+</section>

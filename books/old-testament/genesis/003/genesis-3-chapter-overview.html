@@ -1,0 +1,81 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 3</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The man and woman distrust God’s word and eat from the forbidden tree, bringing shame, judgment, and exile, yet God seeks them out, clothes them, and promises that the woman’s Seed will crush the serpent’s head.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Genesis 3 follows directly from the single command of Genesis 2:16–17. It explains how sin and death entered God’s good world, and it carries the first promise of the Redeemer.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:1–7 — The Serpent’s Deception</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:8–13 — Where Are You?</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:14–15 — The Curse on the Serpent and the Promise</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:16–19 — Judgment on the Woman and the Man</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:20–21 — Eve and the Tunics of Skin</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 3:22–24 — Sent Out of Eden</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“And I will put enmity Between you and the woman, And between your seed and her Seed; He shall bruise your head, And you shall bruise His heel.” (Genesis 3:15)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The serpent’s first move is to question God’s word, and his second is to deny it: “You will not surely die” (3:4). He paints God as holding something back. The woman sees that the tree is good for food and desirable to make one wise, and she and Adam take what God had withheld. Sin begins as distrust of God’s goodness.</p>
+<p>The results come at once. Their eyes are opened to their own shame, and they hide from the God who made them. Yet it is God who comes looking, calling, “Where are you?” (3:9). He calls them to account and speaks judgment, but before the judgment on the man and woman He speaks a promise to the serpent. The woman’s Seed will bruise the serpent’s head, though the serpent will bruise His heel.</p>
+<p>Even the exile is shaped by mercy. God clothes them with tunics of skin and guards the way to the tree of life so they will not live forever in their fallen state.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="genesis-317-the-serpents-deception">Genesis 3:1–7 — The Serpent’s Deception</h2>
+<p>The serpent questions and then contradicts God’s word. The woman eats from the forbidden tree and gives to her husband, and their eyes are opened to their nakedness.</p>
+<h2 id="genesis-3813-where-are-you">Genesis 3:8–13 — Where Are You?</h2>
+<p>Adam and his wife hide when they hear the LORD God in the garden. He calls to Adam, who blames the woman, and the woman says the serpent deceived her.</p>
+<h2 id="genesis-31415-the-curse-on-the-serpent-and-the-promise">Genesis 3:14–15 — The Curse on the Serpent and the Promise</h2>
+<p>The LORD God curses the serpent and puts enmity between the serpent and the woman, and between its seed and her Seed, who will bruise its head.</p>
+<h2 id="genesis-31619-judgment-on-the-woman-and-the-man">Genesis 3:16–19 — Judgment on the Woman and the Man</h2>
+<p>God announces multiplied pain and conflict for the woman. The ground is cursed for the man’s sake, and he will toil until he returns to the dust.</p>
+<h2 id="genesis-32021-eve-and-the-tunics-of-skin">Genesis 3:20–21 — Eve and the Tunics of Skin</h2>
+<p>Adam names his wife Eve, the mother of all living. The LORD God makes tunics of skin and clothes them.</p>
+<h2 id="genesis-32224-sent-out-of-eden">Genesis 3:22–24 — Sent Out of Eden</h2>
+<p>God sends the man out of the garden and places cherubim and a flaming sword to guard the way to the tree of life.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Genesis 3 explains why the world is broken. Sin entered through one man, and death through sin (Romans 5:12), and every human heart has followed the same path of distrust and self-rule. The chapter is honest about shame, blame, and the curse, but it does not end there.</p>
+<p>God moves toward sinners before they move toward Him. The promise of Genesis 3:15 is fulfilled in Christ, who shared our humanity so that through death He might destroy the one who had the power of death, the devil (Hebrews 2:14). Revelation 12:9 names the ancient serpent, and Revelation 22:1–3 shows the tree of life open again to God’s people.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Doubting God’s word.</strong> The serpent questions and then denies what God said (3:1–5).</p>
+<p><strong>Shame and hiding.</strong> Sin breaks the couple’s openness with each other and with God (3:7–10).</p>
+<p><strong>God seeks the sinner.</strong> The LORD God calls, “Where are you?” (3:9).</p>
+<p><strong>The first gospel promise.</strong> The woman’s Seed will bruise the serpent’s head (3:15).</p>
+<p><strong>Mercy in judgment.</strong> God clothes the couple and guards the tree of life (3:21–24).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Serpent (3:1).</strong> The creature through which the adversary spoke, later called the devil and Satan.</p>
+<p><strong>Enmity (3:15).</strong> Lasting hostility God sets between the serpent and the woman and their offspring.</p>
+<p><strong>Seed (3:15).</strong> Offspring, here focused on the one who will crush the serpent’s head.</p>
+<p><strong>Desire (3:16).</strong> In MTB’s reading, a desire to contend for mastery, as in Genesis 4:7.</p>
+<p><strong>Cherubim (3:24).</strong> Heavenly beings God stations to guard the way to the tree of life.</p></div></article></div></details></div>
+</section>

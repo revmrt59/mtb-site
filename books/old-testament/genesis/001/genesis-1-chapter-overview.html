@@ -1,0 +1,86 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 1</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>God creates the heavens and the earth by His word, brings light, order, and fullness to a formless and empty world, and crowns His very good work by making man, male and female, in His own image to rule the earth under Him.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>Genesis 1 opens the Bible before any people, nation, or covenant exists. It presents God alone as Creator and sets the stage for the whole story of Scripture.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:1–2 — In the Beginning</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:3–5 — The First Day: Light</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:6–8 — The Second Day: The Firmament</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:9–13 — The Third Day: Land, Seas, and Plants</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:14–19 — The Fourth Day: The Lights</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:20–23 — The Fifth Day: Sea Creatures and Birds</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Genesis 1:24–31 — The Sixth Day: Living Creatures and Mankind</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“So God created man in His own image; in the image of God He created him; male and female He created them.” (Genesis 1:27)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The chapter begins with God and nothing else: “In the beginning God created the heavens and the earth” (1:1). He needs no material to work with and no rival to overcome. He speaks, and it is so. Again and again God speaks, and each word brings light out of darkness, order out of what was formless, and fullness out of what was empty.</p>
+<p>The pattern of the days shows a Creator who works with purpose. The first three days form realms, and the next three fill them. Again and again God sees that what He has made is good. The Spirit of God hovering over the waters (1:2) and the plural “Let Us make man” (1:26) leave room for the fuller revelation that all things were made through the Son (John 1:1–3).</p>
+<p>The account rises to its peak on the sixth day. God makes man in His own image, male and female, blesses them, and gives them dominion over the earth. Then He looks at everything He has made, “and indeed it was very good” (1:31).</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="genesis-112-in-the-beginning">Genesis 1:1–2 — In the Beginning</h2>
+<p>God creates the heavens and the earth. The earth is without form and void, and the Spirit of God hovers over the waters.</p>
+<h2 id="genesis-135-the-first-day-light">Genesis 1:3–5 — The First Day: Light</h2>
+<p>God speaks light into being, sees that it is good, and divides light from darkness, naming them Day and Night.</p>
+<h2 id="genesis-168-the-second-day-the-firmament">Genesis 1:6–8 — The Second Day: The Firmament</h2>
+<p>God makes a firmament to divide the waters below from the waters above and calls it Heaven.</p>
+<h2 id="genesis-1913-the-third-day-land-seas-and-plants">Genesis 1:9–13 — The Third Day: Land, Seas, and Plants</h2>
+<p>God gathers the waters so dry land appears and calls them Earth and Seas. The earth brings forth grass, herbs, and fruit trees according to their kinds.</p>
+<h2 id="genesis-11419-the-fourth-day-the-lights">Genesis 1:14–19 — The Fourth Day: The Lights</h2>
+<p>God sets lights in the heavens to divide day from night and mark signs, seasons, days, and years, making the sun, the moon, and the stars.</p>
+<h2 id="genesis-12023-the-fifth-day-sea-creatures-and-birds">Genesis 1:20–23 — The Fifth Day: Sea Creatures and Birds</h2>
+<p>God fills the waters with living creatures and the air with birds, and He blesses them to be fruitful and multiply.</p>
+<h2 id="genesis-12431-the-sixth-day-living-creatures-and-mankind">Genesis 1:24–31 — The Sixth Day: Living Creatures and Mankind</h2>
+<p>God makes the land animals and then makes man in His image, male and female, blessing them with fruitfulness and dominion. He gives plants for food and sees that everything He has made is very good.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Genesis 1 tells us who God is before it tells us anything else. He is the Creator of all things, distinct from what He made and sovereign over it. The world is not an accident and not a god. It is God’s good work, spoken into being by His command and made for His purpose. John later reveals that the eternal Word who was with God in the beginning is the Son, and that all things were made through Him (John 1:1–3, 14). Paul confirms that all things were created through the Son and for Him (Colossians 1:16).</p>
+<p>The chapter also tells us who we are. Every person bears the image of God, and that image grounds human worth even after the fall (Genesis 9:6). We were made to know God, reflect Him, and care for His world under His rule. Genesis leaves open the length of the days and the age of the earth, but it leaves no doubt about the Maker.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>God’s creative word.</strong> God speaks and creation comes into being (1:3–24).</p>
+<p><strong>Order and fullness.</strong> God forms realms and then fills them over six days (1:3–31).</p>
+<p><strong>The goodness of creation.</strong> God repeatedly sees that His work is good (1:4–31).</p>
+<p><strong>The image of God.</strong> Man, male and female, is made in God’s image (1:26–27).</p>
+<p><strong>Blessing and dominion.</strong> God blesses humanity and entrusts the earth to its care (1:28).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Without form, and void (1:2).</strong> The earth’s unshaped and unfilled condition before God ordered and filled it.</p>
+<p><strong>Firmament (1:6).</strong> The expanse God set between the waters below and the waters above, called Heaven.</p>
+<p><strong>According to its kind (1:11).</strong> God’s ordered design for plants and animals to reproduce after their own kinds.</p>
+<p><strong>Image and likeness (1:26).</strong> Humanity’s unique standing as God’s representatives who reflect Him in His world.</p>
+<p><strong>Dominion (1:26).</strong> The rule God entrusts to humanity over the earth and its creatures, exercised under Him.</p></div></article></div></details></div>
+</section>

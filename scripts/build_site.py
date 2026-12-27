@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mtb_convert  # noqa: E402
-try:  # Spirit & Life release list (MTB/Scripts/spirit_life.py). Without it, no Spirit & Life page is published.
+try:  # Match Spirit & Life pages to their published Word masters.
     sys.path.append(str(Path(__file__).resolve().parents[3] / "Scripts"))
     import spirit_life  # noqa: E402
 except (ImportError, IndexError):
@@ -87,7 +87,7 @@ LAYER_KINDS = {
     "explanation": "study",
     "study": "study",
     "hearing": "retired",          # Chapter Hearing left the site in December 2026; never shown
-    "reflections": "reflections",  # Spirit & Life: released files only (see released_spirit_life)
+    "reflections": "reflections",  # Existing public route for Spirit & Life.
     "eg-culture": "culture",
     "culture": "culture",
     "scripture": "scripture",
@@ -101,7 +101,7 @@ LAYER_ORDER = ["scripture", "overview", "study", "reflections", "culture"]
 
 
 def released_spirit_life(path, slug, n):
-    """Only a complete page made from a released file, with nothing but Spirit & Life badges, is published."""
+    """Only include complete pages that match their published Word versions."""
     try:
         row = spirit_life and spirit_life.released_page(path, slug, n)
         if not row:
@@ -135,7 +135,7 @@ def chapter_layers(book_dir, slug, n):
             continue
         path = os.path.join(folder, name)
         if layer == "retired" or (layer == "reflections" and not released_spirit_life(path, slug, n)):
-            stray.append(name + (" (Chapter Hearing is retired)" if layer == "retired" else " (not released for Spirit & Life, or its cards did not all convert)"))
+            stray.append(name + (" (Chapter Hearing is retired)" if layer == "retired" else " (no matching published Spirit & Life source, or incomplete card conversion)"))
             continue
         # Skip empty placeholders.
         if os.path.getsize(path) < 400 and layer != "scripture":
@@ -531,7 +531,9 @@ def main():
                         if set(layers) - {"scripture", "outline"} == {"overview"} and layers["overview"].endswith("-orientation.html"):
                             notes.append("%s %d: only an old orientation file is here, so the chapter is not listed: %s" % (name, n, layers["overview"]))
                             continue
-                        if "study" not in layers and "overview" not in layers:
+                        # A released Spirit & Life chapter can be read while
+                        # its Chapter Overview and Study are still in progress.
+                        if not {"study", "overview", "reflections"}.intersection(layers):
                             continue
                         have = [l for l in LAYER_ORDER if l in layers]
                         missing = [l for l in CORE_LAYERS if l not in layers]

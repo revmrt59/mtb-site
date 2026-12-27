@@ -294,17 +294,20 @@ def read_study(path, chapter=None):
 
 def read_reflection_level(level):
     items = []
+    marked_titles = any(el.has("mtb-spirit-life-card-title") for el in level.kids())
     for el in level.kids():
         if el.tag == "h3":
             continue
         lead = [c for c in el.children if c.tag or c.text.strip()] if el.tag == "p" else []
         st = lead[0] if lead and lead[0].tag in ("strong", "b") else None
         cat_node = st.first("mtb-spirit-life-category") if st else None
-        if st is not None:
+        if st is not None and (not marked_titles or el.has("mtb-spirit-life-card-title")):
             cat = cat_node.get_text().strip("[] ") if cat_node else ""
             if cat_node:
                 cat_node.remove()
-            title = st.get_text().strip().rstrip(".").strip()
+            title = st.get_text().strip()
+            if not marked_titles:
+                title = title.rstrip(".").strip()
             st.remove()
             body = clean_html(el)
             items.append({"cat": cat or "Reflection", "title": title, "html": "<p>" + body + "</p>" if body else ""})

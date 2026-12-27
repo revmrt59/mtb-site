@@ -1,0 +1,79 @@
+<section class="mtb-doc mtb-doc--read" data-doc-type="chapter-overview" data-mtb-status="complete">
+<style>
+.mtb-print-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0 4px}
+.mtb-print-button{appearance:none;border:1px solid #b9c8d5;border-radius:8px;background:#fff;padding:9px 14px;color:#173a5e;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}
+.mtb-print-button:hover{background:#f2f6f9}
+@media print{
+  @page{size:auto;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  .mtb-print-controls,.mtb-study-controls,.mtb-reflections-controls{display:none!important}
+  .mtb-doc{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .mtb-overview-hero,.mtb-study-hero,.mtb-reflections-hero,.mtb-culture-hero{box-shadow:none!important;background:#fff!important;border-color:#777!important}
+  .mtb-overview-grid,.mtb-reflections-grid,.mtb-culture-grid,.mtb-study-verse-grid{display:block!important}
+  .mtb-overview-card,.mtb-reflections-card,.mtb-culture-card,.mtb-study-verse,.mtb-study-verse-panel,.mtb-intro-card{
+    display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0 0 12pt!important;
+    break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:#fff!important;color:#000!important
+  }
+  details.mtb-study-verse,details.mtb-reflection-section{display:block!important;overflow:visible!important}
+  details.mtb-study-verse>summary,details.mtb-reflection-section>summary{display:flex!important;background:#fff!important;color:#000!important;border-bottom:1px solid #777!important}
+  details.mtb-study-verse>summary:after,details.mtb-reflection-section>summary:after{display:none!important}
+  details.mtb-study-verse>.mtb-study-verse-body,details.mtb-reflection-section>.mtb-reflection-section-body{display:block!important}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000!important}
+  p,li{orphans:3;widows:3}
+  a{color:#000!important;text-decoration:none!important}
+  a[href]::after{content:none!important}
+}
+</style>
+<div class="mtb-print-controls"><button type="button" class="mtb-print-button" onclick="(function(button){var doc=button.closest('.mtb-doc')||document;var panels=Array.prototype.slice.call(doc.querySelectorAll('details'));panels.forEach(function(panel){panel.open=true;});window.print();})(this)">&#128438; Print This Page</button></div>
+<style>
+.mtb-chapter-overview-dashboard{--mtb-navy:#173a5e;--mtb-navy-2:#2b587f;--mtb-gold:#b7832f;--mtb-blue-soft:#eef4f9;--mtb-border:#d7e0e8;--mtb-text:#1d2935;width:100%;max-width:1600px;margin:0 auto;padding:2px 4px 30px;color:var(--mtb-text);font-family:Arial,Helvetica,sans-serif}.mtb-chapter-overview-dashboard *{box-sizing:border-box}
+.mtb-overview-glance{margin:0 0 18px;overflow:hidden;border:1px solid #cbd8e3;border-radius:14px;background:linear-gradient(135deg,#f7fafc 0%,#e8f0f7 100%);box-shadow:0 4px 15px rgba(28,48,66,.045)}
+.mtb-overview-glance-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 13px;border-bottom:1px solid rgba(23,58,94,.12);background:var(--mtb-blue-soft)}
+.mtb-overview-eyebrow{margin:0 0 4px;color:var(--mtb-gold);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.mtb-overview-title{margin:0;color:var(--mtb-navy);font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.1}.mtb-overview-badge{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(23,58,94,.18);border-radius:999px;background:#fff;color:var(--mtb-navy);font-weight:800}
+.mtb-overview-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 22px 13px;background:#fff}.mtb-overview-glance-item{min-width:0;padding:10px 12px;font-size:1rem;line-height:1.42}.mtb-overview-glance-item:nth-child(even){border-left:1px solid rgba(23,58,94,.11)}.mtb-overview-glance-label{display:inline;color:var(--mtb-navy);font-weight:800}.mtb-overview-glance-content{display:inline}.mtb-overview-glance-content p{display:inline;margin:0}.mtb-overview-glance-structure .mtb-overview-glance-content{display:block;margin-top:4px}.mtb-overview-glance-structure ul,.mtb-overview-glance-structure ol{margin:4px 0 0;padding-left:1.25em}.mtb-overview-glance-structure li{margin:0 0 2px}.mtb-overview-glance-structure li p{display:block;margin:0}.mtb-overview-glance-keyverse .mtb-overview-glance-content{font-style:italic}
+.mtb-overview-deeper{margin:0}.mtb-overview-deeper>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:14px 18px;border:1px solid #cbd8e3;border-radius:10px;background:#f4f7fa;color:var(--mtb-navy);font-size:1rem;font-weight:800;user-select:none}.mtb-overview-deeper>summary::-webkit-details-marker{display:none}.mtb-overview-deeper>summary::after{content:'+';font-size:1.35rem;line-height:1}.mtb-overview-deeper[open]>summary{margin-bottom:16px;border-color:#b8cad9;background:#eef4f9}.mtb-overview-deeper[open]>summary::after{content:'−'}
+.mtb-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}.mtb-overview-card{min-width:0;overflow:hidden;border:1px solid var(--mtb-border);border-top:4px solid var(--mtb-navy-2);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(28,48,66,.055)}.mtb-overview-card-heart{grid-column:1/-1}.mtb-overview-card-sections{grid-column:1/span 6}.mtb-overview-card-matters{grid-column:7/span 6}.mtb-overview-card-themes{grid-column:1/span 6}.mtb-overview-card-words{grid-column:7/span 6}.mtb-overview-card-psalm-author{grid-column:1/span 4}.mtb-overview-card-psalm-occasion{grid-column:5/span 4}.mtb-overview-card-psalm-kind{grid-column:9/span 4}.mtb-overview-card-header{margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebf0;background:var(--mtb-blue-soft);color:var(--mtb-navy);font-size:.96rem;font-weight:800}.mtb-overview-card-body{padding:16px 18px 18px;font-size:1rem;line-height:1.48;overflow-wrap:anywhere}.mtb-overview-card-heart .mtb-overview-card-body{font-size:1.04rem}.mtb-overview-card-body p{margin:0 0 .72em}.mtb-overview-card-body p:last-child{margin-bottom:0}.mtb-overview-card-body ul,.mtb-overview-card-body ol{margin:0;padding-left:1.25em}.mtb-overview-card-body li{margin:0 0 .35em}
+@media(max-width:980px){.mtb-overview-card{grid-column:span 6!important}.mtb-overview-card-heart{grid-column:1/-1!important}.mtb-overview-glance-grid{grid-template-columns:1fr}.mtb-overview-glance-item:nth-child(even){border-left:0}.mtb-overview-glance-item+.mtb-overview-glance-item{border-top:1px solid rgba(23,58,94,.09)}}
+@media(max-width:760px){.mtb-overview-grid{grid-template-columns:1fr}.mtb-overview-card{grid-column:1/-1!important}.mtb-overview-glance-head{align-items:flex-start;flex-direction:column;padding:17px 18px 12px}.mtb-overview-glance-grid{padding:6px 10px 12px}.mtb-overview-glance-item{padding:9px 8px}.mtb-overview-deeper>summary{padding:13px 15px}}
+@media print{.mtb-overview-deeper>summary{display:none!important}.mtb-overview-deeper:not([open])>.mtb-overview-grid{display:grid!important}}
+</style><div class="mtb-chapter-overview-dashboard"><section class="mtb-overview-glance" aria-labelledby="mtb-at-a-glance-title"><div class="mtb-overview-glance-head"><div><p class="mtb-overview-eyebrow">Chapter Overview</p><h1 id="mtb-at-a-glance-title" class="mtb-overview-title">At a Glance</h1></div><div class="mtb-overview-badge">Chapter 23</div></div><div class="mtb-overview-glance-grid"><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Main Idea: </span><div class="mtb-overview-glance-content"><p>The LORD gives Israel a calendar of rest, worship, remembrance, harvest joy, and atonement that orders their time around His saving care.</p></div></div><div class="mtb-overview-glance-item"><span class="mtb-overview-glance-label">Setting: </span><div class="mtb-overview-glance-content"><p>The previous chapters explained what Israel brings to the sanctuary. Leviticus 23 orders when the congregation gathers and gives the people days to remember God's works together, beginning with the Sabbath in all their dwellings.</p></div></div><div class="mtb-overview-glance-item mtb-overview-glance-structure"><span class="mtb-overview-glance-label">Chapter Outline: </span><div class="mtb-overview-glance-content"><ul>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:1–3 — The Sabbath</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:4–8 — Passover and Unleavened Bread</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:9–14 — The Firstfruits Sheaf</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:15–22 — The Feast of Weeks</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:23–25 — The Feast of Trumpets</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:26–32 — The Day of Atonement</p>
+</div></li>
+<li><div data-custom-style="List Bullet">
+<p>Leviticus 23:33–44 — The Feast of Tabernacles</p>
+</div></li>
+</ul></div></div><div class="mtb-overview-glance-item mtb-overview-glance-keyverse"><span class="mtb-overview-glance-label">Key Verse: </span><div class="mtb-overview-glance-content"><p>“The feasts of the LORD, which you shall proclaim to be holy convocations, these are My feasts.” (Leviticus 23:2)</p></div></div></div></section><details class="mtb-overview-deeper"><summary>Go Deeper</summary><div class="mtb-overview-grid"><article class="mtb-overview-card mtb-overview-card-heart"><h2 class="mtb-overview-card-header">The Heart of the Chapter</h2><div class="mtb-overview-card-body"><p>The year moves with what the LORD gives. Israel keeps Passover and Unleavened Bread at the time of its rescue from Egypt. The first sheaf and the later loaves bring the harvest before Him from its beginning. Even at the height of the harvest, the farmer leaves food for people without a field of their own. In the seventh month a trumpet summons the people, atonement calls them to humble themselves, and the Feast of Tabernacles ends with rejoicing. The people live in booths so later generations will remember the shelter the LORD gave Israel when He brought them out. Rest, repentance, provision, and joy all have their own place because the LORD has made Israel's time His own.</p></div></article><article class="mtb-overview-card mtb-overview-card-sections"><h2 class="mtb-overview-card-header">Chapter Sections</h2><div class="mtb-overview-card-body"><h2 id="leviticus-2313-the-sabbath">Leviticus 23:1–3 — The Sabbath</h2>
+<p>The seventh day is a solemn rest and a holy gathering in all Israel's dwellings.</p>
+<h2 id="leviticus-2348-passover-and-unleavened-bread">Leviticus 23:4–8 — Passover and Unleavened Bread</h2>
+<p>Passover begins at twilight on the fourteenth day. Unleavened Bread begins the following day and lasts seven days.</p>
+<h2 id="leviticus-23914-the-firstfruits-sheaf">Leviticus 23:9–14 — The Firstfruits Sheaf</h2>
+<p>Israel brings the first sheaf to the priest before eating from the new crop. He waves it before the LORD on the day after the Sabbath.</p>
+<h2 id="leviticus-231522-the-feast-of-weeks">Leviticus 23:15–22 — The Feast of Weeks</h2>
+<p>Counting from the sheaf leads to the fiftieth day, when two leavened loaves are presented. Harvesters also leave gleanings for the poor and foreigner.</p>
+<h2 id="leviticus-232325-the-feast-of-trumpets">Leviticus 23:23–25 — The Feast of Trumpets</h2>
+<p>The first day of the seventh month is marked by rest, the blowing of trumpets, and a holy gathering.</p>
+<h2 id="leviticus-232632-the-day-of-atonement">Leviticus 23:26–32 — The Day of Atonement</h2>
+<p>The tenth day is a solemn rest in which the people humble themselves before the LORD as atonement is made.</p>
+<h2 id="leviticus-233344-the-feast-of-tabernacles">Leviticus 23:33–44 — The Feast of Tabernacles</h2>
+<p>After harvest the people rejoice before the LORD and live in booths to remember His care when He brought them out of Egypt.</p></div></article><article class="mtb-overview-card mtb-overview-card-matters"><h2 class="mtb-overview-card-header">Why This Chapter Matters</h2><div class="mtb-overview-card-body"><p>Christ is our Passover, and Paul connects Unleavened Bread with sincerity and truth (1 Corinthians 5:7–8). Christ rises as the firstfruits (1 Corinthians 15:20–23), and the Spirit comes at Pentecost (Acts 2:1–4). Israel's later feasts also give pictures of the hope ahead. Trumpets looks toward Christ's appearing (1 Thessalonians 4:16), Atonement toward Israel's repentance and cleansing through His sacrifice (Zechariah 12:10, 13:1, Hebrews 10:10–14), and Tabernacles toward God's dwelling with His people (Revelation 21:3). The pictures give substance to hope while the timing remains open.</p></div></article><article class="mtb-overview-card mtb-overview-card-themes"><h2 class="mtb-overview-card-header">Key Themes to Watch For</h2><div class="mtb-overview-card-body"><p><strong>Time belongs to the LORD.</strong> The gatherings and rests are appointed by Him (23:2–4, 23:37–38).</p>
+<p><strong>Harvest and hospitality.</strong> The first yield is given to the LORD and the field edges are left for others (23:10–14, 23:22).</p>
+<p><strong>Humbling and rejoicing.</strong> Atonement and Tabernacles give distinct responses their place in the same month (23:26–43).</p></div></article><article class="mtb-overview-card mtb-overview-card-words"><h2 class="mtb-overview-card-header">Key Words &amp; Concepts</h2><div class="mtb-overview-card-body"><p><strong>Holy convocation.</strong> A gathering the LORD appoints for His people.</p>
+<p><strong>The day after the Sabbath.</strong> The firstfruits sheaf starts the count to fifty days. The weekly Sabbath is the preferred reading, while the first festival rest is another established reading (23:11, 23:15–16).</p>
+<p><strong>Booths.</strong> Temporary shelters that recall Israel's journey from Egypt and the LORD's care (23:42–43).</p></div></article></div></details></div>
+</section>

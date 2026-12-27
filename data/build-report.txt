@@ -1,9 +1,10 @@
-MTB site build - 2026-12-24 20:52
+MTB site build - 2026-12-26 18:58
 
-Ready: 328 chapters in 22 books (232 complete with all core layers).
+Ready: 354 chapters in 23 books (232 complete with all core layers).
 
-NEEDS ATTENTION (12)
+NEEDS ATTENTION (13)
   - Exodus 1–5, 17: missing study
+  - Leviticus 1–15, 17–27: missing study
   - 1 Samuel 1–5: missing study
   - 1 Chronicles 1: missing study
   - Psalms 1–19, 21–22, 24–48, 52, 58, 70, 117, 119: missing study

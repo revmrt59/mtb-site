@@ -34,19 +34,17 @@
     box.hidden = false;
   }
 
+  // One compact tile per book. Tapping it opens the passage chooser at that book,
+  // where its chapters, Book Overview, Reader Questions and other pages are listed.
   function card(b) {
-    var full = b.ready.filter(function (r) { return r.complete; }).length;
-    var note = b.ready.length ? N(b.ready.length, "chapter ready", "chapters ready") : T("Chapter studies coming");
-    var link = b.overview
-      ? '<a class="bc-link" href="' + MTB.bookUrl(b.slug) + '">' + esc(T("Book Overview")) + '</a>'
-      : (MTB.locale.lang === "en" ? '<span class="bc-link bc-missing">Book Overview coming</span>' : "");
-    if (b.faq) note += ' &middot; <a class="bc-link" href="' + MTB.bookUrl(b.slug) + '#faq">' + esc(T("Reader Questions")) + '</a>';
-    return '<article class="book-card">' +
-      '<div class="bc-top"><h4>' + esc(b.name) + "</h4>" + link + "</div>" +
-      '<div class="bc-note">' + note + "</div>" +
-      '<div class="chips">' + b.ready.map(function (r) {
-        return '<a class="chip" href="' + MTB.chapterUrl(b.slug, r.n) + '" aria-label="' + esc(b.name) + " " + (r.d || r.n) + '">' + (r.d || r.n) + "</a>";
-      }).join("") + "</div></article>";
+    var n = b.ready.length, all = n && n === b.chapters;
+    var note = !n ? T("Chapter studies coming") : all ? (b.chapters === 1 ? T("1 chapter") : T("All {0} chapters", b.chapters)) : T("{0} of {1} chapters", n, b.chapters);
+    var pct = b.chapters ? Math.round(100 * n / b.chapters) : 0;
+    return '<button type="button" class="book-tile' + (all ? " done" : n ? "" : " later") + '" data-open-picker data-book="' + esc(b.slug) + '" aria-label="' + esc(b.name) + ", " + esc(note) + '">' +
+      '<span class="bt-name">' + esc(b.name) + "</span>" +
+      '<span class="bt-note">' + esc(note) + "</span>" +
+      '<span class="bt-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+      "</button>";
   }
 
   MTB.library().then(function (lib) {

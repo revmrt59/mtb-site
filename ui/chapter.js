@@ -173,6 +173,101 @@
     return '<div class="layers-card" id="lc-' + n + '">' + html + "</div>";
   }
 
+  /* ---------- Quick look: the lettered circles on each verse ----------
+     m = Meaning, e = Explanation, s = Spirit & Life, n = Study Notes. A tap pops up that one part without opening the
+     verse, whatever the Layers settings are. Tap outside, the ×, the same letter or Esc to close.
+     English only for now: the other languages have no approved label for Spirit & Life yet. */
+  var QUICK = [["meaning", "m", "Meaning"], ["explain", "e", "Explanation"], ["refl", "s", "Spirit & Life"], ["notes", "n", "Study Notes"]];
+  var quick = null, quickBox = null;   // quick = { v: verse, k: part } while the pop-up is open
+  function quickHas(n, k) {
+    var v = D.verses[n] || {};
+    return k === "meaning" ? !!v.brief : k === "explain" ? !!v.explain : k === "notes" ? !!v.notes : !!(v.reflections && v.reflections.length);
+  }
+  function quickOn() { return EN && QUICK.some(function (q) { return has(q[0]) && Object.keys(D.verses).some(function (n) { return quickHas(n, q[0]); }); }); }
+  function quickButtons(n) {
+    if (!QUICK.some(function (q) { return quickHas(n, q[0]); })) return "";
+    return '<span class="v-quick" role="group" aria-label="Quick look at verse ' + n + '">' + QUICK.map(function (q) {
+      if (!quickHas(n, q[0])) return '<span class="vq-none"></span>';   // keeps each letter in its usual place
+      return '<button type="button" class="vq" data-q="' + q[0] + '" data-qv="' + n + '" aria-haspopup="dialog" title="' + esc(q[2]) + '" aria-label="' + esc(q[2] + ", verse " + n) + '">' + q[1] + "</button>";
+    }).join("") + "</span>";
+  }
+  function quickButton() { return quick && main.querySelector('.vq[data-qv="' + quick.v + '"][data-q="' + quick.k + '"]'); }
+  function markQuick() {
+    main.querySelectorAll(".vq.on").forEach(function (b) { b.classList.remove("on"); });
+    var b = quickButton(); if (b) b.classList.add("on");
+  }
+  function showQuick(n, k) {
+    var v = D.verses[n], fresh = !quick;
+    if (!quickBox) {
+      quickBox = document.createElement("div");
+      quickBox.className = "vq-pop"; quickBox.tabIndex = -1; quickBox.setAttribute("role", "dialog");
+      quickBox.addEventListener("click", onQuickClick);
+      document.body.appendChild(quickBox);
+    }
+    quick = { v: n, k: k };
+    var key = "q" + n, body;
+    if (k === "meaning") body = '<div class="lc meaning"><p>' + esc(v.brief) + "</p></div>";
+    else if (k === "explain") body = '<div class="lc"><div class="prose">' + v.explain + "</div></div>";
+    else if (k === "notes") body = '<div class="lc notes"><div class="prose">' + v.notes + "</div></div>";
+    else {
+      if (v.reflections.length === 1 && reflOpen[key + "-0"] === undefined) reflOpen[key + "-0"] = true;
+      body = '<div class="lc">' + reflList(v.reflections, key) + "</div>";
+    }
+    var title = bookTitle(D.book) + " " + chapterNo() + ":" + verseNo(n);
+    quickBox.setAttribute("aria-label", title);
+    quickBox.innerHTML = '<div class="vq-head"><strong>' + esc(title) + '</strong><button type="button" class="vq-x" aria-label="Close">×</button></div>' +
+      '<div class="vq-tabs">' + QUICK.map(function (q) {
+        return quickHas(n, q[0]) ? '<button type="button" data-part="' + q[0] + '" aria-pressed="' + (q[0] === k) + '">' + esc(q[2]) + "</button>" : "";
+      }).join("") + '</div><div class="vq-body">' + body + "</div>";
+    quickBox.hidden = false;
+    markQuick();
+    placeQuick();
+    if (fresh) quickBox.focus({ preventScroll: true });
+  }
+  function placeQuick() {
+    var st = quickBox.style, row = document.querySelector("#v" + quick.v + " .v-line").getBoundingClientRect();
+    st.left = st.top = st.maxHeight = "";
+    if (window.innerWidth < 700) {   // phone: a sheet at the bottom; move the verse up if the sheet covers it
+      var hidden = row.bottom - quickBox.getBoundingClientRect().top + 8;
+      if (hidden > 0) window.scrollBy(0, Math.min(hidden, Math.max(0, row.top - bar.getBoundingClientRect().bottom)));
+      return;
+    }
+    var top = bar.getBoundingClientRect().bottom + 8, below = window.innerHeight - row.bottom - 16, above = row.top - top - 8;
+    var h = quickBox.offsetHeight, under = below >= Math.min(h, 320) || below >= above;
+    st.maxHeight = Math.max(200, under ? below : above) + "px";
+    h = quickBox.offsetHeight;
+    var text = document.querySelector("#v" + quick.v + " .v-text").getBoundingClientRect();
+    st.left = window.pageXOffset + Math.max(12, Math.min(text.left - 16, window.innerWidth - quickBox.offsetWidth - 24)) + "px";
+    st.top = window.pageYOffset + (under ? row.bottom : row.top - h) + "px";
+  }
+  function hideQuick(refocusLetter) {
+    if (!quick) return;
+    var b = quickButton();
+    quick = null; quickBox.hidden = true; markQuick();
+    if (refocusLetter && b) b.focus({ preventScroll: true });
+  }
+  function onQuickClick(e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("vq-x")) { hideQuick(true); return; }
+    if (b.dataset.part) { showQuick(quick.v, b.dataset.part); quickBox.querySelector('[data-part="' + quick.k + '"]').focus({ preventScroll: true }); return; }
+    var again = "";
+    if (b.dataset.refl) { reflOpen[b.dataset.refl] = !reflOpen[b.dataset.refl]; again = '[data-refl="' + b.dataset.refl + '"]'; }
+    else if (b.dataset.filter) { reflFilter[b.dataset.filter] = b.dataset.cat; again = '[data-cat="' + b.dataset.cat + '"]'; }
+    else return;
+    var y = quickBox.querySelector(".vq-body").scrollTop;
+    showQuick(quick.v, quick.k);
+    quickBox.querySelector(".vq-body").scrollTop = y;
+    var f = quickBox.querySelector(again); if (f) f.focus({ preventScroll: true });
+  }
+  // A tap outside only closes the pop-up; it does not also open the verse that was tapped.
+  document.addEventListener("click", function (e) {
+    if (!quick || quickBox.contains(e.target) || e.target.closest(".vq")) return;
+    hideQuick(false);
+    if (main.contains(e.target) && !e.target.closest("a")) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  window.addEventListener("resize", function () { if (quick) placeQuick(); });
+
   /* ---------- Page ---------- */
   function nameOf(x) { return MTB.bookTitle(x.slug, x.name) + " " + x.d; }
   function renderInsights(entries) {
@@ -272,7 +367,7 @@
 
   function render() {
     loadBible(settings.tr).catch(function () { return {}; }).then(function (text) {
-      var html = "";
+      var html = "", quickLook = quickOn();
       D.sections.forEach(function (s) {
         html += '<section class="sec" id="s' + s.start + '" aria-labelledby="sh' + s.start + '">';
         if (s.title || D.sections.length > 1) {
@@ -284,10 +379,10 @@
         }
         for (var n = s.start; n <= s.end; n++) {
           var o = !!open[n];
-          html += '<div class="verse' + (o ? " open" : "") + '" id="v' + n + '">' +
+          html += '<div class="verse' + (o ? " open" : "") + '" id="v' + n + '"><div class="v-line">' +
             '<button type="button" class="v-row" data-v="' + n + '" aria-expanded="' + o + '" aria-controls="lc-' + n + '">' +
             '<span class="v-num">' + verseNo(n) + '</span><span class="v-text">' + verseHtml(text[String(n)], String(n)) + "</span>" +
-            '<span class="v-cue">' + T(o ? "Close" : "Study") + (o ? " ▴" : " ▾") + "</span></button>" +
+            '<span class="v-cue">' + T(o ? "Close" : "Study") + (o ? " ▴" : " ▾") + "</span></button>" + (quickLook ? quickButtons(String(n)) : "") + "</div>" +
             (o ? layersCard(String(n)) : "") + "</div>";
         }
         if (settings.refl) {
@@ -323,6 +418,8 @@
         (nav.next ? '<a class="btn btn-outline" href="' + MTB.chapterUrl(nav.next.slug, nav.next.n) + '">' + esc(nameOf(nav.next)) + " ›</a>" : "") + "</nav>";
       var y = window.scrollY;
       main.innerHTML = html;
+      main.classList.toggle("has-quick", quickLook);
+      markQuick();
       main.classList.toggle("ws-on", !!settings.ws && settings.tr === "nkjv");
       renderBar();
       if (refocus) { var f = bar.querySelector(refocus); if (f) f.focus(); refocus = null; }
@@ -344,7 +441,10 @@
     if (ws && main.classList.contains("ws-on")) { e.stopPropagation(); e.preventDefault(); onWordClick(ws); return; }
     var b = t.closest("button");
     if (!b) return;
-    if (b.dataset.v) {
+    if (b.dataset.q) {
+      hideWord();
+      if (quick && quick.v === b.dataset.qv && quick.k === b.dataset.q) hideQuick(true); else showQuick(b.dataset.qv, b.dataset.q);
+    } else if (b.dataset.v) {
       var n = b.dataset.v;
       open[n] = !open[n];
       if (history.replaceState) history.replaceState(null, "", open[n] ? "#v" + n : location.pathname + location.search);
@@ -475,7 +575,7 @@
   }
   document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest(".ws")) hideWord(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { hideWord(); var p = bar.querySelector(".rb-panel"); if (p && !p.hidden) { p.hidden = true; bar.querySelector("#rb-layers").focus(); } }
+    if (e.key === "Escape") { hideWord(); hideQuick(true); var p = bar.querySelector(".rb-panel"); if (p && !p.hidden) { p.hidden = true; bar.querySelector("#rb-layers").focus(); } }
   });
   window.addEventListener("scroll", function () { if (!pop.hidden) hideWord(); }, { passive: true });
 

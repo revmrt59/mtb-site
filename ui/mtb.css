@@ -822,3 +822,39 @@ html:not([lang^="en"]) .rb-inner { flex-wrap: wrap; padding-top: 6px; padding-bo
 .book-tile.later { background: transparent; border-style: dashed; }
 .book-tile.later .bt-name { color: var(--ink-2); font-weight: 600; }
 .book-tile.later .bt-bar { visibility: hidden; }
+
+/* ---------- Quick look: lettered circles on each verse (m, e, s, n) and their pop-up ---------- */
+.v-line { position: relative; }
+.verse.open > .v-line > .v-row { background: var(--tint); }
+.v-quick { position: absolute; left: 52px; bottom: 10px; display: flex; gap: 10px; }
+.has-quick .v-row { padding-bottom: 54px; }
+.vq, .vq-none { width: 34px; height: 34px; flex: none; }
+.vq { padding: 0 0 2px; border: 1px solid #b9c8d5; border-radius: 50%; background: #fff; color: var(--navy); font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1; cursor: pointer; }
+.vq:hover { border-color: var(--navy); background: var(--tint); }
+.vq.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (min-width: 700px) {
+  .v-quick { left: 58px; top: 17px; bottom: auto; display: grid; grid-template-columns: repeat(2, 32px); gap: 6px; }
+  .vq, .vq-none { width: 32px; height: 32px; }
+  .has-quick .v-row { padding-bottom: 16px; min-height: 104px; }
+  .has-quick .v-text { margin-left: 74px; }
+}
+@media (min-width: 1000px) {
+  .v-quick { grid-template-columns: repeat(4, 32px); }
+  .has-quick .v-row { min-height: 0; }
+  .has-quick .v-text { margin-left: 150px; }
+}
+.vq-pop { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 62vh; display: flex; flex-direction: column; background: #fff; border: 1px solid #c5d3df; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 40px rgba(15,42,69,.28); overflow: hidden; }
+.vq-pop[hidden] { display: none; }
+.vq-pop:focus { outline: 0; }
+.vq-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 16px; font-family: var(--serif); font-size: 18px; color: var(--navy); }
+.vq-x { width: 44px; height: 44px; border: 0; background: transparent; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.vq-tabs { flex: none; display: flex; padding: 0 8px; border-bottom: 1px solid var(--line); }
+.vq-tabs button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ink-2); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.vq-tabs button[aria-pressed="true"] { color: var(--navy); border-bottom-color: var(--gold); font-weight: 700; }
+.vq-tabs button:focus-visible { outline-offset: -3px; }
+.vq-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (min-width: 700px) {
+  .vq-pop { position: absolute; z-index: 25; right: auto; bottom: auto; width: min(660px, calc(100vw - 48px)); max-height: 60vh; border-radius: 14px; box-shadow: 0 14px 40px rgba(15,42,69,.28); }
+  .vq-tabs button { flex: 0 0 auto; padding: 0 14px; }
+}
+@media print { .v-quick, .vq-pop { display: none; } }

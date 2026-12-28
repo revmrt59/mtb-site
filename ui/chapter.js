@@ -174,16 +174,16 @@
   }
 
   /* ---------- Quick look: the lettered circles on each verse ----------
-     m = Meaning, e = Explanation, s = Spirit & Life, n = Study Notes. A tap pops up that one part without opening the
-     verse, whatever the Layers settings are. Tap outside, the ×, the same letter or Esc to close.
+     i = Meaning, Explanation and Study Notes together; s = Spirit & Life. A tap pops it up without opening the verse,
+     whatever the Layers settings are. Tap outside, the ×, the same letter or Esc to close.
      English only for now: the other languages have no approved label for Spirit & Life yet. */
-  var QUICK = [["meaning", "m", "Meaning"], ["explain", "e", "Explanation"], ["refl", "s", "Spirit & Life"], ["notes", "n", "Study Notes"]];
+  var QUICK = [["info", "i", "Meaning, Explanation and Study Notes"], ["refl", "s", "Spirit & Life"]];
   var quick = null, quickBox = null;   // quick = { v: verse, k: part } while the pop-up is open
   function quickHas(n, k) {
     var v = D.verses[n] || {};
-    return k === "meaning" ? !!v.brief : k === "explain" ? !!v.explain : k === "notes" ? !!v.notes : !!(v.reflections && v.reflections.length);
+    return k === "info" ? !!(v.brief || v.explain || v.notes) : !!(v.reflections && v.reflections.length);
   }
-  function quickOn() { return EN && QUICK.some(function (q) { return has(q[0]) && Object.keys(D.verses).some(function (n) { return quickHas(n, q[0]); }); }); }
+  function quickOn() { return EN && Object.keys(D.verses).some(function (n) { return quickHas(n, "info") || quickHas(n, "refl"); }); }
   function quickButtons(n) {
     if (!QUICK.some(function (q) { return quickHas(n, q[0]); })) return "";
     return '<span class="v-quick" role="group" aria-label="Quick look at verse ' + n + '">' + QUICK.map(function (q) {
@@ -205,20 +205,19 @@
       document.body.appendChild(quickBox);
     }
     quick = { v: n, k: k };
-    var key = "q" + n, body;
-    if (k === "meaning") body = '<div class="lc meaning"><p>' + esc(v.brief) + "</p></div>";
-    else if (k === "explain") body = '<div class="lc"><div class="prose">' + v.explain + "</div></div>";
-    else if (k === "notes") body = '<div class="lc notes"><div class="prose">' + v.notes + "</div></div>";
-    else {
+    var key = "q" + n, body = "";
+    if (k === "info") {
+      if (v.brief) body += '<div class="lc meaning"><h3>' + esc(T("The Meaning")) + "</h3><p>" + esc(v.brief) + "</p></div>";
+      if (v.explain) body += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
+      if (v.notes) body += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
+    } else {
       if (v.reflections.length === 1 && reflOpen[key + "-0"] === undefined) reflOpen[key + "-0"] = true;
-      body = '<div class="lc">' + reflList(v.reflections, key) + "</div>";
+      body = '<div class="lc"><h3>' + esc(T("Spirit & Life")) + "</h3>" + reflList(v.reflections, key) + "</div>";
     }
     var title = bookTitle(D.book) + " " + chapterNo() + ":" + verseNo(n);
     quickBox.setAttribute("aria-label", title);
     quickBox.innerHTML = '<div class="vq-head"><strong>' + esc(title) + '</strong><button type="button" class="vq-x" aria-label="Close">×</button></div>' +
-      '<div class="vq-tabs">' + QUICK.map(function (q) {
-        return quickHas(n, q[0]) ? '<button type="button" data-part="' + q[0] + '" aria-pressed="' + (q[0] === k) + '">' + esc(q[2]) + "</button>" : "";
-      }).join("") + '</div><div class="vq-body">' + body + "</div>";
+      '<div class="vq-body">' + body + "</div>";
     quickBox.hidden = false;
     markQuick();
     placeQuick();
@@ -232,8 +231,14 @@
       if (hidden > 0) window.scrollBy(0, Math.min(hidden, Math.max(0, row.top - bar.getBoundingClientRect().bottom)));
       return;
     }
-    var top = bar.getBoundingClientRect().bottom + 8, below = window.innerHeight - row.bottom - 16, above = row.top - top - 8;
-    var h = quickBox.offsetHeight, under = below >= Math.min(h, 320) || below >= above;
+    var top = bar.getBoundingClientRect().bottom + 8, h = quickBox.offsetHeight;
+    // Too little room above or below for a comfortable read: bring the verse up to the top of the page first.
+    if (Math.max(window.innerHeight - row.bottom - 16, row.top - top - 8) < Math.min(h, 420) && row.top > top) {
+      window.scrollBy(0, row.top - top);
+      row = document.querySelector("#v" + quick.v + " .v-line").getBoundingClientRect();
+    }
+    var below = window.innerHeight - row.bottom - 16, above = row.top - top - 8,
+      under = below >= Math.min(h, 320) || below >= above;
     st.maxHeight = Math.max(200, under ? below : above) + "px";
     h = quickBox.offsetHeight;
     var text = document.querySelector("#v" + quick.v + " .v-text").getBoundingClientRect();
@@ -250,7 +255,6 @@
     var b = e.target.closest("button");
     if (!b) return;
     if (b.classList.contains("vq-x")) { hideQuick(true); return; }
-    if (b.dataset.part) { showQuick(quick.v, b.dataset.part); quickBox.querySelector('[data-part="' + quick.k + '"]').focus({ preventScroll: true }); return; }
     var again = "";
     if (b.dataset.refl) { reflOpen[b.dataset.refl] = !reflOpen[b.dataset.refl]; again = '[data-refl="' + b.dataset.refl + '"]'; }
     else if (b.dataset.filter) { reflFilter[b.dataset.filter] = b.dataset.cat; again = '[data-cat="' + b.dataset.cat + '"]'; }

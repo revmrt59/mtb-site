@@ -94,6 +94,23 @@
     },
     /* A book is worth opening when it has ready chapters or a book resource. */
     hasContent: function (b) { return b.ready.length > 0 || !!b.overview || !!b.faq; },
+    /* The pages a book has, from the widest view to the closest. This one list sets the order
+       everywhere the site shows them: the passage chooser and the tabs on the book page. */
+    bookParts: function (b) {
+      var parts = [];
+      function add(there, id, label) { if (there) parts.push({ id: id, label: label }); }
+      add(has("bible-context"), "context", "Bible Context");
+      add(b.overview, "overview", "Book Overview");
+      add(b.outline, "outline", "Book Outline");
+      (b.special || []).forEach(function (s) { add(true, "extra-" + s.id, s.label); });
+      add(true, "chapters", "Chapters");
+      add(b.keyq, "key-questions", "Key Decisions");
+      add(b.faq, "faq", "Reader Questions");
+      add(b.symbols, "symbolism", "Symbolism");
+      add(b.visuals, "visuals", "Visuals");
+      add(b.resources, "resources", "Resources");
+      return parts;
+    },
     /* Flatten: every book with testament + group info. */
     books: function (lib) {
       var out = [];
@@ -182,6 +199,7 @@
     dlg.querySelector(".pk-icon").addEventListener("click", function () { dlg.close(); });
     dlg.querySelector(".pk-back").addEventListener("click", function () { state.book = null; draw(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on backdrop
+    dlg.querySelector(".pk-body").addEventListener("click", function (e) { if (e.target.closest("a")) dlg.close(); });   // a link to a tab of the page already open
     dlg.addEventListener("close", function () { state.book = null; });
   }
 
@@ -195,11 +213,11 @@
         var ready = {};
         b.ready.forEach(function (r) { ready[r.n] = r; });
         var html = '<div class="pk-booklinks">';
-        if (b.overview) html += '<a href="' + MTB.bookUrl(b.slug) + '">' + esc(T("Book Overview")) + '</a>';
-        if (has("bible-context")) html += '<a href="' + MTB.bookUrl(b.slug) + '#context">' + esc(T("Bible Context: {0}", b.group.name)) + "</a>";
-        if (b.faq) html += '<a href="' + MTB.bookUrl(b.slug) + '#faq">' + esc(T("Reader Questions")) + '</a>';
-        if (b.outline) html += '<a href="' + MTB.bookUrl(b.slug) + '#outline">' + esc(T("Book Outline")) + '</a>';
-        (b.special || []).forEach(function (s) { html += '<a href="' + MTB.bookUrl(b.slug) + "#extra-" + esc(s.id) + '">' + esc(s.label) + "</a>"; });
+        MTB.bookParts(b).forEach(function (p) {
+          if (p.id === "chapters") return;   // the chapter numbers are listed below the book's pages
+          html += '<a href="' + MTB.bookUrl(b.slug) + "#" + esc(p.id) + '">' +
+            esc(p.id === "context" ? T("Bible Context: {0}", b.group.name) : p.id.indexOf("extra-") === 0 ? p.label : T(p.label)) + "</a>";
+        });
         html += "</div>";
         // Only chapters that can be opened are shown.
         if (b.ready.length) {

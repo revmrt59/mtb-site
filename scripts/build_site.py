@@ -411,7 +411,7 @@ def book_supplements(folder, slug, files):
     for f in files:
         m = re.match(r"^book-(?:supplement|special)(\d*)-%s-([a-z0-9-]+)\.html$" % re.escape(slug), f)
         if m:
-            words = m.group(2).split("-")
+            words = re.sub(r"-r[1-9][0-9]*$", "", m.group(2)).split("-")   # a revision number is never part of the tab name
             label = " ".join(w if (i and w in small) else w.capitalize() for i, w in enumerate(words)) or labels.get(f, "")
             num = int(m.group(1)) if m.group(1) else 0
             found.append((num, f, {"id": (m.group(1) or "") + "-" + m.group(2) if m.group(1) else m.group(2), "label": label, "file": f}))

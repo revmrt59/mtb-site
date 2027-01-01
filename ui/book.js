@@ -1,11 +1,9 @@
-/* Book page: Book Overview, Bible Context, Chapters, Key Decisions, Symbolism, Visuals, Resources, and any special tab. */
+/* Book page: one tab for each page the book has, in the order set by MTB.bookParts in ui/mtb.js. */
 (function () {
   "use strict";
   var MTB = window.MTB, esc = MTB.esc;
   var SLUG = new URLSearchParams(location.search).get("book") || "";
   var head = document.getElementById("bk-head"), tabsEl = document.getElementById("bk-tabs"), panel = document.getElementById("bk-panel");
-
-  function titleCase(s) { return s.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
 
   function formatOutline(box) {
     var heading = box.querySelector("h2#major-movements");
@@ -472,21 +470,20 @@
       '<p class="ch-main-idea">' + esc(b.group.name) + " · " + esc(b.testament.name) + " · " +
       (b.ready.length ? b.ready.length + " of " + b.chapters + (b.chapters === 1 ? " chapter" : " chapters") + " ready" : "chapters coming") + "</p>";
 
-    var tabs = [
-      { id: "overview", label: "Book Overview", path: b.overview ? base + "book-overview-" + b.slug + ".html" : "", missing: "The Book Overview for " + b.name + " is still being written." },
-      { id: "context", label: "Bible Context", path: b.group.context + "index.html", missing: "Bible Context for this part of Scripture is still being written." }
-    ];
-    if (b.outline) tabs.push({ id: "outline", label: "Book Outline", path: base + "book-outline-" + b.slug + ".html" });
-    (b.special || []).forEach(function (s) {
-      if (typeof s === "string") s = { id: s, label: titleCase(s), file: "book-special-" + b.slug + "-" + s + ".html" };
-      tabs.push({ id: "extra-" + s.id, label: s.label, path: base + s.file });
-    });
-    tabs.push({ id: "chapters", label: "Chapters" });
-    if (b.faq) tabs.push({ id: "faq", label: "Reader Questions", path: base + b.faq });
-    if (b.keyq) tabs.push({ id: "key-questions", label: "Key Decisions", path: base + b.keyq });
-    if (b.symbols) tabs.push({ id: "symbolism", label: "Symbolism", json: base + b.symbols });
-    if (b.visuals) tabs.push({ id: "visuals", label: "Visuals", visuals: true });
-    if (b.resources) tabs.push({ id: "resources", label: "Resources", path: base + b.slug + "-0-book-resources.html" });
+    // Where each page comes from. MTB.bookParts (ui/mtb.js) decides which ones show and in what order.
+    var source = {
+      context: { path: b.group.context + "index.html", missing: "Bible Context for this part of Scripture is still being written." },
+      overview: { path: base + "book-overview-" + b.slug + ".html", missing: "The Book Overview for " + b.name + " is still being written." },
+      outline: { path: base + "book-outline-" + b.slug + ".html" },
+      "key-questions": { path: base + b.keyq },
+      faq: { path: base + b.faq },
+      symbolism: { json: base + b.symbols },
+      visuals: { visuals: true },
+      resources: { path: base + b.slug + "-0-book-resources.html" }
+    };
+    (b.special || []).forEach(function (s) { source["extra-" + s.id] = { path: base + s.file }; });
+    var tabs = MTB.bookParts(b).map(function (p) { return Object.assign({}, p, source[p.id]); });
+    var firstTab = b.overview ? "overview" : (!b.ready.length && b.faq ? "faq" : "chapters");   // opens when the link names no tab
 
     tabsEl.innerHTML = tabs.map(function (t) {
       return '<button type="button" class="bk-tab" role="tab" id="tab-' + t.id + '" data-tab="' + t.id + '" aria-controls="bk-panel">' + esc(t.label) + "</button>";
@@ -519,7 +516,7 @@
     var activeRequest = 0;
     function show(id) {
       var request = ++activeRequest;
-      var t = tabs.filter(function (x) { return x.id === id; })[0] || tabs[0];
+      var t = tabs.filter(function (x) { return x.id === id; })[0] || tabs.filter(function (x) { return x.id === firstTab; })[0];
       Array.prototype.forEach.call(tabsEl.querySelectorAll(".bk-tab"), function (el) { el.setAttribute("aria-selected", String(el.dataset.tab === t.id)); });
       panel.setAttribute("aria-labelledby", "tab-" + t.id);
       if (history.replaceState) history.replaceState(null, "", "#" + t.id);
@@ -571,7 +568,6 @@
     // A chapter page links to "#key-questions/<heading id>" to open its own questions.
     var jumpTo = "";
     if (start.indexOf("/") > 0) { jumpTo = decodeURIComponent(start.slice(start.indexOf("/") + 1)); start = start.slice(0, start.indexOf("/")); }
-    if (!start) start = b.overview ? "overview" : (!b.ready.length && b.faq ? "faq" : "chapters");
-    show(start);
+    show(start || firstTab);
   });
 })();

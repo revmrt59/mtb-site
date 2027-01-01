@@ -12,8 +12,8 @@
   if (!EN) TRANSLATIONS = [[LOC.bible.key, LOC.bible.abbreviation]];   // each language has one approved Bible
   var STORE = EN ? "mtb-settings" : "mtb-" + LOC.lang + "-settings";
   var LAYERS = [
-    ["meaning", "Meaning"], ["explain", "Explanation"], ["lesson", "Lessons"],
-    ["refl", "Spirit & Life"], ["notes", "Study Notes"], ["culture", "Culture"]
+    ["meaning", "Meaning"], ["explain", "Explanation"], ["notes", "Study Notes"],
+    ["lesson", "Lessons"], ["refl", "Spirit & Life"], ["culture", "Culture"]
   ];
   var SHOW_CULTURE = false;   // Culture is being revised (Dec 24, 2026). Set to true to show its button and section again.
   if (!SHOW_CULTURE) LAYERS = LAYERS.filter(function (l) { return l[0] !== "culture"; });
@@ -167,11 +167,11 @@
     var v = D.verses[n] || {}, html = "";
     if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>' + esc(T("The Meaning")) + '</h3><p>' + esc(v.brief) + "</p></div>";
     if (settings.explain && v.explain) html += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
+    if (settings.notes && v.notes) html += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     if (settings.lesson && v.lesson) html += lessonCard(v.lesson);
     if (settings.refl && v.reflections && v.reflections.length) {
       html += '<div class="lc"><h3>' + esc(T("Spirit & Life")) + ' · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
     }
-    if (settings.notes && v.notes) html += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     if (!html) {
       var any = v.brief || v.explain || v.lesson || (v.reflections && v.reflections.length) || v.notes;
       html = '<div class="lc"><p class="set-hint">' + esc(T(any ? "All the layers for this verse are turned off. Turn some on in Reading settings above." : "No study notes for this verse yet.")) + "</p></div>";
@@ -318,14 +318,7 @@
     if (g["setting"]) glance += "<div><b>" + esc(T("Setting")) + "</b><div>" + g["setting"] + "</div></div>";
     if (g["key verse"]) glance += '<div class="key"><b>' + esc(T("Key verse")) + '</b>' + g["key verse"] + "</div>";
     if (glance) html += '<div class="ch-glance">' + glance + "</div>";
-    if (D.sections.length > 1) {
-      html += '<nav class="outline" aria-label="' + esc(T("Chapter outline")) + '">' + D.sections.map(function (s) {
-        return '<a href="#s' + s.start + '"><span>' + ref(s.start, s.end) + "</span>" + esc(s.title) + "</a>";
-      }).join("") + "</nav>";
-    }
-    var bk = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
-    var kq = bk && bk.keyq_ch && bk.keyq_ch[String(CH)];
-    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">' + esc(T("Key Decisions on {0}", title)) + " (" + kq.n + ") →</a>";
+    // Widest view first: the chapter's overview, its outline, then Key Decisions just above the text.
     var cards = ov.cards.filter(function (c) { return (c.key || c.title) !== "Chapter Sections"; });
     if (cards.length) {
       html += '<button type="button" class="deeper-btn" aria-expanded="false" aria-controls="deeper">' + esc(T("Go deeper into {0}", title)) + " ▾</button>" +
@@ -333,7 +326,16 @@
           return '<article><h2>' + esc(c.title) + '</h2><div class="prose">' + c.html + "</div></article>";
         }).join("") + "</div>";
     }
-    head.innerHTML = html + renderInsights(insights);
+    if (D.sections.length > 1) {
+      html += '<nav class="outline" aria-label="' + esc(T("Chapter outline")) + '">' + D.sections.map(function (s) {
+        return '<a href="#s' + s.start + '"><span>' + ref(s.start, s.end) + "</span>" + esc(s.title) + "</a>";
+      }).join("") + "</nav>";
+    }
+    html += renderInsights(insights);
+    var bk = MTB.books(lib).filter(function (x) { return x.slug === SLUG; })[0];
+    var kq = bk && bk.keyq_ch && bk.keyq_ch[String(CH)];
+    if (kq) html += '<a class="ch-kq" href="' + MTB.bookUrl(SLUG) + "#key-questions/" + encodeURIComponent(kq.id) + '">' + esc(T("Key Decisions on {0}", title)) + " (" + kq.n + ") →</a>";
+    head.innerHTML = html;
     var db = head.querySelector(".deeper-btn");
     if (db) db.addEventListener("click", function () {
       var d = document.getElementById("deeper"), o = d.hidden;

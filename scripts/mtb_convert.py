@@ -356,6 +356,19 @@ def read_reflections(path, chapter, nverses):
     return out
 
 
+def read_lessons(path):
+    """Chapter Lessons -> {verse: {"html", "span"}}. A lesson for a group of verses is given to each of them."""
+    out = {}
+    for a in parse(path).all("mtb-lesson"):
+        start, end = int(a.attrs["data-start"]), int(a.attrs["data-end"])
+        item = {"html": clean_html(a)}
+        if end > start:
+            item["span"] = [start, end]
+        for v in range(start, end + 1):
+            out[v] = item
+    return out
+
+
 def read_culture(path):
     root = parse(path)
     cards = []
@@ -419,7 +432,7 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
     """files: dict layer -> filename inside books/<t>/<slug>/<###>/"""
     folder = os.path.join(site_root, "books", testament, slug, "%03d" % n)
     data = {"book": name, "slug": slug, "chapter": n, "testament": testament, "verseCount": nverses,
-            "layers": sorted(k for k in files if k in ("overview", "study", "reflections", "culture"))}
+            "layers": sorted(k for k in files if k in ("overview", "study", "lessons", "reflections", "culture"))}
     warn = []
 
     def p(layer):
@@ -432,6 +445,9 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
             warn.append("overview could not be read (%s)" % e)
     study, study_heads = read_study(p("study"), n) if "study" in files else ({}, [])
     refl = read_reflections(p("reflections"), n, nverses) if "reflections" in files else {"verses": {}, "sections": [], "whole": []}
+    lessons = read_lessons(p("lessons")) if "lessons" in files else {}
+    if lessons and sorted(lessons) != list(range(1, nverses + 1)):
+        warn.append("the lessons cover verses 1 to %d, but the chapter has %d verses" % (max(lessons), nverses))
     if "culture" in files:
         data["culture"] = read_culture(p("culture"))
 
@@ -499,6 +515,8 @@ def build_chapter(site_root, testament, slug, name, n, files, nverses):
         d = dict(study.get(v, {}))
         if v in refl["verses"]:
             d["reflections"] = refl["verses"][v]
+        if v in lessons:
+            d["lesson"] = lessons[v]
         if d:
             verses[str(v)] = d
     data["verses"] = verses

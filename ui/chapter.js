@@ -12,12 +12,12 @@
   if (!EN) TRANSLATIONS = [[LOC.bible.key, LOC.bible.abbreviation]];   // each language has one approved Bible
   var STORE = EN ? "mtb-settings" : "mtb-" + LOC.lang + "-settings";
   var LAYERS = [
-    ["meaning", "Meaning"], ["explain", "Explanation"],
+    ["meaning", "Meaning"], ["explain", "Explanation"], ["lesson", "Lessons"],
     ["refl", "Spirit & Life"], ["notes", "Study Notes"], ["culture", "Culture"]
   ];
   var SHOW_CULTURE = false;   // Culture is being revised (Dec 24, 2026). Set to true to show its button and section again.
   if (!SHOW_CULTURE) LAYERS = LAYERS.filter(function (l) { return l[0] !== "culture"; });
-  var DEFAULTS = { meaning: 1, explain: 0, refl: 1, notes: 0, culture: 1, ws: 1, tr: "nkjv" };
+  var DEFAULTS = { meaning: 1, explain: 0, lesson: 1, refl: 1, notes: 0, culture: 1, ws: 1, tr: "nkjv" };
 
   var settings = (function () {
     var s = Object.assign({}, DEFAULTS);
@@ -157,38 +157,45 @@
     return html;
   }
 
+  /* ---------- Chapter Lessons: one short lesson for a verse or a small group of verses ---------- */
+  function lessonCard(l) {
+    return '<div class="lc lesson"><h3>' + esc(T("Lesson")) + (l.span ? " · " + chapterNo() + ":" + ref(l.span[0], l.span[1]) : "") + '</h3><div class="prose">' + l.html + "</div></div>";
+  }
+
   /* ---------- One verse's layers ---------- */
   function layersCard(n) {
     var v = D.verses[n] || {}, html = "";
     if (settings.meaning && v.brief) html += '<div class="lc meaning"><h3>' + esc(T("The Meaning")) + '</h3><p>' + esc(v.brief) + "</p></div>";
     if (settings.explain && v.explain) html += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
+    if (settings.lesson && v.lesson) html += lessonCard(v.lesson);
     if (settings.refl && v.reflections && v.reflections.length) {
       html += '<div class="lc"><h3>' + esc(T("Spirit & Life")) + ' · ' + v.reflections.length + "</h3>" + reflList(v.reflections, "v" + n) + "</div>";
     }
     if (settings.notes && v.notes) html += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     if (!html) {
-      var any = v.brief || v.explain || (v.reflections && v.reflections.length) || v.notes;
+      var any = v.brief || v.explain || v.lesson || (v.reflections && v.reflections.length) || v.notes;
       html = '<div class="lc"><p class="set-hint">' + esc(T(any ? "All the layers for this verse are turned off. Turn some on in Reading settings above." : "No study notes for this verse yet.")) + "</p></div>";
     }
     return '<div class="layers-card" id="lc-' + n + '">' + html + "</div>";
   }
 
   /* ---------- Quick look: the lettered circles on each verse ----------
-     i = Meaning, Explanation and Study Notes together; s = Spirit & Life. A tap pops it up without opening the verse,
+     i = Meaning, Explanation and Study Notes together; s = the Lesson, then Spirit & Life. A tap pops it up without opening the verse,
      whatever the Layers settings are. Tap outside, the ×, the same letter or Esc to close.
      English only for now: the other languages have no approved label for Spirit & Life yet. */
-  var QUICK = [["info", "i", "Meaning, Explanation and Study Notes"], ["refl", "s", "Spirit & Life"]];
+  var QUICK = [["info", "i", "Meaning, Explanation and Study Notes"], ["refl", "s", "Lesson and Spirit & Life"]];
   var quick = null, quickBox = null;   // quick = { v: verse, k: part } while the pop-up is open
   function quickHas(n, k) {
     var v = D.verses[n] || {};
-    return k === "info" ? !!(v.brief || v.explain || v.notes) : !!(v.reflections && v.reflections.length);
+    return k === "info" ? !!(v.brief || v.explain || v.notes) : !!(v.lesson || (v.reflections && v.reflections.length));
   }
   function quickOn() { return EN && Object.keys(D.verses).some(function (n) { return quickHas(n, "info") || quickHas(n, "refl"); }); }
   function quickButtons(n) {
     if (!QUICK.some(function (q) { return quickHas(n, q[0]); })) return "";
     return '<span class="v-quick" role="group" aria-label="Quick look at verse ' + n + '">' + QUICK.map(function (q) {
       if (!quickHas(n, q[0])) return '<span class="vq-none"></span>';   // keeps each letter in its usual place
-      return '<button type="button" class="vq" data-q="' + q[0] + '" data-qv="' + n + '" aria-haspopup="dialog" title="' + esc(q[2]) + '" aria-label="' + esc(q[2] + ", verse " + n) + '">' + q[1] + "</button>";
+      var v = D.verses[n], label = q[0] !== "refl" || (v.lesson && v.reflections) ? q[2] : v.lesson ? "Lesson" : "Spirit & Life";
+      return '<button type="button" class="vq" data-q="' + q[0] + '" data-qv="' + n + '" aria-haspopup="dialog" title="' + esc(label) + '" aria-label="' + esc(label + ", verse " + n) + '">' + q[1] + "</button>";
     }).join("") + "</span>";
   }
   function quickButton() { return quick && main.querySelector('.vq[data-qv="' + quick.v + '"][data-q="' + quick.k + '"]'); }
@@ -211,8 +218,11 @@
       if (v.explain) body += '<div class="lc"><h3>' + esc(T("Verse Explanation")) + '</h3><div class="prose">' + v.explain + "</div></div>";
       if (v.notes) body += '<div class="lc notes"><h3>' + esc(T("Study Notes")) + '</h3><div class="prose">' + v.notes + "</div></div>";
     } else {
-      if (v.reflections.length === 1 && reflOpen[key + "-0"] === undefined) reflOpen[key + "-0"] = true;
-      body = '<div class="lc"><h3>' + esc(T("Spirit & Life")) + "</h3>" + reflList(v.reflections, key) + "</div>";
+      if (v.lesson) body += lessonCard(v.lesson);
+      if (v.reflections && v.reflections.length) {
+        if (v.reflections.length === 1 && !v.lesson && reflOpen[key + "-0"] === undefined) reflOpen[key + "-0"] = true;
+        body += '<div class="lc"><h3>' + esc(T("Spirit & Life")) + "</h3>" + reflList(v.reflections, key) + "</div>";
+      }
     }
     var title = bookTitle(D.book) + " " + chapterNo() + ":" + verseNo(n);
     quickBox.setAttribute("aria-label", title);
@@ -336,7 +346,7 @@
 
   function has(layer) {
     if (layer === "culture") return !!(D.culture && D.culture.length);
-    var key = { meaning: "brief", explain: "explain", refl: "reflections", notes: "notes" }[layer];
+    var key = { meaning: "brief", explain: "explain", lesson: "lesson", refl: "reflections", notes: "notes" }[layer];
     if (layer === "refl" && ((D.whole && D.whole.length) || D.sections.some(function (s) { return s.groups && s.groups.length; }))) return true;
     for (var k in D.verses) { var v = D.verses[k][key]; if (v && (!Array.isArray(v) || v.length)) return true; }
     return false;
@@ -362,7 +372,7 @@
       '<div class="rb-panel" id="rb-panel" role="group" aria-label="' + esc(T("Layers")) + '"' + (panelOpen ? "" : " hidden") + '><div class="rb-panel-in">' +
         '<p class="rb-panel-title">' + esc(T("When I open a verse, show")) + '</p>' +
         LAYERS.map(function (l) {
-          if (avail.indexOf(l) < 0) return !EN || l[0] === "refl" ? "" : '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
+          if (avail.indexOf(l) < 0) return !EN || l[0] === "refl" || l[0] === "lesson" ? "" : '<button type="button" class="tog tog-none" disabled title="Not yet written for this chapter">' + l[1] + '<span class="sr-only"> (not yet written for this chapter)</span></button>';
           return '<button type="button" class="tog" data-layer="' + l[0] + '" aria-pressed="' + !!settings[l[0]] + '">' + esc(T(l[1])) + "</button>";
         }).join("") +
         '<button type="button" class="rb-done" id="rb-done">' + esc(T("Done")) + '</button>' +

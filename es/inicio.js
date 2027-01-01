@@ -134,6 +134,22 @@
         return '<div class="pk-group"><h3>'+title+'</h3><div class="pk-books">'+rows+'</div></div>';
       }).join("");
     }
+    // Home page library: one compact tile per book with published Spanish chapters, like the English home page.
+    function tile(index) {
+      const [name,slug,count] = books[index], n = ready[index].length, all = n === count;
+      const note = all ? (count === 1 ? "1 capítulo" : "Los "+count+" capítulos") : n+" de "+count+" capítulos";
+      return '<button type="button" class="book-tile'+(all ? " done" : "")+'" data-book="'+index+'" aria-label="'+name+', '+note+'">'+
+        '<span class="bt-name">'+name+'</span><span class="bt-note">'+note+'</span>'+
+        '<span class="bt-bar" aria-hidden="true"><span style="width:'+Math.round(100*n/count)+'%"></span></span></button>';
+    }
+    function tiles(nt) {
+      return groups.map(([start,title],i) => {
+        if ((start >= 39) !== nt) return "";
+        const cards = books.slice(start,groups[i+1]?.[0] ?? books.length)
+          .map((_,j) => ready[start+j].length ? tile(start+j) : "").join("");
+        return cards && '<div class="lib-group"><div class="lib-group-head"><h3>'+title+'</h3></div><div class="book-grid">'+cards+'</div></div>';
+      }).join("");
+    }
     const tabs = [...document.querySelectorAll(".tab")].filter(tab => {
       tab.hidden = !list(tab.id === "tab-nt");
       return !tab.hidden;
@@ -141,7 +157,7 @@
     function select(tab) {
       tabs.forEach(t => t.setAttribute("aria-selected",String(t === tab)));
       $("#lib-panel").setAttribute("aria-labelledby",tab.id);
-      $("#lib-panel").innerHTML = list(tab.id === "tab-nt");
+      $("#lib-panel").innerHTML = tiles(tab.id === "tab-nt");
     }
     tabs.forEach(tab => {
       tab.onclick = () => select(tab);

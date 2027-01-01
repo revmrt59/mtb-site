@@ -28,6 +28,10 @@ try:  # Match Spirit & Life pages to their published Word masters.
     import spirit_life  # noqa: E402
 except (ImportError, IndexError):
     spirit_life = None
+try:  # Chapter Lessons are matched to their published Word masters the same way.
+    import chapter_lessons  # noqa: E402
+except ImportError:
+    chapter_lessons = None
 
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS_DIR = os.path.join(SITE_ROOT, "books")
@@ -88,6 +92,7 @@ LAYER_KINDS = {
     "study": "study",
     "hearing": "retired",          # Chapter Hearing left the site in December 2026; never shown
     "reflections": "reflections",  # Existing public route for Spirit & Life.
+    "lessons": "lessons",          # One short lesson for each verse or small group of verses.
     "eg-culture": "culture",
     "culture": "culture",
     "scripture": "scripture",
@@ -97,7 +102,7 @@ LAYER_KINDS = {
 }
 # The layers that make a chapter "complete" (Scripture comes from the Bible files).
 CORE_LAYERS = ["overview", "study"]
-LAYER_ORDER = ["scripture", "overview", "study", "reflections", "culture"]
+LAYER_ORDER = ["scripture", "overview", "study", "lessons", "reflections", "culture"]
 
 
 def released_spirit_life(path, slug, n):
@@ -109,6 +114,14 @@ def released_spirit_life(path, slug, n):
         r = mtb_convert.read_reflections(path, n, 999)
         cards = r["whole"] + [c for s in r["sections"] for c in s["items"]] + [c for v in r["verses"].values() for c in v]
         return len(cards) == row["cards"] > 0 and all(c["cat"] in spirit_life.CATEGORIES and c["title"] and c["html"] for c in cards)
+    except Exception:
+        return False
+
+
+def released_lessons(path, slug, n):
+    """Only include lessons that match their published Word version."""
+    try:
+        return bool(chapter_lessons and chapter_lessons.released_page(path, slug, n))
     except Exception:
         return False
 
@@ -136,6 +149,9 @@ def chapter_layers(book_dir, slug, n):
         path = os.path.join(folder, name)
         if layer == "retired" or (layer == "reflections" and not released_spirit_life(path, slug, n)):
             stray.append(name + (" (Chapter Hearing is retired)" if layer == "retired" else " (no matching published Spirit & Life source, or incomplete card conversion)"))
+            continue
+        if layer == "lessons" and not released_lessons(path, slug, n):
+            stray.append(name + " (no matching published Chapter Lessons source)")
             continue
         # Skip empty placeholders.
         if os.path.getsize(path) < 400 and layer != "scripture":
@@ -531,9 +547,9 @@ def main():
                         if set(layers) - {"scripture", "outline"} == {"overview"} and layers["overview"].endswith("-orientation.html"):
                             notes.append("%s %d: only an old orientation file is here, so the chapter is not listed: %s" % (name, n, layers["overview"]))
                             continue
-                        # A released Spirit & Life chapter can be read while
+                        # A released Spirit & Life or Lessons chapter can be read while
                         # its Chapter Overview and Study are still in progress.
-                        if not {"study", "overview", "reflections"}.intersection(layers):
+                        if not {"study", "overview", "reflections", "lessons"}.intersection(layers):
                             continue
                         have = [l for l in LAYER_ORDER if l in layers]
                         missing = [l for l in CORE_LAYERS if l not in layers]

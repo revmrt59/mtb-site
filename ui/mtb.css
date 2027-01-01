@@ -365,6 +365,9 @@ dialog.picker::backdrop { background: rgba(15, 42, 69, .55); }
 .pair .hr p { margin: 0 0 8px; }
 .pair .hr p:last-child, .pair .obs p:last-child { margin-bottom: 0; }
 .more { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #c5d3df; background: #fff; color: var(--navy); font-weight: 600; font-size: 15px; cursor: pointer; }
+.lc.lesson { background: var(--cream); }
+.lc.lesson > h3 { color: var(--gold-ink); }
+.lc.lesson .prose { font-size: 17px; line-height: 1.65; }
 .lc.notes { background: #f9fafb; }
 .lc.notes .prose { font-size: 15px; }
 

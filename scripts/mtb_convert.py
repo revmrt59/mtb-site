@@ -357,13 +357,17 @@ def read_reflections(path, chapter, nverses):
 
 
 def read_lessons(path):
-    """Chapter Lessons -> {verse: {"html", "span"}}. A lesson for a group of verses is given to each of them."""
+    """Chapter Lessons -> {verse: {"html", "span", "more"}}. A lesson for a group of verses is given to each of them.
+    "more" holds the second lesson, when the same verse or group has two."""
     out = {}
     for a in parse(path).all("mtb-lesson"):
         start, end = int(a.attrs["data-start"]), int(a.attrs["data-end"])
         item = {"html": clean_html(a)}
         if end > start:
             item["span"] = [start, end]
+        if start in out:
+            out[start].setdefault("more", []).append(item)
+            continue
         for v in range(start, end + 1):
             out[v] = item
     return out

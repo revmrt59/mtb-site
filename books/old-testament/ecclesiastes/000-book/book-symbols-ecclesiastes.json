@@ -1,10 +1,10 @@
 {
- "intro": "Images and pictures in Ecclesiastes: what they were, what they picture, how they point to Christ, and what they mean for us. Solomon examines life under the sun, measured by human reasoning and earthly achievement with God's revelation left out, and the book's conclusion gives the answer: \"Fear God and keep His commandments\" (Eccl. 12:13).",
+ "intro": "Images and pictures in Ecclesiastes: what they were, what they picture, how they point to Christ, and what they mean for us. Solomon examines life under the sun, measured by human reasoning and earthly achievement with God's revelation left out. He does much of it in pictures: breath, wind, a shadow, a net, a fly in the perfume, a house growing old. The book's conclusion gives the answer: \"Fear God and keep His commandments\" (Eccl. 12:13).",
  "groups": [
   {
    "id": "life-under-the-sun",
    "title": "Life Under the Sun",
-   "intro": "",
+   "intro": "These pictures show why nothing under the sun can be held, and why the heart keeps reaching for more.",
    "items": [
     {
      "id": "life-under-the-sun--vanity-of-vanities",
@@ -15,22 +15,74 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "The Preacher's search opens and closes with the same words: \"Vanity of vanities, all is vanity\" (Eccl. 1:2; 12:8). He asked, \"What profit has a man from all his labor In which he toils under the sun?\" (Eccl. 1:3). The Hebrew word for vanity means vapor or breath."
+       "text": "The Preacher's search opens and closes with the same words: \"Vanity of vanities, all is vanity\" (Eccl. 1:2; see 12:8). He asked, \"What profit has a man from all his labor In which he toils under the sun?\" (Eccl. 1:3). The Hebrew word for vanity means breath or vapor. The name Abel is spelled the same way in Hebrew (Gen. 4:2). He is the first person whose death Scripture records."
       },
       {
        "label": "What It Pictures",
-       "text": "Breath on a cold morning is real, but it cannot be held. Life measured only by what happens under the sun is like that. It slips away and cannot be made to last."
+       "text": "Breathe out on a cold morning and a small cloud hangs in front of you. It is real. You can see it. Then it is gone, and no one has ever caught one. Life measured only by what happens under the sun is like that. Solomon is not saying that work, wisdom, and pleasure are nothing. He is saying that they cannot be held, and that a hand closed on them will open empty. David used the same word: \"Man is like a breath; His days are like a passing shadow\" (Ps. 144:4). The picture stands at the beginning of the book as a claim. By the end, after Solomon has tried everything a man can try, it stands as testimony."
       },
       {
        "label": "In Christ",
-       "text": "Paul wrote that \"the creation was subjected to futility\" in hope of being set free (Rom. 8:20–21). In Christ the answer changes: \"your labor is not in vain in the Lord\" (1 Cor. 15:58)."
+       "text": "Paul saw the same emptiness and saw further: \"For the creation was subjected to futility, not willingly, but because of Him who subjected it in hope\" (Rom. 8:20). The futility is real, but the sentence ends in hope. God's Son took a life as brief as ours and breathed His last on a cross (Mark 15:37). \"Christ, having been raised from the dead, dies no more\" (Rom. 6:9). That is why the answer to Solomon's question can change: \"your labor is not in vain in the Lord\" (1 Cor. 15:58)."
       },
       {
        "label": "For Us",
-       "text": "Do not try to squeeze lasting meaning out of passing things. Receive each day's gifts from God's hand, and anchor your hope in Him."
+       "text": "Nothing we gain in this life can be kept, so nothing we gain can give our lives lasting meaning. Do not try to squeeze lasting meaning out of passing things. Receive each day's gifts from God's hand with thanks, and anchor your hope in the Lord Jesus, because what is done in Him is never wasted."
       }
      ],
-     "cross": "Ps. 39:5; Rom. 8:20–21; 1 Cor. 15:58; Jas. 4:14"
+     "cross": "Gen. 4:2; Ps. 39:5; 144:4; Rom. 8:20–21; 1 Cor. 15:58; Jas. 4:14"
+    },
+    {
+     "id": "life-under-the-sun--grasping-for-the-wind",
+     "title": "Grasping for the Wind",
+     "hebrew": "Ruach",
+     "strongs": "H7307",
+     "refs": "Eccl. 1:6, 14; 2:11, 17; 4:6; 6:9",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Solomon watched the wind: \"The wind whirls about continually, And comes again on its circuit\" (Eccl. 1:6). Then he used it to describe everything people do: \"indeed, all is vanity and grasping for the wind\" (Eccl. 1:14). He said it over his own great works (Eccl. 2:11) and over life itself (Eccl. 2:17). The phrase appears in nine verses, and the last is Ecclesiastes 6:9."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Close your fist on a strong wind and open it again. The hand was strong and the effort was real, but there is nothing there. Vanity describes the thing we reach for. Grasping for the wind describes us, reaching. Solomon sets another picture beside it: \"Better a handful with quietness Than both hands full, together with toil and grasping for the wind\" (Eccl. 4:6). One man holds a little and has a hand free. The other has both hands full, and what fills them is toil and air. The Hebrew word for wind also means breath and spirit, and it is the word in Ecclesiastes 12:7, \"the spirit will return to God who gave it.\" What no one can seize by grasping, God gives."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus spoke to people whose hands were full of toil: \"Come to Me, all you who labor and are heavy laden, and I will give you rest\" (Matt. 11:28). He did not grasp for what this world offers. When the devil showed Him \"all the kingdoms of the world and their glory\" (Matt. 4:8), He refused the offer and said that worship belongs to God alone. After He rose, He breathed on His disciples and said, \"Receive the Holy Spirit\" (John 20:22). The life people chase like wind comes from Him as a gift."
+      },
+      {
+       "label": "For Us",
+       "text": "Striving for more does not bring peace, because there is always more to strive for. Solomon saw that much of it comes from envy, from looking at what someone else has. A modest life with a quiet heart is better than having a great deal and being worn out by it. Work faithfully, be content with what God provides, and come to Jesus for the rest that getting more will never give you."
+      }
+     ],
+     "cross": "Prov. 15:16; Matt. 11:28–30; John 3:8; 20:22; Phil. 4:11–13; 1 Tim. 6:6–8"
+    },
+    {
+     "id": "life-under-the-sun--the-sea-that-is-never-full",
+     "title": "The Sea That Is Never Full",
+     "hebrew": "Yam",
+     "strongs": "H3220",
+     "refs": "Eccl. 1:7–8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"All the rivers run into the sea, Yet the sea is not full\" (Eccl. 1:7). In the next verse Solomon turned from the water to the person watching it: \"The eye is not satisfied with seeing, Nor the ear filled with hearing\" (Eccl. 1:8)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Rivers pour into the sea day and night, and it never says that it has enough. Solomon put the sea and the human heart side by side so that we would see the one in the other. Everything flows in through the eye and the ear: sights, news, songs, praise, things to want. None of it reaches the brim. He said the same in a proverb: \"Hell and Destruction are never full; So the eyes of man are never satisfied\" (Prov. 27:20). Seeing and hearing are good gifts. The hunger behind them is larger than anything that comes in through them."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus sat beside a well with a woman who had to come back to it again and again. \"Whoever drinks of this water will thirst again,\" He told her, \"but whoever drinks of the water that I shall give him will never thirst. But the water that I shall give him will become in him a fountain of water springing up into everlasting life\" (John 4:13–14). The sea is always taking in and is never full. In the one who comes to Him, the movement is reversed, and the water rises from within."
+      },
+      {
+       "label": "For Us",
+       "text": "No amount of seeing, hearing, buying, or doing will satisfy us, because God made us for Himself. Enjoy His good gifts, but do not ask them to fill your heart. When you feel empty, turn first to the Lord in His word and in prayer. He gives a life that satisfies."
+      }
+     ],
+     "cross": "Ps. 36:8–9; Prov. 27:20; Isa. 55:1–2; John 4:13–14; 6:35; 7:37–39"
     },
     {
      "id": "life-under-the-sun--eternity-in-their-hearts",
@@ -41,25 +93,273 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "After the poem on times and seasons, Solomon wrote, \"He has made everything beautiful in its time. Also He has put eternity in their hearts, except that no one can find out the work that God does from beginning to end\" (Eccl. 3:11)."
+       "text": "After the poem on times and seasons, Solomon wrote, \"He has made everything beautiful in its time. Also He has put eternity in their hearts, except that no one can find out the work that God does from beginning to end\" (Eccl. 3:11). The Hebrew word for eternity is the word he used again three verses later: \"whatever God does, It shall be forever\" (Eccl. 3:14)."
       },
       {
        "label": "What It Pictures",
-       "text": "People were made for life with God. The longing for eternity is part of His design, and nothing temporary can satisfy it. The verse also admits human limits: we cannot see the whole of God's work."
+       "text": "Solomon speaks as if God had placed something inside us that is too large for the place where we live. Every line of the poem has a time attached to it, and in the middle of all that passing time stands a heart made for what does not pass. This is why we are surprised at how fast children grow, and why death feels wrong even when it comes late. People were made for life with God, and the ache for eternity is part of His design. The verse also admits our limits. We can feel that there is a whole, and we cannot see it from beginning to end. The longing draws us toward God, and the limit teaches us to trust Him."
       },
       {
        "label": "In Christ",
-       "text": "The longing finds its fulfilment in knowing God through Jesus Christ: \"And this is eternal life, that they may know You, the only true God, and Jesus Christ whom You have sent\" (John 17:3)."
+       "text": "Jesus said what eternal life is: \"And this is eternal life, that they may know You, the only true God, and Jesus Christ whom You have sent\" (John 17:3). Eternity in the heart is not answered by more time. It is answered by a Person. He entered the seasons Solomon described, for \"when the fullness of the time had come, God sent forth His Son\" (Gal. 4:4), so that people who live in time could know the eternal God."
       },
       {
        "label": "For Us",
-       "text": "Treat your ache for what lasts as a pointer to your Creator, not as a flaw."
+       "text": "The longing for something more than this life is not a flaw. God put it in us because He made us to know Him, and nothing temporary can satisfy it. Let that longing bring you to Him through Jesus Christ. Where you cannot understand what He is doing, trust Him, because He sees the whole."
       }
      ],
-     "cross": "Ps. 42:1–2; John 17:3; 2 Cor. 4:18; Heb. 11:13–16"
+     "cross": "Ps. 42:1–2; 90:1–2; John 17:3; 2 Cor. 4:18; Gal. 4:4; Heb. 11:13–16"
     },
     {
-     "id": "life-under-the-sun--a-threefold-cord",
+     "id": "life-under-the-sun--a-passing-shadow",
+     "title": "A Passing Shadow",
+     "hebrew": "Tsel",
+     "strongs": "H6738",
+     "refs": "Eccl. 6:12; 8:13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Solomon asked, \"For who knows what is good for man in life, all the days of his vain life which he passes like a shadow?\" (Eccl. 6:12). Of the wicked he said, \"nor will he prolong his days, which are as a shadow, because he does not fear before God\" (Eccl. 8:13)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "A shadow has a shape and no substance. It moves across the ground without a sound, and you notice how far it has gone only when you look back. Solomon used it for every human life, and then for the wicked man who seems to be getting away with everything. His shadow may stretch a long way. Shadows are longest just before the light goes. David prayed with the same picture (1 Chr. 29:15), and so did the psalmists (Ps. 102:11; 109:23)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Our days pass like a shadow, but Scripture says that with the Father \"there is no variation or shadow of turning\" (Jas. 1:17), and of His Son it says, \"Jesus Christ is the same yesterday, today, and forever\" (Heb. 13:8). He knows how short our days are, because He lived them. A criminal with only hours left turned to Him, and Jesus said, \"today you will be with Me in Paradise\" (Luke 23:43). That man's shadow was almost gone, and it was not too late."
+      },
+      {
+       "label": "For Us",
+       "text": "Life is short, and its length does not show whether God is pleased with it. What matters is whether we live it in reverence before Him. Do not envy those who seem to do wrong and prosper, and do not put off turning to God. Ask Him for a wise heart, and use today for what matters to Him."
+      }
+     ],
+     "cross": "1 Chr. 29:15; Job 14:1–2; Ps. 90:12; 102:11–12; 144:4; Luke 23:39–43; Heb. 13:8"
+    },
+    {
+     "id": "life-under-the-sun--the-crooked-and-the-straight",
+     "title": "The Crooked and the Straight",
+     "hebrew": "Avat",
+     "strongs": "H5791",
+     "refs": "Eccl. 1:15; 7:13",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "Solomon closed the first report of his search with a proverb: \"What is crooked cannot be made straight, And what is lacking cannot be numbered\" (Eccl. 1:15). Later he asked, \"Consider the work of God; For who can make straight what He has made crooked?\" (Eccl. 7:13)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Something is bent, and the wisest man in Israel cannot bend it back. Solomon's wisdom let him see clearly what was wrong in the world. It did not give him the power to mend it. Anyone who has understood exactly what is wrong in a family, or in his own heart, and found that understanding it changed nothing, knows this proverb from the inside. The Hebrew verb returns near the end of the book, where \"the strong men bow down\" (Eccl. 12:3). The bend runs through the world, and at last it reaches our own backs."
+      },
+      {
+       "label": "In Christ",
+       "text": "Isaiah heard God promise what Solomon could not do: \"The crooked places shall be made straight And the rough places smooth\" (Isa. 40:4). Luke quotes that promise as John prepares the way for Jesus (Luke 3:4–6). Then, in a synagogue, Jesus met a woman who \"was bent over and could in no way raise herself up\" (Luke 13:11). \"He laid His hands on her, and immediately she was made straight, and glorified God\" (Luke 13:13). What human wisdom can only describe, Jesus can straighten."
+      },
+      {
+       "label": "For Us",
+       "text": "Understanding what is wrong does not give us the power to make it right. Some things in the world, in our families, and in our own hearts are beyond our ability to fix. Bring them to our Lord, who can change what we cannot. Where He has not yet changed them, trust His wisdom and keep following Him."
+      }
+     ],
+     "cross": "Ps. 145:14; Isa. 40:3–5; 42:16; Luke 3:4–6; 13:10–13; 2 Cor. 12:7–9"
+    }
+   ]
+  },
+  {
+   "id": "wisdom-and-folly",
+   "title": "Wisdom and Folly",
+   "intro": "Solomon found that wisdom is worth having and that it is not enough by itself. These pictures show both.",
+   "items": [
+    {
+     "id": "wisdom-and-folly--light-and-darkness",
+     "title": "Light and Darkness",
+     "hebrew": "Or",
+     "strongs": "H216",
+     "refs": "Eccl. 2:13–14; 11:7",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"Then I saw that wisdom excels folly As light excels darkness. The wise man's eyes are in his head, But the fool walks in darkness\" (Eccl. 2:13–14). Near the end of the book he wrote, \"Truly the light is sweet, And it is pleasant for the eyes to behold the sun\" (Eccl. 11:7)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Wisdom is light on the road. The furniture in a dark room does not move when the lamp is lit, but the one who walks there stops falling over it. The fool has eyes too. He walks as though it were always night. Yet Solomon saw the limit of this light in the same breath: \"Yet I myself perceived That the same event happens to them all\" (Eccl. 2:14). Wisdom shows a man where he is going. It cannot keep him from arriving at the grave. By chapter 11 the light has become something to taste as well as to see by. To see the sun at all is a gift from God."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus said, \"I am the light of the world. He who follows Me shall not walk in darkness, but have the light of life\" (John 8:12). That is more than light for the road. It is light that reaches past the place where Solomon's stopped. In the next chapter He sent a man who had been blind from birth to wash, and the man \"came back seeing\" (John 9:7). Before the story ended, he had also seen who Jesus was, and he worshiped Him (John 9:35–38)."
+      },
+      {
+       "label": "For Us",
+       "text": "Wisdom makes a real difference in how we live, because it lets us see trouble before we walk into it and choose what is good. It begins with reverence for God, so seek it from Him every day. But wisdom cannot save us from death. Only our Savior can do that, so follow Him, and thank God for each day you are given."
+      }
+     ],
+     "cross": "Gen. 1:3–4; Ps. 36:9; 119:105; Prov. 4:18–19; John 1:4–5; 8:12; 9:5–7; 1 John 1:5–7"
+    },
+    {
+     "id": "wisdom-and-folly--thorns-under-a-pot",
+     "title": "Thorns under a Pot",
+     "hebrew": "Sir",
+     "strongs": "H5518",
+     "refs": "Eccl. 7:5–6",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"It is better to hear the rebuke of the wise Than for a man to hear the song of fools. For like the crackling of thorns under a pot, So is the laughter of the fool\" (Eccl. 7:5–6). In Hebrew the words for thorns and for pot sound alike, so the line itself crackles."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Throw dry thorns under a cooking pot and they flare at once. They snap and blaze, and for a moment it is the brightest fire in the camp. Then it is out, the water is still cold, and no one has been fed. The fool's laughter is like that. It draws every eye and leaves everyone hungry. The rebuke of a wise friend is the other kind of fire. It makes little noise, and it gets the meal on the table. Solomon had tested laughter for himself and asked, \"What does it accomplish?\" (Eccl. 2:2)."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus did not despise gladness. He went to weddings and feasts. But He warned of a laughter that is already nearly out: \"Woe to you who laugh now, For you shall mourn and weep\" (Luke 6:25). What He gives lasts longer than a blaze: \"These things I have spoken to you, that My joy may remain in you, and that your joy may be full\" (John 15:11)."
+      },
+      {
+       "label": "For Us",
+       "text": "Empty amusement feels good for a moment and leaves nothing behind. Honest correction may hurt, but it makes us wiser. Do not build your life around being entertained. Choose friends who love you enough to tell you the truth, and listen when they do. The joy Jesus gives will still be there when the laughter is over."
+      }
+     ],
+     "cross": "Ps. 118:12; Prov. 15:31–32; 27:6; Eccl. 2:2; Luke 6:21, 25; John 15:11; Heb. 12:11"
+    },
+    {
+     "id": "wisdom-and-folly--dead-flies-in-the-ointment",
+     "title": "Dead Flies in the Ointment",
+     "hebrew": "Zevuv",
+     "strongs": "H2070",
+     "refs": "Eccl. 7:1; 10:1",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"Dead flies putrefy the perfumer's ointment, And cause it to give off a foul odor; So does a little folly to one respected for wisdom and honor\" (Eccl. 10:1). Solomon had already compared a person's name to perfume: \"A good name is better than precious ointment\" (Eccl. 7:1)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "A perfumer blended fine oils with skill and patience, and the result was costly. It took no skill at all for a fly to fall in. A few of them were enough to spoil the whole jar, and everyone in the room could smell it. The fragrance is a good name, built over years. The fly is one piece of folly that did not seem worth worrying about. Solomon chose something small on purpose. Many people guard the door against lions and never look for flies. Solomon's own heart was not turned from the LORD in a day (1 Kin. 11:1–4)."
+      },
+      {
+       "label": "In Christ",
+       "text": "The life of Jesus had no fly in it. He \"has loved us and given Himself for us, an offering and a sacrifice to God for a sweet-smelling aroma\" (Eph. 5:2). And He gives His own fragrance to people whose names are spoiled: \"For we are to God the fragrance of Christ\" (2 Cor. 2:15). Peter spoiled his name beside a fire in one night. Beside another fire Jesus gave him his work back (John 18:17–18; 21:9–17). Spoiled ointment is thrown out. The Lord does not throw His people away."
+      },
+      {
+       "label": "For Us",
+       "text": "A little folly can give a good life a bad odor. Solomon tells us what folly looks like: a quick temper, too many words, answering before listening, and refusing correction. None of these seems serious in the moment, but people notice the smell, and it can spoil a good name that took years to build. Ask God for wisdom in the small things, so that your life carries the fragrance of Christ."
+      }
+     ],
+     "cross": "Exod. 30:25; Ps. 139:23–24; Prov. 14:29; 15:5; 18:13; Eccl. 7:9; 10:14; Song 2:15; 1 Cor. 5:6–7; 2 Cor. 2:14–16; Eph. 5:2"
+    },
+    {
+     "id": "wisdom-and-folly--the-net-and-the-snare",
+     "title": "The Net and the Snare",
+     "hebrew": "Pach",
+     "strongs": "H6341",
+     "refs": "Eccl. 7:26; 9:12",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"For man also does not know his time: Like fish taken in a cruel net, Like birds caught in a snare, So the sons of men are snared in an evil time, When it falls suddenly upon them\" (Eccl. 9:12). Earlier Solomon wrote of \"The woman whose heart is snares and nets, Whose hands are fetters\" (Eccl. 7:26)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The fish was swimming and the bird was feeding. Both were in the middle of an ordinary day. Solomon uses the trap for two different dangers. One is trouble that no one sees coming, and it can fall on the wise as well as the foolish. The other is a trap that looks inviting until it closes, and there he is speaking from experience. He clung to wives who turned his heart after other gods (1 Kin. 11:1–4), and he tells us what the inside of that net was like. The first snare calls for readiness. The second calls for fleeing."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus used the same picture for the day of His return. He warned His disciples not to be weighed down with this life, \"and that Day come on you unexpectedly. For it will come as a snare on all those who dwell on the face of the whole earth\" (Luke 21:34–35). He is also the One who opens traps. He was sent \"To proclaim liberty to the captives\" (Luke 4:18). God's people sing, \"Our soul has escaped as a bird from the snare of the fowlers; The snare is broken, and we have escaped\" (Ps. 124:7)."
+      },
+      {
+       "label": "For Us",
+       "text": "We do not know when trouble or death will come, and we can be caught by a sin that looked harmless. So do not live as if you had unlimited time, and do not play with temptation. Turn away from it early. Stay close to God each day. If sin already has hold of you, Jesus came to set captives free. Ask Him for help, and ask another believer to pray with you."
+      }
+     ],
+     "cross": "Ps. 31:15; 91:3; 124:7–8; Prov. 5:22; 7:21–23; Luke 4:18; 21:34–36; 2 Tim. 2:26"
+    },
+    {
+     "id": "wisdom-and-folly--the-pit-and-the-serpent",
+     "title": "The Pit and the Serpent",
+     "hebrew": "Nachash",
+     "strongs": "H5175",
+     "refs": "Eccl. 10:8",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"He who digs a pit will fall into it, And whoever breaks through a wall will be bitten by a serpent\" (Eccl. 10:8). A snake could shelter in the cracks of a stone wall. Pull a stone loose and it could strike."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "At the plainest level this is about the dangers of ordinary work. Scripture also uses the pit as a picture of harm that comes back on the one who planned it: \"He made a pit and dug it out, And has fallen into the ditch which he made\" (Ps. 7:15). Haman was hanged on the gallows he had built for Mordecai (Esth. 7:10). The wall and the serpent can picture a danger on the other side as well. When someone pulls down what has long stood, in his own life or in a ministry, something that was living in the wall may strike. That is a spiritual lesson drawn from the saying, and it is a reason to go forward with prayer and humility."
+      },
+      {
+       "label": "In Christ",
+       "text": "Read the cross in the light of that picture. The greatest pit ever dug was dug for Jesus, and His enemy fell into it. Paul says that if the rulers of this age had known God's wisdom, \"they would not have crucified the Lord of glory\" (1 Cor. 2:8). He died so \"that through death He might destroy him who had the power of death, that is, the devil\" (Heb. 2:14). From the beginning God had said that the serpent would bruise the heel of the woman's Seed, and that the Seed would bruise the serpent's head (Gen. 3:15)."
+      },
+      {
+       "label": "For Us",
+       "text": "Even good work has dangers we do not expect. When God gives you something hard to do, go forward with wisdom and prayer, and depend on His strength. Scripture also uses the pit to show how our schemes can come back on us. Do not scheme against anyone. Leave justice to God."
+      }
+     ],
+     "cross": "Gen. 3:15; Esth. 7:10; Ps. 7:15–16; 57:6; Prov. 26:27; Amos 5:19; Eph. 6:10–18; Heb. 2:14–15"
+    },
+    {
+     "id": "wisdom-and-folly--the-dull-ax",
+     "title": "The Dull Ax",
+     "hebrew": "Barzel",
+     "strongs": "H1270",
+     "refs": "Eccl. 10:10",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"If the ax is dull, And one does not sharpen the edge, Then he must use more strength; But wisdom brings success\" (Eccl. 10:10). The Hebrew word for the ax here is simply \"iron.\""
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The woodcutter is not lazy. He is swinging as hard as he can. The blade bounces off the wood, so he swings harder, and if you told him to stop and sharpen it he would say that he is too busy. Solomon says that wisdom is the edge. A great deal of exhausting work in this life is a dull ax swung hard. Time spent with God, with His word, in rest, and in good counsel can look like not working. It is the whetstone."
+      },
+      {
+       "label": "In Christ",
+       "text": "The morning after the whole city had gathered at His door, Jesus rose \"a long while before daylight,\" went out to a solitary place, and prayed (Mark 1:35). When His disciples found Him, they said that everyone was looking for Him. He knew what to do next, and it was not what they expected (Mark 1:37–38). He also told His friends how little the hardest swinging does without Him: \"without Me you can do nothing\" (John 15:5)."
+      },
+      {
+       "label": "For Us",
+       "text": "Working harder is not the same as working wisely. We wear ourselves out when we do not stop to prepare, to think, and to pray. Take time with God before the work begins, get good counsel, and learn to do the work well. Jesus said that without Him we can do nothing, so time spent with Him is never wasted."
+      }
+     ],
+     "cross": "Prov. 27:17; Isa. 40:29–31; 50:4; Mark 1:35–38; 6:31; John 15:4–5; Jas. 1:5"
+    },
+    {
+     "id": "wisdom-and-folly--the-poor-wise-man-and-the-besieged-city",
+     "title": "The Poor Wise Man and the Besieged City",
+     "hebrew": "Misken",
+     "strongs": "H4542",
+     "refs": "Eccl. 9:13–16",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"There was a little city with few men in it; and a great king came against it, besieged it, and built great snares around it. Now there was found in it a poor wise man, and he by his wisdom delivered the city. Yet no one remembered that same poor man\" (Eccl. 9:14–15). Solomon drew the lesson himself: \"Wisdom is better than strength. Nevertheless the poor man's wisdom is despised, And his words are not heard\" (Eccl. 9:16)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "The city is little, its men are few, and the king outside is great. Everything that can be counted is on the wrong side. Then help is found inside the walls, in a man no one had thought to ask. Solomon's own point is that wisdom saves and is still despised when the man who carries it is poor. Read with the rest of Scripture, the story also gives a picture of Christ. The little city can picture people who cannot save themselves, and the siege can picture the bondage of sin, Satan, and death. Not every detail needs a counterpart. The poor man does."
+      },
+      {
+       "label": "In Christ",
+       "text": "Paul says of our Lord Jesus Christ \"that though He was rich, yet for your sakes He became poor, that you through His poverty might become rich\" (2 Cor. 8:9). He came inside the walls and lived among us. His wisdom looked like foolishness, for it was \"Christ crucified,\" and it was \"the power of God and the wisdom of God\" (1 Cor. 1:23–24). By His death He released \"those who through fear of death were all their lifetime subject to bondage\" (Heb. 2:15). And He knew how quickly cities forget. On the night before He died He gave His friends bread and said, \"do this in remembrance of Me\" (Luke 22:19)."
+      },
+      {
+       "label": "For Us",
+       "text": "Wisdom does more good than power, but people often ignore it when it comes from someone who is poor or overlooked. Do not judge what a person says by money or position, and do not assume that the loudest voice is the wisest. And do not forget the One who became poor to save you. Remember what your Savior has done, thank Him for it, and listen to His words."
+      }
+     ],
+     "cross": "2 Sam. 20:15–22; Isa. 53:2–3; Mark 6:2–3; Luke 22:19; John 1:11; 1 Cor. 1:23–30; 2 Cor. 8:9; Heb. 2:14–15"
+    }
+   ]
+  },
+  {
+   "id": "living-from-god-s-hand",
+   "title": "Living from God's Hand",
+   "intro": "When life is received as a gift, people can hold one another up, be glad, and give without knowing how it will turn out.",
+   "items": [
+    {
+     "id": "living-from-god-s-hand--a-threefold-cord",
      "title": "A Threefold Cord",
      "hebrew": "Chut",
      "strongs": "H2339",
@@ -71,58 +371,110 @@
       },
       {
        "label": "What It Pictures",
-       "text": "When one falls, the other can lift him. When one is cold, the other can warm him. When two face an attacker, they can stand together. The third strand draws the picture tighter still. A marriage or friendship grows stronger as two people learn to lean on the Lord together."
+       "text": "Solomon tells it like a journey. Someone stumbles, and a hand pulls him up. The night is cold, and two lie close and keep warm. An attacker comes, and they stand together. Then the picture changes to a rope. One strand snaps easily. Three strands twisted together bear a load that none of them could carry alone. Solomon does not name the strands, and he says \"not quickly broken,\" because a good rope still feels the strain. What he has shown us is that people were made to be wound together. A marriage or a friendship grows stronger still as two people learn to lean on the Lord together, and He holds what they could not have held."
       },
       {
        "label": "In Christ",
-       "text": "Jesus said, \"For where two or three are gathered together in My name, I am there in the midst of them\" (Matt. 18:20)."
+       "text": "Jesus said, \"For where two or three are gathered together in My name, I am there in the midst of them\" (Matt. 18:20). In His own hour of anguish He asked three friends to stay and watch with Him (Mark 14:33–34). They slept, and then they fled. He did not let go of them. The bond between His people holds because He is in it, and He has already been faithful when every other strand gave way."
       },
       {
        "label": "For Us",
-       "text": "Do not live in isolation. Invite the Lord into your marriage, friendships, and church fellowship."
+       "text": "Two people working together accomplish more than either could alone. They help each other up, encourage each other, and stand stronger when trouble comes. That is the power of unity. When Christ is at the center of a marriage, a friendship, or a church, that unity becomes stronger still. Do not try to live alone. Work together, and build your life together on Him."
       }
      ],
-     "cross": "Matt. 18:20; Eph. 4:3; Heb. 10:24–25"
+     "cross": "Gen. 2:18; 1 Sam. 23:16; Matt. 18:19–20; Gal. 6:2; Eph. 4:3; Col. 3:14; Heb. 10:24–25"
     },
     {
-     "id": "life-under-the-sun--bread-upon-the-waters",
-     "title": "Bread upon the Waters",
-     "hebrew": "Lechem",
-     "strongs": "H3899",
-     "refs": "Eccl. 11:1–6",
+     "id": "living-from-god-s-hand--white-garments-and-oil",
+     "title": "White Garments and Oil",
+     "hebrew": "Beged",
+     "strongs": "H899",
+     "refs": "Eccl. 9:7–8",
      "layers": [
       {
        "label": "What It Was",
-       "text": "\"Cast your bread upon the waters, For you will find it after many days. Give a serving to seven, and also to eight, For you do not know what evil will be on the earth\" (Eccl. 11:1–2). \"In the morning sow your seed, And in the evening do not withhold your hand\" (Eccl. 11:6)."
+       "text": "\"Go, eat your bread with joy, And drink your wine with a merry heart; For God has already accepted your works. Let your garments always be white, And let your head lack no oil\" (Eccl. 9:7–8). White clothes and oil on the head were for joyful days. Mourners left them off. When Joab wanted a woman to look like a mourner, he told her, \"do not anoint yourself with oil\" (2 Sam. 14:2)."
       },
       {
        "label": "What It Pictures",
-       "text": "Letting go of what you have, in generosity and faith, looks like loss, but it is like seed sown for a later harvest. Uncertainty about the future is a reason to give, not to hoard."
+       "text": "Solomon tells us not to make mourning our daily dress. There is a time to weep, and he has honored it (Eccl. 3:4; 7:2–4). But a person who receives his days from God may put on gladness on an ordinary morning and need not save it for a feast. The word is \"always.\" Solomon speaks first of simple joy in food, work, and marriage. The psalmist takes up the picture of oil on the head when he rejoices in God's care: \"You anoint my head with oil; My cup runs over\" (Ps. 23:5)."
       },
       {
        "label": "In Christ",
-       "text": "Jesus gave Himself as the bread of life. He taught, \"Give, and it will be given to you\" (Luke 6:38)."
+       "text": "Isaiah spoke of One anointed by the Spirit to give those who mourn \"The oil of joy for mourning, The garment of praise for the spirit of heaviness\" (Isa. 61:3). Jesus began reading from that chapter in Nazareth and said, \"Today this Scripture is fulfilled in your hearing\" (Luke 4:21). Solomon could tell us to put on white clothes. Only the Lamb can wash us clean. John saw a great crowd who had \"washed their robes and made them white in the blood of the Lamb\" (Rev. 7:14)."
+      },
+      {
+       "label": "For Us",
+       "text": "God wants His people to enjoy the life He gives them. Joy is not only for special occasions, because food, work, and the people we love are His gifts every day. Receive them gladly. There will be times to grieve, but in Christ we are forgiven and accepted, and that is a reason for joy that does not change with our circumstances."
+      }
+     ],
+     "cross": "2 Sam. 12:20; Ps. 23:5; 45:7; Isa. 61:3, 10; Luke 4:18–21; 15:22; Rev. 3:4–5; 7:13–14"
+    },
+    {
+     "id": "living-from-god-s-hand--bread-upon-the-waters",
+     "title": "Bread upon the Waters",
+     "hebrew": "Lechem",
+     "strongs": "H3899",
+     "refs": "Eccl. 11:1–2",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"Cast your bread upon the waters, For you will find it after many days. Give a serving to seven, and also to eight, For you do not know what evil will be on the earth\" (Eccl. 11:1–2)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "Bread was the last thing a household could afford to waste. To cast it on the water is to let it go where you cannot follow it or call it back. Some giving we can watch. We see the child eat or the bill paid. Much of it drifts around the bend, and we never hear what became of it. Solomon says that it is not lost. He does not say when it will be found or in what form, because the return is in God's hands. A careful man might say that hard times are coming, so he should keep what he has. Solomon says that hard times are coming, so give while you can. Seven is already generous. The eighth is the one who comes to the door after you have been kind today."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus told His host to invite people who could never invite him back, \"for you shall be repaid at the resurrection of the just\" (Luke 14:14). On the last day the righteous will be surprised by what they find: \"Lord, when did we see You hungry and feed You?\" (Matt. 25:37). He asks nothing that He has not done. God gave His Son to a world that did not know Him, and the Son gave Himself: \"the bread that I shall give is My flesh, which I shall give for the life of the world\" (John 6:51)."
       },
       {
        "label": "For Us",
        "text": "Do not hoard because the future is uncertain. Sow your time, money, and kindness generously, and leave the harvest to God."
       }
      ],
-     "cross": "Prov. 11:24–25; Luke 6:38; 2 Cor. 9:6–11; Gal. 6:9"
+     "cross": "Deut. 15:10; Prov. 11:24–25; 19:17; Matt. 25:34–40; Luke 14:12–14; John 6:51; 2 Cor. 9:6–11"
+    },
+    {
+     "id": "living-from-god-s-hand--sowing-without-reading-the-wind",
+     "title": "Sowing Without Reading the Wind",
+     "hebrew": "Zera",
+     "strongs": "H2233",
+     "refs": "Eccl. 11:3–6",
+     "layers": [
+      {
+       "label": "What It Was",
+       "text": "\"He who observes the wind will not sow, And he who regards the clouds will not reap\" (Eccl. 11:4). \"As you do not know what is the way of the wind, Or how the bones grow in the womb of her who is with child, So you do not know the works of God who makes everything. In the morning sow your seed, And in the evening do not withhold your hand\" (Eccl. 11:5–6)."
+      },
+      {
+       "label": "What It Pictures",
+       "text": "A farmer stands in his field with a full seed bag, watching the sky. The wind is wrong, so he waits. The clouds look heavy, so he waits again. Each delay feels like good sense, and at the end of the season there is nothing to reap. The farmer cannot trace the wind's whole course or watch a child being formed in the dark. God is at work in both, even where the farmer cannot see. The seed stands for anything good we can do without knowing what will come of it. Four times in this chapter Solomon says \"you do not know,\" and he makes it a reason to open the hand."
+      },
+      {
+       "label": "In Christ",
+       "text": "Jesus joined the same two pictures, wind and birth, when He spoke to Nicodemus: \"The wind blows where it wishes, and you hear the sound of it, but cannot tell where it comes from and where it goes. So is everyone who is born of the Spirit\" (John 3:8). He told of a man who scattered seed and slept, \"and the seed should sprout and grow, he himself does not know how\" (Mark 4:27). He spoke of His own death as a seed too: \"unless a grain of wheat falls into the ground and dies, it remains alone; but if it dies, it produces much grain\" (John 12:24)."
+      },
+      {
+       "label": "For Us",
+       "text": "If we wait until we are certain how things will turn out, we will never do the good we could have done. We do not control results, and God does not ask us to. Do not put off what He has given you to do because the time does not seem perfect. Be faithful with today's work, and trust God with what comes of it."
+      }
+     ],
+     "cross": "Ps. 126:5–6; 139:13–16; Prov. 20:4; Mark 4:26–29; John 3:5–8; 12:24; 1 Cor. 3:6–7; Gal. 6:7–9"
     }
    ]
   },
   {
    "id": "remember-your-creator",
    "title": "Remember Your Creator",
-   "intro": "",
+   "intro": "The last chapter opens with a long picture of growing old and dying, with one plea running through it: remember your Creator now.",
    "items": [
     {
      "id": "remember-your-creator--before-the-lights-grow-dark",
      "title": "Before the Lights Grow Dark",
      "hebrew": "Chashak",
      "strongs": "H2821",
-     "refs": "Eccl. 12:1–2",
+     "refs": "Eccl. 11:7–8; 12:1–2",
      "layers": [
       {
        "label": "What It Was",
@@ -130,18 +482,18 @@
       },
       {
        "label": "What It Pictures",
-       "text": "The darkening lights and the clouds that keep coming back picture the gathering troubles of old age, when one weakness follows another."
+       "text": "Every light in the sky goes dim: sun, daylight, moon, and stars. The prophets used that picture for the day of the LORD (Isa. 13:10; Joel 2:10). Solomon uses it for the end of one human life, because to the person it is happening to, it is as large as the sky. Then he adds the clouds. When we are young a storm passes and the sky clears. In old age the clouds can gather again as soon as the rain has stopped, one illness after another and one loss after another. People who live under that sky do not need to be told to look on the bright side. They need someone to come and sit with them while it rains."
       },
       {
        "label": "In Christ",
-       "text": "In the new Jerusalem \"the Lamb is its light\" (Rev. 21:23), and there is no more night."
+       "text": "The Creator who made those lights does not go out with them. God promised, \"Your sun shall no longer go down, Nor shall your moon withdraw itself; For the LORD will be your everlasting light\" (Isa. 60:20). When Jesus died, \"there was darkness over all the land\" (Matt. 27:45). He went into the dark Himself. In the new Jerusalem \"the Lamb is its light\" (Rev. 21:23), and \"there shall be no night there\" (Rev. 21:25)."
       },
       {
        "label": "For Us",
-       "text": "Turn to your Creator now, while you have strength and opportunity. Do not put devotion off until later."
+       "text": "Turn to your Creator now, while you have strength and opportunity, because neither one lasts. Do not put devotion off until later. If you are already old, it is not too late. God has promised to carry His people even in old age."
       }
      ],
-     "cross": "Ps. 90:12; Isa. 60:20; 2 Cor. 6:2; Rev. 21:23"
+     "cross": "Ps. 71:9, 17–18; 90:12; Isa. 46:4; 60:19–20; Matt. 27:45; 2 Cor. 6:2; Rev. 21:23–25"
     },
     {
      "id": "remember-your-creator--the-house-in-decline",
@@ -152,22 +504,22 @@
      "layers": [
       {
        "label": "What It Was",
-       "text": "Solomon described \"the day when the keepers of the house tremble, And the strong men bow down; When the grinders cease because they are few, And those that look through the windows grow dim\" (Eccl. 12:3). \"When the almond tree blossoms, The grasshopper is a burden, And desire fails. For man goes to his eternal home\" (Eccl. 12:5)."
+       "text": "Solomon described \"the day when the keepers of the house tremble, And the strong men bow down; When the grinders cease because they are few, And those that look through the windows grow dim\" (Eccl. 12:3). The doors are shut, the music is brought low, \"the almond tree blossoms, The grasshopper is a burden, And desire fails. For man goes to his eternal home, And the mourners go about the streets\" (Eccl. 12:5)."
       },
       {
        "label": "What It Pictures",
-       "text": "The household pictures the aging body. The trembling keepers suggest hands and arms; the bent strong men, the legs; the grinders, teeth; the darkened windows, eyes; the almond blossom, white hair. The poem describes frailty, but it does not make a person's worth depend on physical strength."
+       "text": "A great household is growing old, and it is a picture of the aging body. The trembling keepers suggest hands and arms; the bent strong men, the legs; the grinders, teeth; the dim windows, eyes. The shut doors and the low music suggest hearing and voice. The almond tree blooms early, and its pale flowers suggest white hair. The grasshopper shows how heavy a small thing can become. No two people age the same way, and not every line will fit everyone. Look at the words Solomon chose. The hands that shake were the keepers of the house. The legs that bend were strong men. Solomon might have spoken of ashes for the white head, and he chose a tree in flower."
       },
       {
        "label": "In Christ",
-       "text": "Paul wrote, \"Even though our outward man is perishing, yet the inward man is being renewed day by day\" (2 Cor. 4:16). \"If our earthly house, this tent, is destroyed, we have a building from God, a house not made with hands, eternal in the heavens\" (2 Cor. 5:1)."
+       "text": "Paul called the body a house too, and he knew where the next one is: \"For we know that if our earthly house, this tent, is destroyed, we have a building from God, a house not made with hands, eternal in the heavens\" (2 Cor. 5:1). Solomon says that man goes to his eternal home. Jesus said, \"In My Father's house are many mansions,\" and, \"I go to prepare a place for you\" (John 14:2). The mourners in the street see someone leaving. In that house he is expected."
       },
       {
        "label": "For Us",
-       "text": "Love and serve your Creator through every season of life. Show honor and compassion to those whose house is growing old."
+       "text": "Our bodies weaken as we grow old, but our worth to God does not. Love and serve your Creator through every season of life. Show honor and compassion to those who are growing old. Solomon called gray hair a crown of glory when it is found in a righteous life. For those who belong to Jesus, a weakening body is not the end, because He has promised us an eternal home."
       }
      ],
-     "cross": "1 Cor. 15:42–44; 2 Cor. 4:16; 5:1–4; 2 Pet. 1:13–14"
+     "cross": "Gen. 27:1; Deut. 34:7; 2 Sam. 19:35; Prov. 16:31; Isa. 46:4; John 14:1–3; 2 Cor. 4:16; 5:1–4; 2 Pet. 1:13–14"
     },
     {
      "id": "remember-your-creator--the-silver-cord-and-the-golden-bowl",
@@ -182,44 +534,44 @@
       },
       {
        "label": "What It Pictures",
-       "text": "A lamp hangs from a silver cord. A pitcher goes down to the spring. Then the cord snaps, the bowl breaks, and the wheel at the well gives way. The light goes out and the water can no longer be drawn. These familiar things show how precious and fragile a human life is."
+       "text": "First, picture an oil lamp. A golden bowl hangs on a silver cord. The cord gives way, the bowl falls, and the light goes out. Then there is water. A clay pitcher breaks at the spring, the wheel gives way at the well, and no more can be drawn. Light and water are two things no household can live without, and both are gone. Picture the lamp in a palace and the pitcher in an ordinary kitchen. Death comes to both houses. Silver and gold tell us that what breaks is precious. Some have compared the cord to the spine, the bowl to the head, the pitcher to the lungs, and the wheel to the heart. These comparisons can help us see it, but the poem is a picture of death and not a lesson in anatomy."
       },
       {
        "label": "In Christ",
-       "text": "Christ \"has abolished death and brought life and immortality to light through the gospel\" (2 Tim. 1:10). He gives water that will never fail (John 4:14)."
+       "text": "Paul also pictured himself as something made of clay: \"we have this treasure in earthen vessels\" (2 Cor. 4:7). The jar will break, and the treasure is not lost. Our Savior Jesus Christ \"has abolished death and brought life and immortality to light through the gospel\" (2 Tim. 1:10). He let His own life be broken, and the light did not stay out. At a well He promised water that becomes \"a fountain of water springing up into everlasting life\" (John 4:14). No broken wheel can stop it."
       },
       {
        "label": "For Us",
-       "text": "A broken pitcher can no longer draw water for someone who is thirsty. While you have strength, use it. Whom could you visit, encourage, or serve today in the name of your Creator?"
+       "text": "Life is precious and fragile, and it can end on an ordinary day. Do not wait for a better time to remember your Creator. While you have strength, use it. Whom could you visit, encourage, or serve today in His name? Because our Lord has overcome death, we can live this way without fear."
       }
      ],
-     "cross": "Job 14:1–2; Ps. 39:4; John 4:13–14; Rev. 1:18"
+     "cross": "Job 14:1–2; Ps. 39:4; Jer. 2:13; John 4:13–14; 2 Cor. 4:7; 2 Tim. 1:10; Rev. 1:18"
     },
     {
      "id": "remember-your-creator--dust-to-the-earth-and-the-spirit-to-god",
      "title": "Dust to the Earth and the Spirit to God",
      "hebrew": "Aphar",
      "strongs": "H6083",
-     "refs": "Eccl. 12:7, 13–14",
+     "refs": "Eccl. 3:20; 12:7, 13–14",
      "layers": [
       {
        "label": "What It Was",
-       "text": "\"Then the dust will return to the earth as it was, And the spirit will return to God who gave it\" (Eccl. 12:7). The book concludes, \"Fear God and keep His commandments, For this is man's all. For God will bring every work into judgment, Including every secret thing, Whether good or evil\" (Eccl. 12:13–14)."
+       "text": "\"Then the dust will return to the earth as it was, And the spirit will return to God who gave it\" (Eccl. 12:7). The book then concludes, \"Fear God and keep His commandments, For this is man's all. For God will bring every work into judgment, Including every secret thing, Whether good or evil\" (Eccl. 12:13–14)."
       },
       {
        "label": "What It Pictures",
-       "text": "Death returns the body to dust, as God said: \"For dust you are, And to dust you shall return\" (Gen. 3:19). But the spirit returns to God, and every work will be judged. Death is not the end of our accountability to Him. Earlier verses about the dead knowing nothing describe life under the sun and do not teach soul sleep."
+       "text": "Solomon takes us back to the beginning, when \"the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life\" (Gen. 2:7). After the fall God said, \"For dust you are, And to dust you shall return\" (Gen. 3:19). At death the two parts of that story separate, and each goes back where it came from. Dust in Scripture is a picture of how low and how fragile we are. It is also what God's hands chose to work with: \"For He knows our frame; He remembers that we are dust\" (Ps. 103:14). Solomon tells us to remember our Creator, and all along He has been remembering what we are. Death does not end our accountability to Him, and what Solomon says about the dead knowing nothing describes their share in life under the sun. It does not teach that the soul sleeps."
       },
       {
        "label": "In Christ",
-       "text": "Christ's bodily resurrection grounds our hope beyond the grave (1 Cor. 15:20–26), and He is the Judge of all (John 5:22)."
+       "text": "God's Son took a body like ours. As He died He prayed, \"Father, 'into Your hands I commit My spirit'\" (Luke 23:46), and on the third day He rose. \"As we have borne the image of the man of dust, we shall also bear the image of the heavenly Man\" (1 Cor. 15:49). God has made a man out of dust before. The Father has committed all judgment to the Son (John 5:22), so the One who will bring every work to light is the One who died for us."
       },
       {
        "label": "For Us",
-       "text": "Fear God and keep His commandments now. Every act of quiet faithfulness matters before Him."
+       "text": "Our lives come from God, and we will answer to Him for how we lived. Fear God and keep His commandments now. To fear God is to see Him as He is and to honor Him above everyone else. Every act of quiet faithfulness matters before Him. He knows how weak we are, and He has given us a Savior who died and rose again, so those who trust in Him can face that day with hope."
       }
      ],
-     "cross": "Gen. 2:7; 3:19; John 5:22–29; 1 Cor. 15:20–26; 2 Cor. 5:10"
+     "cross": "Gen. 2:7; 3:19; Ps. 103:13–14; Luke 23:46; John 5:22–29; Acts 7:59; 1 Cor. 15:42–49; 2 Cor. 5:10; Phil. 1:23"
     },
     {
      "id": "remember-your-creator--goads-nails-and-one-shepherd",
@@ -234,18 +586,18 @@
       },
       {
        "label": "What It Pictures",
-       "text": "A goad prods an ox in the right direction. A nail holds something firmly in place. God's wisdom both stirs us and steadies us, and it comes from one Shepherd."
+       "text": "A goad was a long stick with a sharp point, used to turn an ox. It stung, and it moved the animal where it needed to go. A nail does the opposite work. It holds. The Hebrew word behind \"well-driven\" is the ordinary word for planting, the same one used in \"A time to plant\" (Eccl. 3:2). These words go in and stay in. We need both, and seldom on the same day. When we have settled where we should not be, we need the goad. When everything is coming loose, we need one sentence that will hold, and many people have come through a terrible year hanging by a single verse. Ecclesiastes has been a goad for eleven chapters. At the end it tells us whose hand is on the stick. The wise are many, and the Shepherd is one."
       },
       {
        "label": "In Christ",
-       "text": "God is the Shepherd of His people throughout Scripture, and Jesus said, \"I am the good shepherd\" (John 10:11)."
+       "text": "God is the Shepherd of His people throughout Scripture. Through Ezekiel He promised, \"I Myself will search for My sheep and seek them out\" (Ezek. 34:11). Jesus said, \"I am the good shepherd. The good shepherd gives His life for the sheep\" (John 10:11), and, \"My sheep hear My voice\" (John 10:27). When He stopped Saul of Tarsus on the road, He spoke of goads too: \"It is hard for you to kick against the goads\" (Acts 26:14). The sting that brought Saul down was the Shepherd bringing him home."
       },
       {
        "label": "For Us",
-       "text": "Welcome the prod of Scripture when you drift, and let its truth hold you steady. Do not let endless study replace listening to the Shepherd."
+       "text": "God's word corrects us when we go wrong and steadies us when life is uncertain. We need both, and both come from a Shepherd who loves us. Welcome the prod of Scripture when you drift, and let its truth hold you steady. Do not let endless study replace listening to the Shepherd."
       }
      ],
-     "cross": "Gen. 49:24; Ps. 23:1; Ezek. 34:11–16; John 10:11"
+     "cross": "Gen. 49:24; Ps. 23:1; 119:11; Isa. 22:23; Ezek. 34:11–16, 23; John 10:11, 27; Acts 26:14; Heb. 4:12; 13:20"
     }
    ]
   }

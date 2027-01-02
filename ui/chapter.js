@@ -157,9 +157,9 @@
     return html;
   }
 
-  /* ---------- Chapter Lessons: one short lesson for a verse or a small group of verses ---------- */
+  /* ---------- Chapter Lessons: one short lesson, sometimes two, for a verse or a small group of verses ---------- */
   function lessonCard(l) {
-    return '<div class="lc lesson"><h3>' + esc(T("Lesson")) + (l.span ? " · " + chapterNo() + ":" + ref(l.span[0], l.span[1]) : "") + '</h3><div class="prose">' + l.html + "</div></div>";
+    return '<div class="lc lesson"><h3>' + esc(T("Lesson")) + (l.span ? " · " + chapterNo() + ":" + ref(l.span[0], l.span[1]) : "") + '</h3><div class="prose">' + l.html + "</div></div>" + (l.more || []).map(lessonCard).join("");
   }
 
   /* ---------- One verse's layers ---------- */

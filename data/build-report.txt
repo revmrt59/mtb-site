@@ -1,8 +1,8 @@
-MTB site build - 2027-01-01 18:17
+MTB site build - 2027-01-02 12:31
 
-Ready: 362 chapters in 27 books (244 complete with all core layers).
+Ready: 362 chapters in 27 books (246 complete with all core layers).
 
-NEEDS ATTENTION (16)
+NEEDS ATTENTION (14)
   - Exodus 1–5, 17: missing study
   - Leviticus 1–15, 17–27: missing study
   - Numbers 2: missing overview
@@ -17,8 +17,6 @@ NEEDS ATTENTION (16)
   - Luke 15: missing overview, study
   - Ephesians 1–3: missing overview, study
   - Hebrews 1–4, 6–13: missing study
-  - 2 John 1: missing study
-  - 3 John 1: missing study
 
 FYI, NOT SHOWN ON THE SITE (3)
   - Proverbs Wisdom: 900 units from 31 chapters (31 approved chapters, drafts included for the pilot)
